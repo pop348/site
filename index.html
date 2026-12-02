@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f3a5f">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="متابعة المشاريع">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<title>متابعة المشاريع</title>
+<style>
+:root{--navy:#1f3a5f;--teal:#2a7f8e;--light:#e8f1f3;--line:#d5dde2;--bg:#f2f5f8;--card:#fff;--red:#c8553d;--green:#4f9a5b;--text:#1d2b36;--muted:#5d6d79;--sa:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root{--bg:#10171c;--light:#1d2a31;--line:#30404a;--text:#e6edf1;--muted:#9fb0bb;--card:#1a232a}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.5}
+#app{max-width:720px;margin:0 auto;min-height:100vh;position:relative}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;background:var(--navy);color:#fff;padding:10px 8px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+.top h1{flex:1;margin:0;font-size:18px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:42px;height:42px;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-size:26px}
+main{padding:12px 12px calc(96px + var(--sa))}main.pm{padding-bottom:calc(110px + var(--sa))}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;color:inherit;text-decoration:none}
+.card.empty{text-align:center;color:var(--muted);padding:30px 16px}.card.empty .big{font-size:48px}.card.ok{border-color:var(--green)}
+.card.hero{background:linear-gradient(135deg,var(--navy),#2a5d8f);color:#fff;border:none}.card.hero .sub,.card.hero .legend{color:#cfe0ee}
+.pc b{font-size:17px}.li b{font-size:15px}
+.row{display:flex;align-items:center;gap:8px}.sp{justify-content:space-between}.small{font-size:13px;color:var(--muted);margin-top:6px}.ta{text-align:left}
+.sub{color:var(--muted);font-size:13px}.rd{color:var(--red)}.gn{color:var(--green)}
+.bigp{font-size:44px;font-weight:700;line-height:1.1}
+.pbar{position:relative;height:12px;border-radius:7px;background:rgba(127,150,170,.25);margin:10px 0 4px;overflow:hidden}
+.pbar i{position:absolute;top:0;bottom:0;right:0;border-radius:7px}.pbar .pl{background:#9db4ce;height:100%}.pbar .ac{background:var(--teal);height:55%;top:22%;bottom:auto}
+.card.hero .pbar{background:rgba(255,255,255,.2)}
+.legend{display:flex;gap:14px;font-size:12px;margin-top:2px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:5px}
+.badge{display:inline-block;padding:3px 11px;border-radius:12px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.b-r{background:#f8d7d3;color:#8e2a17}.b-a{background:#fff0c2;color:#7a5600}.b-g{background:#ddefd9;color:#2c6a35}.b-n{background:#e3e8ee;color:#33485e}.b-t{background:#cfe8f0;color:#14566a}
+.kg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.k{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center}.card.hero .k{background:rgba(255,255,255,.12);border-color:transparent}
+.k span{display:block;font-size:11.5px;color:var(--muted)}.card.hero .k span{color:#cfe0ee}.k b{font-size:19px}
+.btns{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;text-align:center}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}.btn.dng{color:var(--red)}.btn.ghost{background:transparent}.btn.big{min-height:54px;font-size:16px}.btn.sm{min-height:36px;font-size:13px;margin-top:8px}
+.fab{position:fixed;bottom:calc(22px + var(--sa));left:50%;transform:translateX(-50%);background:var(--teal);color:#fff;padding:15px 28px;border-radius:30px;text-decoration:none;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:6}
+.bn{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:var(--sa);z-index:6;max-width:720px;margin:0 auto}
+.bn a{flex:1;text-align:center;padding:8px 0 7px;color:var(--muted);text-decoration:none;font-size:12px}.bn a span{display:block;font-size:20px}.bn a.on{color:var(--teal);font-weight:700}
+h3{margin:0 0 6px;color:var(--navy)}@media (prefers-color-scheme: dark){h3{color:#cfe6ee}}
+.gh{margin:16px 4px 8px;color:var(--navy);font-size:14.5px}@media (prefers-color-scheme: dark){.gh{color:#cfe6ee}}
+.fld{margin-bottom:12px}.fld label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}.fld em{color:var(--red)}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);border-color:transparent}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.inl{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}.inl input{width:auto}
+.err{color:var(--red);margin-top:8px}
+.sticky{position:sticky;top:62px;z-index:4;background:var(--bg);padding:6px 0 4px;margin-bottom:6px}.sticky .ta b{font-size:22px}
+.it b{font-size:15px}.stp{display:flex;align-items:center;gap:8px;margin:10px 0 6px}.stp input[type=range]{flex:1;padding:0;height:34px;accent-color:var(--teal);border:none}
+.sb{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:22px}.pv{min-width:46px;text-align:center;font-size:18px}
+.qk{display:flex;gap:6px;margin-bottom:8px}.qk button{flex:1;padding:8px 0;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:14px}.qk button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.nt{font-size:14px;padding:8px 10px}
+.kvl .kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.kvl .kv:last-child{border:none}.kv span{color:var(--muted);font-size:13.5px}.kv b{text-align:left;font-weight:600;word-break:break-word}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.th{position:relative;width:calc(33.3% - 6px);aspect-ratio:1}.th img{width:100%;height:100%;object-fit:cover;border-radius:10px}.th button{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;border:none;background:rgba(0,0,0,.65);color:#fff}
+.toast{position:fixed;bottom:calc(90px + var(--sa));left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;z-index:50;max-width:92vw;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.35)}.toast.err{background:var(--red)}
+/* الطباعة / PDF */
+.ptool{display:flex;gap:8px;padding:10px;background:var(--navy);position:sticky;top:0}.ptool .btn{flex:1;min-height:44px}
+.doc{background:#fff;color:#111;padding:16px;font-size:12.5px}.doc h2{margin:2px 0;color:#1f3a5f}.dh{display:flex;justify-content:space-between;border-bottom:3px solid #1f3a5f;padding-bottom:8px;margin-bottom:10px}.org{font-size:12px;color:#555}.pn{font-weight:600}.dd{text-align:left;font-size:12px}
+.doc table{border-collapse:collapse;width:100%;margin:8px 0}.doc th,.doc td{border:1px solid #c6ced4;padding:4px 6px;text-align:center}.kv th{background:#e8f1f3;text-align:right;width:30%}.kv td{text-align:right}
+.it th{background:#2a7f8e;color:#fff}.it td.nm{text-align:right}.kp{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}.kp div{border:1px solid #c6ced4;border-radius:6px;text-align:center;padding:5px}.kp span{display:block;font-size:10.5px;color:#555}.kp b{font-size:17px;color:#1f3a5f}
+.st{color:#1f3a5f;margin:12px 0 4px;border-right:4px solid #2a7f8e;padding-right:8px}.pb{margin:8px 0;border:1px solid #c6ced4;border-radius:6px;padding:6px 10px}.pb h4{margin:0 0 3px;color:#1f3a5f}.pb p{margin:0}
+.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ph img{width:100%;border-radius:4px}.sg{display:flex;justify-content:space-around;margin-top:24px;text-align:center}.chartw{margin:6px 0}
+body.printing{background:#fff}body.printing #app{max-width:900px}
+@media print{.ptool,.toast{display:none}body{background:#fff}#app{max-width:none}.doc{padding:0;font-size:11px}@page{size:A4;margin:12mm}.pb,.it tr,.ph img{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div id="app"><div class="card empty">جارٍ التحميل…</div></div>
+<script>
+/* ============ أدوات عامة ============ */
+const $ = (s, e = document) => e.querySelector(s);
+const $$ = (s, e = document) => [...e.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nProj = n => n === 1 ? 'مشروع واحد' : n === 2 ? 'مشروعين' : n <= 10 ? n + ' مشاريع' : n + ' مشروعاً';
+const pct = v => v == null || isNaN(v) ? '—' : Math.round(v * 100) + '%';
+const MONTHS = ['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
+const DAY = 86400000;
+const dnum = iso => iso ? Math.round(Date.UTC(+iso.slice(0,4), +iso.slice(5,7) - 1, +iso.slice(8,10)) / DAY) : null;
+const diso = n => n == null ? null : new Date(n * DAY).toISOString().slice(0, 10);
+const todayISO = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const serialToISO = s => (typeof s === 'number' && isFinite(s)) ? diso(Math.floor(s) - 25569) : null;   // 25569 = 1970-01-01
+const isoToSerial = iso => iso ? dnum(iso) + 25569 : null;
+const fdate = iso => iso || '—';
+function toast(m, err) { const t = document.createElement('div'); t.className = 'toast' + (err ? ' err' : ''); t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), err ? 7000 : 3500); }
+
+/* ============ قراءة ملفات xlsx (فك ضغط ZIP داخل المتصفح) ============ */
+async function inflateRaw(u8) {
+  const ds = new DecompressionStream('deflate-raw');
+  const stream = new Blob([u8]).stream().pipeThrough(ds);
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+async function unzip(buf) {
+  const u8 = new Uint8Array(buf), dv = new DataView(buf);
+  let e = u8.length - 22;
+  while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error('الملف ليس بصيغة xlsx صحيحة');
+  const n = dv.getUint16(e + 10, true); let p = dv.getUint32(e + 16, true);
+  const files = {}, dec = new TextDecoder();
+  for (let i = 0; i < n; i++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) break;
+    const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true);
+    const nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), lo = dv.getUint32(p + 42, true);
+    const name = dec.decode(u8.subarray(p + 46, p + 46 + nl));
+    const lnl = dv.getUint16(lo + 26, true), lxl = dv.getUint16(lo + 28, true), ds = lo + 30 + lnl + lxl;
+    files[name] = {method, data: u8.subarray(ds, ds + csize)};
+    p += 46 + nl + xl + cl;
+  }
+  const get = async name => { const f = files[name]; if (!f) return null; const d = f.method === 0 ? f.data : await inflateRaw(f.data); return dec.decode(d); };
+  return {names: Object.keys(files), get};
+}
+const xmlUnesc = s => s.replace(/&#x([0-9a-fA-F]+);/g, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d))
+  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+
+/* ============ قراءة «البرنامج الزمني» ============ */
+const SCHED_SHEET = 'البرنامج الزمني';
+async function parseSchedule(buf, filename) {
+  const z = await unzip(buf);
+  const wbx = await z.get('xl/workbook.xml'); if (!wbx) throw new Error('الملف ليس مصنف إكسل صالحاً');
+  const doc = new DOMParser().parseFromString(wbx, 'application/xml');
+  let rid = null;
+  for (const s of doc.getElementsByTagName('sheet')) if (s.getAttribute('name') === SCHED_SHEET) rid = s.getAttribute('r:id') || s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id');
+  if (!rid) throw new Error('لا توجد ورقة باسم «' + SCHED_SHEET + '» – تأكد أنه ملف البرنامج الزمني بالقالب المعتمد');
+  const rels = new DOMParser().parseFromString(await z.get('xl/_rels/workbook.xml.rels'), 'application/xml');
+  let target = null; for (const r of rels.getElementsByTagName('Relationship')) if (r.getAttribute('Id') === rid) target = r.getAttribute('Target');
+  target = target.startsWith('/') ? target.slice(1) : 'xl/' + target;
+  const sst = [], sx = await z.get('xl/sharedStrings.xml');
+  if (sx) for (const m of sx.matchAll(/<si>([\s\S]*?)<\/si>/g)) { let t = ''; for (const x of m[1].matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)) t += x[1]; sst.push(xmlUnesc(t)); }
+  const xml = await z.get(target), cells = {};
+  for (const m of xml.matchAll(/<c r="([A-I])(\d{1,3})"([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
+    const row = +m[2]; if (row > 310 || !m[4]) continue;
+    const t = (/ t="(\w+)"/.exec(m[3]) || [])[1], inner = m[4], vm = /<v>([\s\S]*?)<\/v>/.exec(inner);
+    let v = null;
+    if (t === 'inlineStr') { v = ''; for (const x of inner.matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)) v += x[1]; v = xmlUnesc(v); }
+    else if (vm) { if (t === 's') v = sst[+vm[1]]; else if (t === 'str') v = xmlUnesc(vm[1]); else if (t === 'b') v = vm[1] === '1'; else if (t === 'e') v = null; else v = Number(vm[1]); }
+    if (v !== null && !(typeof v === 'string' && v === '')) cells[m[1] + row] = v;
+  }
+  const g = a => cells[a], num = a => typeof cells[a] === 'number' ? cells[a] : null;
+  const name = String(g('C3') ?? '').trim() || filename.replace(/\.xlsx?$/i, '');
+  const items = [];
+  for (let r = 8; r <= 306; r += 2) {
+    const t = g('C' + r);
+    if (typeof t !== 'string' || !t.trim()) continue;
+    items.push({name: t.trim(), dur: num('D' + r) || 0, start: serialToISO(num('E' + r)), act: Math.max(0, Math.min(1, num('B' + (r + 1)) || 0)),
+                actStart: serialToISO(num('E' + (r + 1))), actDur: num('D' + (r + 1)) || 0});
+  }
+  if (!items.length) throw new Error('لا توجد بنود في البرنامج الزمني');
+  return {name, file: filename, start: serialToISO(num('E3')), duration: num('D3') || 0, tracking: serialToISO(num('G3')),
+          weightMode: String(g('I3') ?? '').trim() === 'متساوي' ? 'equal' : 'duration', items};
+}
+
+/* ============ الحسابات ============ */
+function compute(p, S) {
+  const track = dnum(p.tracking) ?? dnum(todayISO()), items = p.items;
+  const tdur = items.reduce((a, i) => a + (i.dur || 0), 0);
+  let P = 0, A = 0, done = 0, late = 0, prog = 0, nstart = 0;
+  const rows = items.map((it, k) => {
+    const w = p.weightMode === 'equal' ? 1 / items.length : (tdur ? it.dur / tdur : 0);
+    const s = dnum(it.start), e = s != null ? s + (it.dur || 0) : null;
+    const plan = s != null ? Math.max(0, Math.min(1, (track - s) / Math.max(1, it.dur || 0))) : 0;
+    let st;
+    if (it.act >= 1) st = 'مكتمل';
+    else if (it.act > 0) st = it.act + 0.0001 >= plan ? 'قيد التنفيذ' : 'متأخر';
+    else st = (s != null && track > s) ? 'متأخر' : 'لم يبدأ';
+    P += w * plan; A += w * it.act;
+    if (st === 'مكتمل') done++; else if (st === 'متأخر') late++; else if (st === 'قيد التنفيذ') prog++; else nstart++;
+    return {i: k + 1, name: it.name, start: it.start, end: diso(e), dur: it.dur, plan, act: it.act, dev: plan - it.act, status: st, weight: w};
+  });
+  const dev = P - A, startN = dnum(p.start) ?? Math.min(...rows.filter(r => r.start).map(r => dnum(r.start)));
+  const endN = dnum(p.start) != null && p.duration ? dnum(p.start) + p.duration : Math.max(...rows.filter(r => r.end).map(r => dnum(r.end)));
+  let klass = dev >= S.high ? 'انحراف مرتفع' : dev >= S.mid ? 'انحراف متوسط' : 'ضمن المخطط';
+  let state = A >= 0.9999 ? 'مكتمل' : track < startN ? 'لم يبدأ' : klass;
+  return {rows, planned: P, actual: A, dev, klass, state, done, late, prog, nstart, n: items.length, track: diso(track), start: diso(startN), end: diso(endN),
+          remaining: endN - track, duration: endN - startN};
+}
+
+/* ============ التخزين (IndexedDB) ============ */
+const DB = {
+  db: null,
+  open() { return new Promise((res, rej) => { const r = indexedDB.open('site_progress_app', 1);
+    r.onupgradeneeded = () => { r.result.createObjectStore('projects', {keyPath: 'id'}); r.result.createObjectStore('meta'); };
+    r.onsuccess = () => { DB.db = r.result; res(); }; r.onerror = () => rej(r.error); }); },
+  tx(store, mode, fn) { return new Promise((res, rej) => { const t = DB.db.transaction(store, mode), s = t.objectStore(store); const q = fn(s); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }); },
+  all() { return DB.tx('projects', 'readonly', s => s.getAll()); },
+  put(p) { return DB.tx('projects', 'readwrite', s => s.put(p)); },
+  del(id) { return DB.tx('projects', 'readwrite', s => s.delete(id)); },
+  clear() { return DB.tx('projects', 'readwrite', s => s.clear()); },
+  getMeta(k) { return DB.tx('meta', 'readonly', s => s.get(k)); },
+  setMeta(k, v) { return DB.tx('meta', 'readwrite', s => s.put(v, k)); }
+};
+
+const COLORS = ['#2a7f8e', '#1f3a5f', '#e0a33a', '#c8553d', '#6c9a5b', '#8a6fbf'];
+function barsH(items, series, opt = {}) {
+  const W = 700, LW = 210, rowH = series.length > 1 ? 34 : 26, H = items.length * rowH + 26, x0 = W - LW - 8, x1 = 46, max = opt.max || Math.max(1, ...items.flatMap(i => i.vals.map(v => v || 0)));
+  const fmt = opt.fmt || (v => Math.round(v * 10) / 10);
+  let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="direction:ltr;max-width:' + (opt.maxw || 820) + 'px;display:block;margin:auto">';
+  for (let g = 0; g <= 4; g++) { const gx = x0 - (x0 - x1) * g / 4; s += '<line x1="' + gx + '" x2="' + gx + '" y1="0" y2="' + (H - 20) + '" stroke="currentColor" opacity=".12"/><text x="' + gx + '" y="' + (H - 5) + '" font-size="10" text-anchor="middle" fill="currentColor" opacity=".6">' + fmt(max * g / 4) + '</text>'; }
+  items.forEach((it, i) => {
+    const y = i * rowH + 4, lab = it.label.length > 32 ? it.label.slice(0, 31) + '…' : it.label;
+    s += '<text x="' + (W - 4) + '" y="' + (y + rowH / 2) + '" text-anchor="end" font-size="12" fill="currentColor"><title>' + esc(it.label) + '</title>' + esc(lab) + '</text>';
+    it.vals.forEach((v, k) => { if (v == null) return; const bh = (rowH - 8) / series.length, w = Math.max(1, (x0 - x1) * v / max), by = y + k * bh;
+      s += '<rect x="' + (x0 - w) + '" y="' + by + '" width="' + w + '" height="' + (bh - 2) + '" rx="2" fill="' + (series[k].color || COLORS[k]) + '"/><text x="' + (x0 - w - 4) + '" y="' + (by + bh / 2 + 3) + '" text-anchor="end" font-size="10.5" fill="currentColor">' + fmt(v) + '</text>'; });
+  });
+  s += '</svg>';
+  if (series.length > 1) s += '<div class="legend">' + series.map((x, k) => '<span><i style="background:' + (x.color || COLORS[k]) + '"></i>' + esc(x.name) + '</span>').join('') + '</div>';
+  return s;
+}
+
+/* ============ نموذج البيانات ============ */
+const DEFAULT_SET = {org: '', high: 0.15, mid: 0.05, recName: '', recWhats: '', recEmail: ''};
+let PROJECTS = [], SET = {...DEFAULT_SET};
+async function loadAll() { PROJECTS = (await DB.all()) || []; SET = {...DEFAULT_SET, ...((await DB.getMeta('settings')) || {})}; }
+const saveSettings = () => DB.setMeta('settings', SET);
+const saveProject = p => DB.put(p);
+const getP = id => PROJECTS.find(p => p.id === id);
+const uid = () => 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const META_FIELDS = [   // [key, label, type, required, group]
+  ['name', 'اسم المشروع', 'text', 1], ['code', 'كود المشروع', 'text', 1], ['contractNo', 'رقم العقد', 'text', 1],
+  ['owner', 'الجهة المالكة (صاحب العمل)', 'text'], ['contractor', 'الجهة المنفذة (المقاول)', 'text'], ['consultant', 'الجهة المشرفة / الاستشاري', 'text'],
+  ['location', 'موقع المشروع', 'text'], ['value', 'قيمة العقد', 'text'], ['signDate', 'تاريخ توقيع العقد', 'date'],
+  ['startDate', 'تاريخ المباشرة', 'date', 1], ['contractDays', 'مدة العقد (يوم)', 'number', 1],
+  ['engineer', 'اسم مهندس الموقع', 'text'], ['engineerPhone', 'هاتف مهندس الموقع', 'tel'],
+  ['recName', 'الجهة المرسَل إليها التقارير', 'text'], ['recWhats', 'واتساب الجهة (بصيغة دولية 9639xxxxxxxx)', 'tel'], ['recEmail', 'بريد الجهة', 'email'],
+  ['notes', 'ملاحظات', 'area']];
+const contractEnd = m => (m.startDate && +m.contractDays) ? diso(dnum(m.startDate) + (+m.contractDays)) : null;
+const WEATHER = ['مشمس', 'غائم', 'ممطر', 'عاصف', 'حار', 'بارد'];
+const REPORT_TYPES = ['يومي', 'أسبوعي', 'نصف شهري', 'شهري', 'خاص'];
+function newProject(sched, meta) {
+  return {id: uid(), meta, file: sched.file, start: sched.start, duration: sched.duration, tracking: todayISO(), weightMode: sched.weightMode,
+          items: sched.items.map(i => ({...i, note: ''})), reports: [], createdAt: Date.now()};
+}
+function metaFromSchedule(s) {
+  return {name: s.name, startDate: s.start || '', contractDays: s.duration || '', recName: SET.recName, recWhats: SET.recWhats, recEmail: SET.recEmail};
+}
+function mergeSchedule(p, s) {   // تحديث البرنامج الزمني مع الحفاظ على التقدم المُدخل
+  const old = Object.fromEntries(p.items.map(i => [normName(i.name), i]));
+  p.items = s.items.map(i => { const o = old[normName(i.name)]; return o ? {...i, act: o.act, actStart: o.actStart, actEnd: o.actEnd, note: o.note || ''} : {...i, note: ''}; });
+  p.start = s.start; p.duration = s.duration; p.weightMode = s.weightMode; p.file = s.file;
+}
+const normName = s => String(s || '').replace(/\s+/g, ' ').trim();
+function setProgress(p, idx, val) {
+  const it = p.items[idx], t = p.tracking || todayISO(); it.act = Math.max(0, Math.min(1, val));
+  if (it.act > 0 && !it.actStart) it.actStart = t; if (it.act <= 0) it.actStart = null;
+  if (it.act >= 1) it.actEnd = it.actEnd || t; else it.actEnd = null;
+}
+function snapshotOf(p, date) { return p.items.map(i => ({name: i.name, dur: i.dur, start: i.start, act: i.act, actStart: i.actStart, actEnd: i.actEnd, note: i.note || ''})); }
+function viewOf(p, r) {   // مشروع مؤقت يمثل حالة التقرير وقتها
+  const q = {...p, tracking: r.date, items: r.items}; return {q, m: compute(q, SET)};
+}
+function createReport(p, f) {
+  const no = (p.reports.reduce((a, r) => Math.max(a, r.no), 0)) + 1;
+  const r = {id: uid(), no, type: f.type, date: f.date, from: f.from, to: f.to, workers: f.workers, weather: f.weather, issues: f.issues, nextPlan: f.nextPlan, notes: f.notes,
+             photos: f.photos || [], items: snapshotOf(p), createdAt: Date.now(), sentAt: null};
+  p.tracking = f.date; const m = compute({...p, items: r.items, tracking: r.date}, SET); r.planned = m.planned; r.actual = m.actual;
+  p.reports.push(r); return r;
+}
+function resizeImage(file, max = 1280, q = 0.72) {
+  return new Promise((res, rej) => { const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => { const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', q)); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('تعذّر قراءة الصورة')); }; img.src = url; });
+}
+const ago = ts => { if (!ts) return ''; const d = Math.floor((Date.now() - ts) / DAY); return d <= 0 ? 'اليوم' : d === 1 ? 'أمس' : 'قبل ' + d + ' يوم'; };
+
+/* ============ كاتب ملفات xlsx (بدون مكتبات) ============ */
+const XW = (() => {
+  const X = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+  const CT = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; CT[n] = c >>> 0; }
+  const crc32 = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CT[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  const colL = n => { let s = ''; while (n > 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; };
+  const ref = (r, c) => colL(c) + r;
+  const absRef = (sheet, r1, c1, r2, c2) => "'" + sheet.replace(/'/g, "''") + "'!$" + colL(c1) + '$' + r1 + (r2 != null ? ':$' + colL(c2) + '$' + r2 : '');
+
+  function zip(files) {                       // تخزين بدون ضغط (STORE)
+    const enc = new TextEncoder(), parts = [], cd = []; let off = 0;
+    const d = new Date(), dosT = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), dosD = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+    for (const f of files) {
+      const nm = enc.encode(f.name), data = typeof f.data === 'string' ? enc.encode(f.data) : f.data, c = crc32(data);
+      const lh = new DataView(new ArrayBuffer(30)); lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, 0, true);
+      lh.setUint16(10, dosT, true); lh.setUint16(12, dosD, true); lh.setUint32(14, c, true); lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true); lh.setUint16(26, nm.length, true);
+      parts.push(new Uint8Array(lh.buffer), nm, data);
+      const ch = new DataView(new ArrayBuffer(46)); ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true);
+      ch.setUint16(12, dosT, true); ch.setUint16(14, dosD, true); ch.setUint32(16, c, true); ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true); ch.setUint16(28, nm.length, true); ch.setUint32(42, off, true);
+      cd.push(new Uint8Array(ch.buffer), nm); off += 30 + nm.length + data.length;
+    }
+    const cdSize = cd.reduce((a, b) => a + b.length, 0), end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, cdSize, true); end.setUint32(16, off, true);
+    return new Blob([...parts, ...cd, new Uint8Array(end.buffer)], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  }
+
+  class Styles {
+    constructor() { this.fonts = ['<font><sz val="11"/><name val="Arial"/><family val="2"/></font>']; this.fills = ['<fill><patternFill patternType="none"/></fill>', '<fill><patternFill patternType="gray125"/></fill>'];
+      this.borders = ['<border><left/><right/><top/><bottom/><diagonal/></border>']; this.nf = {}; this.xfs = ['<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>']; this.cache = {}; this.fmtId = 164; }
+    idx(list, x) { let i = list.indexOf(x); if (i < 0) { list.push(x); i = list.length - 1; } return i; }
+    get(o) {
+      if (!o) return 0; const key = JSON.stringify(o); if (this.cache[key] != null) return this.cache[key];
+      const font = '<font>' + (o.b ? '<b/>' : '') + (o.i ? '<i/>' : '') + '<sz val="' + (o.sz || 11) + '"/>' + (o.color ? '<color rgb="FF' + o.color + '"/>' : '') + '<name val="Arial"/><family val="2"/></font>';
+      const fill = o.bg ? '<fill><patternFill patternType="solid"><fgColor rgb="FF' + o.bg + '"/><bgColor indexed="64"/></patternFill></fill>' : null;
+      const bc = o.bcolor || 'BFC8CF', side = t => '<' + t + ' style="thin"><color rgb="FF' + bc + '"/></' + t + '>';
+      const border = o.border ? '<border>' + side('left') + side('right') + side('top') + side('bottom') + '<diagonal/></border>' : null;
+      const F = {pct: 9, int: 3, pct1: '0.0%', date: 'yyyy-mm-dd', dec: '0.0'};
+      let nid = 0; if (o.fmt) { const f = F[o.fmt] ?? o.fmt; if (typeof f === 'number') nid = f; else { if (!this.nf[f]) this.nf[f] = this.fmtId++; nid = this.nf[f]; } }
+      const al = (o.h || o.v || o.wrap || o.indent) ? '<alignment' + (o.h ? ' horizontal="' + o.h + '"' : '') + ' vertical="' + (o.v || 'center') + '"' + (o.wrap ? ' wrapText="1"' : '') + (o.indent ? ' indent="' + o.indent + '"' : '') + '/>' : '';
+      const xf = '<xf numFmtId="' + nid + '" fontId="' + this.idx(this.fonts, font) + '" fillId="' + (fill ? this.idx(this.fills, fill) : 0) + '" borderId="' + (border ? this.idx(this.borders, border) : 0) + '" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"' + (al ? ' applyAlignment="1">' + al + '</xf>' : '/>');
+      this.xfs.push(xf); return this.cache[key] = this.xfs.length - 1;
+    }
+    xml() {
+      const nfs = Object.entries(this.nf).map(([f, id]) => '<numFmt numFmtId="' + id + '" formatCode="' + X(f) + '"/>').join('');
+      return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' + (nfs ? '<numFmts count="' + Object.keys(this.nf).length + '">' + nfs + '</numFmts>' : '') +
+        '<fonts count="' + this.fonts.length + '">' + this.fonts.join('') + '</fonts><fills count="' + this.fills.length + '">' + this.fills.join('') + '</fills><borders count="' + this.borders.length + '">' + this.borders.join('') + '</borders>' +
+        '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="' + this.xfs.length + '">' + this.xfs.join('') + '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+    }
+  }
+
+  class Sheet {
+    constructor(wb, name, o = {}) { this.wb = wb; this.name = name; this.rows = new Map(); this.merges = []; this.widths = []; this.rh = {}; this.charts = []; this.rtl = o.rtl !== false; this.tab = o.tab; this.freeze = null; }
+    set(r, c, v, st) { if (!this.rows.has(r)) this.rows.set(r, new Map()); this.rows.get(r).set(c, {v, s: this.wb.st.get(st)}); return this; }
+    fill(r, c1, c2, st) { for (let c = c1; c <= c2; c++) this.set(r, c, null, st); }
+    merge(r1, c1, r2, c2) { this.merges.push(colL(c1) + r1 + ':' + colL(c2) + r2); }
+    chart(spec, row, col, wcm, hcm) { this.charts.push({spec, row, col, w: wcm, h: hcm}); }
+    xml(drawRid) {
+      let maxR = 1, maxC = 1; const rows = [...this.rows.keys()].sort((a, b) => a - b), out = [];
+      for (const r of rows) {
+        const cells = [...this.rows.get(r).entries()].sort((a, b) => a[0] - b[0]); maxR = Math.max(maxR, r);
+        const cx = cells.map(([c, {v, s}]) => { maxC = Math.max(maxC, c); const a = colL(c) + r, sa = s ? ' s="' + s + '"' : '';
+          if (v == null || v === '') return '<c r="' + a + '"' + sa + '/>';
+          if (typeof v === 'number') return isFinite(v) ? '<c r="' + a + '"' + sa + '><v>' + v + '</v></c>' : '<c r="' + a + '"' + sa + '/>';
+          if (typeof v === 'object' && v.d) return '<c r="' + a + '"' + sa + '><v>' + isoToSerial(v.d) + '</v></c>';
+          return '<c r="' + a + '"' + sa + ' t="inlineStr"><is><t xml:space="preserve">' + X(v) + '</t></is></c>'; }).join('');
+        out.push('<row r="' + r + '"' + (this.rh[r] ? ' ht="' + this.rh[r] + '" customHeight="1"' : '') + '>' + cx + '</row>');
+      }
+      const cols = this.widths.length ? '<cols>' + this.widths.map((w, i) => '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>').join('') + '</cols>' : '';
+      const pane = this.freeze ? '<pane ' + (this.freeze.col > 1 ? 'xSplit="' + (this.freeze.col - 1) + '" ' : '') + 'ySplit="' + (this.freeze.row - 1) + '" topLeftCell="' + colL(this.freeze.col) + this.freeze.row + '" activePane="bottomLeft" state="frozen"/>' : '';
+      return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr>' + (this.tab ? '<tabColor rgb="FF' + this.tab + '"/>' : '') + '<pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:' + colL(maxC) + maxR + '"/><sheetViews><sheetView showGridLines="0"' + (this.rtl ? ' rightToLeft="1"' : '') + ' workbookViewId="0">' + pane + '</sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/>' + cols + '<sheetData>' + out.join('') + '</sheetData>' +
+        (this.merges.length ? '<mergeCells count="' + this.merges.length + '">' + this.merges.map(m => '<mergeCell ref="' + m + '"/>').join('') + '</mergeCells>' : '') +
+        '<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>' + (drawRid ? '<drawing r:id="' + drawRid + '"/>' : '') + '</worksheet>';
+    }
+  }
+
+  const NS = 'xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  function chartXml(s) {
+    const donut = s.kind === 'donut', barDir = s.kind === 'bar' ? 'bar' : 'col', fmt = s.fmt || 'General';
+    const txPr = sz => '<c:txPr><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr sz="' + sz + '"/></a:pPr><a:endParaRPr lang="en-US"/></a:p></c:txPr>';
+    const dl = '<c:dLbls>' + (donut ? '' : '<c:numFmt formatCode="' + X(fmt) + '" sourceLinked="0"/>') + '<c:spPr><a:noFill/><a:ln><a:noFill/></a:ln></c:spPr>' + txPr(800) + (donut ? '' : '<c:dLblPos val="outEnd"/>') + '<c:showLegendKey val="0"/><c:showVal val="1"/><c:showCatName val="0"/><c:showSerName val="0"/><c:showPercent val="0"/><c:showBubbleSize val="0"/></c:dLbls>';
+    const ser = s.series.map((x, i) => '<c:ser><c:idx val="' + i + '"/><c:order val="' + i + '"/><c:tx>' + (x.nameRef ? '<c:strRef><c:f>' + X(x.nameRef) + '</c:f></c:strRef>' : '<c:v>' + X(x.name || '') + '</c:v>') + '</c:tx>' +
+      (donut ? '' : '<c:spPr><a:solidFill><a:srgbClr val="' + x.color + '"/></a:solidFill></c:spPr><c:invertIfNegative val="0"/>') +
+      (donut ? (x.colors || []).map((c, k) => '<c:dPt><c:idx val="' + k + '"/><c:bubble3D val="0"/><c:spPr><a:solidFill><a:srgbClr val="' + c + '"/></a:solidFill></c:spPr></c:dPt>').join('') : '') +
+      (s.labels === false ? '' : dl) + '<c:cat><c:strRef><c:f>' + X(s.cat) + '</c:f></c:strRef></c:cat><c:val><c:numRef><c:f>' + X(x.val) + '</c:f></c:numRef></c:val></c:ser>').join('');
+    const title = '<c:title><c:tx><c:rich><a:bodyPr/><a:lstStyle/><a:p><a:pPr><a:defRPr sz="1200" b="1"/></a:pPr><a:r><a:rPr lang="ar-SA" sz="1200" b="1"/><a:t>' + X(s.title) + '</a:t></a:r></a:p></c:rich></c:tx><c:overlay val="0"/></c:title><c:autoTitleDeleted val="0"/>';
+    let plot;
+    if (s.kind === 'line') {
+      const lser = s.series.map((x, i) => '<c:ser><c:idx val="' + i + '"/><c:order val="' + i + '"/><c:tx><c:v>' + X(x.name || '') + '</c:v></c:tx><c:spPr><a:ln w="28575" cap="rnd"><a:solidFill><a:srgbClr val="' + x.color + '"/></a:solidFill><a:round/></a:ln></c:spPr><c:marker><c:symbol val="circle"/><c:size val="6"/><c:spPr><a:solidFill><a:srgbClr val="' + x.color + '"/></a:solidFill></c:spPr></c:marker><c:cat><c:strRef><c:f>' + X(s.cat) + '</c:f></c:strRef></c:cat><c:val><c:numRef><c:f>' + X(x.val) + '</c:f></c:numRef></c:val><c:smooth val="0"/></c:ser>').join('');
+      plot = '<c:plotArea><c:layout/><c:lineChart><c:grouping val="standard"/><c:varyColors val="0"/>' + lser + '<c:marker val="1"/><c:axId val="111"/><c:axId val="222"/></c:lineChart>' +
+        '<c:catAx><c:axId val="111"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="0"/><c:axPos val="b"/><c:numFmt formatCode="General" sourceLinked="0"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/>' + txPr(900) + '<c:crossAx val="222"/><c:crosses val="autoZero"/><c:auto val="1"/><c:lblAlgn val="ctr"/><c:lblOffset val="100"/><c:noMultiLvlLbl val="0"/></c:catAx>' +
+        '<c:valAx><c:axId val="222"/><c:scaling><c:orientation val="minMax"/><c:max val="1"/><c:min val="0"/></c:scaling><c:delete val="0"/><c:axPos val="l"/><c:majorGridlines><c:spPr><a:ln w="6350"><a:solidFill><a:srgbClr val="D9D9D9"/></a:solidFill></a:ln></c:spPr></c:majorGridlines><c:numFmt formatCode="0%" sourceLinked="0"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/>' + txPr(900) + '<c:crossAx val="111"/><c:crosses val="autoZero"/><c:crossBetween val="between"/></c:valAx></c:plotArea>';
+    } else if (donut) plot = '<c:plotArea><c:layout/><c:doughnutChart><c:varyColors val="1"/>' + ser + '<c:firstSliceAng val="0"/><c:holeSize val="55"/></c:doughnutChart></c:plotArea>';
+    else plot = '<c:plotArea><c:layout/><c:barChart><c:barDir val="' + barDir + '"/><c:grouping val="clustered"/><c:varyColors val="0"/>' + ser + '<c:gapWidth val="60"/><c:axId val="111"/><c:axId val="222"/></c:barChart>' +
+      '<c:catAx><c:axId val="111"/><c:scaling><c:orientation val="' + (barDir === 'bar' ? 'maxMin' : 'minMax') + '"/></c:scaling><c:delete val="0"/><c:axPos val="' + (barDir === 'bar' ? 'l' : 'b') + '"/><c:numFmt formatCode="General" sourceLinked="0"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/>' + txPr(900) + '<c:crossAx val="222"/><c:crosses val="autoZero"/><c:auto val="1"/><c:lblAlgn val="ctr"/><c:lblOffset val="100"/><c:noMultiLvlLbl val="0"/></c:catAx>' +
+      '<c:valAx><c:axId val="222"/><c:scaling><c:orientation val="minMax"/>' + (s.max != null ? '<c:max val="' + s.max + '"/>' : '') + '<c:min val="0"/></c:scaling><c:delete val="0"/><c:axPos val="' + (barDir === 'bar' ? 'b' : 'l') + '"/><c:majorGridlines><c:spPr><a:ln w="6350"><a:solidFill><a:srgbClr val="D9D9D9"/></a:solidFill></a:ln></c:spPr></c:majorGridlines><c:numFmt formatCode="' + X(fmt) + '" sourceLinked="0"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/>' + txPr(900) + '<c:crossAx val="111"/><c:crosses val="' + (barDir === 'bar' ? 'max' : 'autoZero') + '"/><c:crossBetween val="between"/></c:valAx></c:plotArea>';
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<c:chartSpace ' + NS + '><c:roundedCorners val="0"/><c:chart>' + title + plot + (s.legend === false ? '' : '<c:legend><c:legendPos val="b"/><c:overlay val="0"/></c:legend>') + '<c:plotVisOnly val="1"/><c:dispBlanksAs val="gap"/></c:chart></c:chartSpace>';
+  }
+
+  class Workbook {
+    constructor() { this.st = new Styles(); this.sheets = []; }
+    sheet(name, o) { const s = new Sheet(this, name.replace(/[\\\/\?\*\[\]:]/g, ' ').slice(0, 31), o); this.sheets.push(s); return s; }
+    build() {
+      const files = [], ct = [], wbRels = [], sheetsXml = []; let chartN = 0, drawN = 0;
+      this.sheets.forEach((sh, i) => {
+        const n = i + 1; let rid = null;
+        if (sh.charts.length) {
+          drawN++; rid = 'rId1'; const anchors = [], drels = [];
+          sh.charts.forEach((c, k) => { chartN++; files.push({name: 'xl/charts/chart' + chartN + '.xml', data: chartXml(c.spec)});
+            ct.push('<Override PartName="/xl/charts/chart' + chartN + '.xml" ContentType="application/vnd.openxmlformats-officedocument.drawingml.chart+xml"/>');
+            drels.push('<Relationship Id="rId' + (k + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/chart" Target="../charts/chart' + chartN + '.xml"/>');
+            anchors.push('<xdr:oneCellAnchor><xdr:from><xdr:col>' + (c.col - 1) + '</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>' + (c.row - 1) + '</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from><xdr:ext cx="' + Math.round(c.w * 360000) + '" cy="' + Math.round(c.h * 360000) + '"/><xdr:graphicFrame macro=""><xdr:nvGraphicFramePr><xdr:cNvPr id="' + (k + 2) + '" name="Chart ' + (k + 1) + '"/><xdr:cNvGraphicFramePr/></xdr:nvGraphicFramePr><xdr:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/></xdr:xfrm><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:chart xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:id="rId' + (k + 1) + '"/></a:graphicData></a:graphic></xdr:graphicFrame><xdr:clientData/></xdr:oneCellAnchor>'); });
+          files.push({name: 'xl/drawings/drawing' + drawN + '.xml', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">' + anchors.join('') + '</xdr:wsDr>'});
+          files.push({name: 'xl/drawings/_rels/drawing' + drawN + '.xml.rels', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + drels.join('') + '</Relationships>'});
+          files.push({name: 'xl/worksheets/_rels/sheet' + n + '.xml.rels', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" Target="../drawings/drawing' + drawN + '.xml"/></Relationships>'});
+          ct.push('<Override PartName="/xl/drawings/drawing' + drawN + '.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>');
+        }
+        files.push({name: 'xl/worksheets/sheet' + n + '.xml', data: sh.xml(rid)});
+        ct.push('<Override PartName="/xl/worksheets/sheet' + n + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>');
+        wbRels.push('<Relationship Id="rId' + n + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + n + '.xml"/>');
+        sheetsXml.push('<sheet name="' + X(sh.name) + '" sheetId="' + n + '" r:id="rId' + n + '"/>');
+      });
+      const k = this.sheets.length + 1; wbRels.push('<Relationship Id="rId' + k + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>');
+      files.unshift({name: '[Content_Types].xml', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' + ct.join('') + '</Types>'});
+      files.push({name: '_rels/.rels', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'});
+      files.push({name: 'xl/workbook.xml', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView/></bookViews><sheets>' + sheetsXml.join('') + '</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>'});
+      files.push({name: 'xl/_rels/workbook.xml.rels', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + wbRels.join('') + '</Relationships>'});
+      files.push({name: 'xl/styles.xml', data: this.st.xml()});
+      return zip(files);
+    }
+  }
+  return {Workbook, absRef, colL};
+})();
+
+/* ============ تقرير إكسل الدوري ============ */
+const NAVY = '1F3A5F', TEAL = '2A7F8E', LIGHT = 'E8F1F3';
+const SFILL = {'مكتمل': 'DDEFD9', 'قيد التنفيذ': 'CFE8F0', 'متأخر': 'F8D7D3', 'لم يبدأ': 'E7E9EC'};
+const HDR = {b: 1, color: 'FFFFFF', bg: TEAL, h: 'center', wrap: 1, border: 1, sz: 10};
+const CELL = (o = {}) => ({border: 1, sz: 10, v: 'center', ...o});
+const KMAP = {'انحراف مرتفع': 'b-r', 'انحراف متوسط': 'b-a', 'ضمن المخطط': 'b-g', 'مكتمل': 'b-t', 'لم يبدأ': 'b-n', 'قيد التنفيذ': 'b-t', 'متأخر': 'b-r'};
+
+function titleBlock(sh, text, sub, ncols) {
+  sh.set(1, 1, text, {b: 1, sz: 15, color: 'FFFFFF', bg: NAVY, h: 'right', indent: 1}); sh.fill(1, 2, ncols, {bg: NAVY}); sh.merge(1, 1, 1, ncols); sh.rh[1] = 34;
+  sh.set(2, 1, sub, {sz: 10, color: 'FFFFFF', bg: TEAL, h: 'right', indent: 1}); sh.fill(2, 2, ncols, {bg: TEAL}); sh.merge(2, 1, 2, ncols); sh.rh[2] = 20;
+}
+function secBar(sh, r, text, c1, c2) { sh.set(r, c1, text, {b: 1, sz: 12, color: NAVY, bg: LIGHT, h: 'right', indent: 1}); sh.fill(r, c1 + 1, c2, {bg: LIGHT}); sh.merge(r, c1, r, c2); sh.rh[r] = 22; }
+function cards(sh, r, c0, items, step = 2) {
+  items.forEach((it, i) => { const c = c0 + i * step;
+    [r, r + 1, r + 2].forEach(rr => { sh.fill(rr, c, c + step - 1, {border: 1}); sh.merge(rr, c, rr, c + step - 1); });
+    sh.set(r, c, it[0], {b: 1, sz: 9, color: 'FFFFFF', bg: TEAL, h: 'center', wrap: 1, border: 1}); sh.fill(r, c + 1, c + step - 1, {bg: TEAL, border: 1});
+    sh.set(r + 1, c, it[1] == null ? '—' : it[1], {b: 1, sz: 18, color: NAVY, h: 'center', border: 1, fmt: it[3]}); sh.set(r + 2, c, it[2] || '', {sz: 8, color: '555555', h: 'center', wrap: 1, border: 1}); });
+  sh.rh[r] = 28; sh.rh[r + 1] = 34; sh.rh[r + 2] = 26;
+}
+function kvRow(sh, r, left, right) {
+  const put = (lc1, lc2, vc1, vc2, kv) => { if (!kv) return;
+    sh.set(r, lc1, kv[0], {b: 1, sz: 10, bg: LIGHT, border: 1, h: 'right', indent: 1}); if (lc2 > lc1) { sh.fill(r, lc1 + 1, lc2, {bg: LIGHT, border: 1}); sh.merge(r, lc1, r, lc2); }
+    sh.set(r, vc1, kv[1] == null || kv[1] === '' ? '—' : kv[1], {sz: 10, border: 1, h: 'right', indent: 1, wrap: 1}); sh.fill(r, vc1 + 1, vc2, {border: 1}); sh.merge(r, vc1, r, vc2); };
+  put(2, 2, 3, 5, left); put(6, 7, 8, 11, right); sh.rh[r] = 22;
+}
+const fmtD = s => s || '—';
+
+function buildReportXlsx(p, r) {
+  const {q, m} = viewOf(p, r), M = p.meta, wb = new XW.Workbook(), sh = wb.sheet('التقرير الدوري', {tab: NAVY}), hs = wb.sheet('سجل التقارير', {tab: '8A6FBF'});
+  const cend = contractEnd(M), elapsed = M.startDate ? Math.max(0, dnum(r.date) - dnum(M.startDate)) : null;
+  sh.widths = [5, 38, 13, 13, 9, 11, 11, 11, 11, 13, 32];
+  titleBlock(sh, M.name + (M.code ? '  (' + M.code + ')' : ''), 'تقرير ' + r.type + ' رقم ' + r.no + '   |   الفترة: ' + fmtD(r.from) + ' إلى ' + fmtD(r.to) + '   |   تاريخ التقرير: ' + r.date + (SET.org ? '   |   ' + SET.org : ''), 11);
+  secBar(sh, 4, 'بيانات المشروع والعقد', 1, 11);
+  kvRow(sh, 5, ['رقم العقد', M.contractNo], ['كود المشروع', M.code]); kvRow(sh, 6, ['الجهة المالكة', M.owner], ['الجهة المنفذة (المقاول)', M.contractor]);
+  kvRow(sh, 7, ['الجهة المشرفة', M.consultant], ['موقع المشروع', M.location]); kvRow(sh, 8, ['قيمة العقد', M.value], ['تاريخ توقيع العقد', M.signDate]);
+  kvRow(sh, 9, ['تاريخ المباشرة', M.startDate], ['تاريخ الانتهاء التعاقدي', cend]); kvRow(sh, 10, ['مدة العقد (يوم)', M.contractDays], ['مهندس الموقع', (M.engineer || '') + (M.engineerPhone ? '  –  ' + M.engineerPhone : '')]);
+  secBar(sh, 12, 'مؤشرات الأداء حتى ' + r.date, 1, 11);
+  cards(sh, 13, 2, [['الإنجاز المخطط', m.planned, 'حتى ' + r.date, 'pct'], ['الإنجاز الفعلي', m.actual, m.state, 'pct'], ['الانحراف', m.dev, 'المخطط − الفعلي', 'pct'],
+    ['المدة المنقضية (يوم)', elapsed, M.contractDays ? 'من ' + M.contractDays + ' يوماً' : ''], ['الأيام المتبقية للعقد', cend ? dnum(cend) - dnum(r.date) : m.remaining, cend ? 'حتى ' + cend : 'حتى ' + m.end]], 2);
+  kvRow(sh, 17, ['عدد العمال', r.workers], ['حالة الطقس', r.weather]); kvRow(sh, 18, ['بنود مكتملة / متأخرة', m.done + ' / ' + m.late + '  (من ' + m.n + ')'], ['بنود قيد التنفيذ / لم تبدأ', m.prog + ' / ' + m.nstart]);
+  secBar(sh, 20, 'تقدم بنود البرنامج الزمني', 1, 11);
+  const rows = m.rows.map((t, i) => [t.i, t.name, t.start, t.end, t.dur, t.weight, t.plan, t.act, t.dev, t.status, r.items[i].note || '']);
+  const hd = ['م', 'البند', 'البداية', 'النهاية', 'المدة', 'الوزن', 'المخطط', 'الفعلي', 'الانحراف', 'الحالة', 'ملاحظات'], r0 = 21, fm = [null, null, 'date', 'date', null, 'pct1', 'pct', 'pct', 'pct', null, null];
+  hd.forEach((h, j) => sh.set(r0, 1 + j, h, HDR)); sh.rh[r0] = 30;
+  rows.forEach((row, i) => row.forEach((v, j) => { let val = v; if (typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v) && fm[j] === 'date') val = {d: v};
+    sh.set(r0 + 1 + i, 1 + j, val, CELL({h: (j === 1 || j === 10) ? 'right' : 'center', fmt: fm[j], wrap: (j === 1 || j === 10) ? 1 : 0, bg: j === 9 ? SFILL[v] : null})); }));
+  const last = r0 + rows.length; let cr = last + 2;
+  sh.chart({kind: 'bar', title: 'المخطط مقابل الفعلي لكل بند', cat: XW.absRef(sh.name, r0 + 1, 2, last, 2), max: 1, fmt: '0%',
+    series: [{name: 'المخطط', val: XW.absRef(sh.name, r0 + 1, 7, last, 7), color: '9DB4CE'}, {name: 'الفعلي', val: XW.absRef(sh.name, r0 + 1, 8, last, 8), color: TEAL}]}, cr, 2, 24, Math.max(7.5, 0.7 * rows.length + 3));
+  cr += Math.ceil(Math.max(7.5, 0.7 * rows.length + 3) / 0.53) + 2;
+  [['المعوقات والمشاكل', r.issues], ['خطة الأعمال للفترة القادمة', r.nextPlan], ['ملاحظات عامة', r.notes]].forEach(([t, v]) => {
+    secBar(sh, cr, t, 1, 11); cr++; sh.set(cr, 2, v || 'لا يوجد', {sz: 10, wrap: 1, h: 'right', v: 'top', indent: 1}); sh.merge(cr, 2, cr, 11); sh.rh[cr] = Math.max(24, 16 * Math.ceil(((v || '').length + 1) / 120)); cr += 2; });
+  if (r.photos && r.photos.length) { sh.set(cr, 2, 'عدد الصور المرفقة بالموقع: ' + r.photos.length + ' (تُرفق في نسخة PDF)', {sz: 10, i: 1, color: '555555'}); cr += 2; }
+  sh.set(cr + 1, 2, 'مهندس الموقع: ' + (M.engineer || '................'), {b: 1, sz: 11}); sh.set(cr + 1, 7, 'الجهة المستلمة: ' + (M.recName || SET.recName || '................'), {b: 1, sz: 11});
+  /* سجل التقارير */
+  const all = p.reports.slice().sort((a, b) => a.no - b.no); hs.widths = [6, 10, 13, 13, 13, 11, 11, 11, 11, 14];
+  titleBlock(hs, 'سجل التقارير الدورية – ' + M.name, 'منحنى التقدم عبر التقارير', 10);
+  const hrows = all.map(x => { const mm = viewOf(p, x).m; return [x.no, x.type, x.date, x.from || '', x.to || '', mm.planned, mm.actual, mm.dev, x.workers || '', x.sentAt ? 'أُرسل' : '—']; });
+  ['رقم', 'النوع', 'تاريخ التقرير', 'من', 'إلى', 'المخطط', 'الفعلي', 'الانحراف', 'العمال', 'الإرسال'].forEach((h, j) => hs.set(4, 1 + j, h, HDR)); hs.rh[4] = 28;
+  hrows.forEach((row, i) => row.forEach((v, j) => hs.set(5 + i, 1 + j, v, CELL({fmt: [5, 6, 7].includes(j) ? 'pct' : null}))));
+  if (all.length >= 2) hs.chart({kind: 'line', title: 'منحنى التقدم: المخطط والفعلي', cat: XW.absRef(hs.name, 5, 3, 4 + all.length, 3),
+    series: [{name: 'المخطط', val: XW.absRef(hs.name, 5, 6, 4 + all.length, 6), color: '9DB4CE'}, {name: 'الفعلي', val: XW.absRef(hs.name, 5, 7, 4 + all.length, 7), color: TEAL}]}, 7 + all.length, 1, 20, 8);
+  return wb.build();
+}
+
+/* ============ نص الرسالة (واتساب) ============ */
+function reportText(p, r) {
+  const {m} = viewOf(p, r), M = p.meta, late = m.rows.filter(x => x.status === 'متأخر');
+  let t = '📋 *تقرير ' + r.type + ' رقم ' + r.no + '*\n' + 'المشروع: ' + M.name + (M.code ? ' (' + M.code + ')' : '') + '\nرقم العقد: ' + (M.contractNo || '—') + '\nتاريخ التقرير: ' + r.date + (r.from ? '\nالفترة: ' + r.from + ' → ' + r.to : '') +
+    '\n\n📊 الإنجاز المخطط: ' + pct(m.planned) + '\n✅ الإنجاز الفعلي: ' + pct(m.actual) + '\n⚠️ الانحراف: ' + pct(m.dev) + ' (' + m.state + ')\nالأيام المتبقية: ' + (contractEnd(M) ? dnum(contractEnd(M)) - dnum(r.date) : m.remaining) +
+    '\nبنود: ' + m.done + ' مكتمل، ' + m.prog + ' قيد التنفيذ، ' + m.late + ' متأخر، ' + m.nstart + ' لم يبدأ';
+  if (late.length) t += '\n\n🔴 البنود المتأخرة:\n' + late.slice(0, 8).map(x => '• ' + x.name + ' (' + pct(x.act) + ' من ' + pct(x.plan) + ')').join('\n');
+  if (r.workers) t += '\n\nعدد العمال: ' + r.workers; if (r.issues) t += '\n\n🚧 المعوقات: ' + r.issues; if (r.nextPlan) t += '\n\n📅 الخطة القادمة: ' + r.nextPlan;
+  return t + '\n\nمهندس الموقع: ' + (M.engineer || '') + (M.engineerPhone ? ' – ' + M.engineerPhone : '');
+}
+
+/* ============ نسخة الطباعة / PDF ============ */
+function reportHTML(p, r) {
+  const {m} = viewOf(p, r), M = p.meta, cend = contractEnd(M), kv = (a, b) => '<tr><th>' + a + '</th><td>' + esc(b || '—') + '</td></tr>';
+  const rows = m.rows.map((t, i) => '<tr><td>' + t.i + '</td><td class="nm">' + esc(t.name) + '</td><td>' + fmtD(t.start) + '</td><td>' + fmtD(t.end) + '</td><td>' + pct(t.plan) + '</td><td><b>' + pct(t.act) + '</b></td><td>' + pct(t.dev) + '</td><td><span class="badge ' + (KMAP[t.status] || 'b-n') + '">' + t.status + '</span></td><td class="nm">' + esc(r.items[i].note || '') + '</td></tr>').join('');
+  const bars = barsH(m.rows.map(t => ({label: t.name, vals: [t.plan, t.act]})), [{name: 'المخطط', color: '#9db4ce'}, {name: 'الفعلي', color: '#2a7f8e'}], {max: 1, fmt: v => Math.round(v * 100) + '%', maxw: 700});
+  const block = (t, v) => '<div class="pb"><h4>' + t + '</h4><p>' + (esc(v || 'لا يوجد').replace(/\n/g, '<br>')) + '</p></div>';
+  return '<div class="doc"><div class="dh"><div><div class="org">' + esc(SET.org || '') + '</div><h2>تقرير ' + esc(r.type) + ' رقم ' + r.no + '</h2><div class="pn">' + esc(M.name) + (M.code ? ' — ' + esc(M.code) : '') + '</div></div><div class="dd">تاريخ التقرير<br><b>' + r.date + '</b>' + (r.from ? '<br>الفترة: ' + r.from + ' → ' + r.to : '') + '</div></div>' +
+    '<table class="kv"><tbody>' + kv('رقم العقد', M.contractNo) + kv('الجهة المالكة', M.owner) + kv('الجهة المنفذة', M.contractor) + kv('الجهة المشرفة', M.consultant) + kv('الموقع', M.location) + kv('قيمة العقد', M.value) + kv('تاريخ المباشرة', M.startDate) + kv('الانتهاء التعاقدي', cend) + kv('مهندس الموقع', (M.engineer || '') + (M.engineerPhone ? ' — ' + M.engineerPhone : '')) + kv('العمال / الطقس', (r.workers || '—') + ' / ' + (r.weather || '—')) + '</tbody></table>' +
+    '<div class="kp"><div><span>المخطط</span><b>' + pct(m.planned) + '</b></div><div><span>الفعلي</span><b>' + pct(m.actual) + '</b></div><div><span>الانحراف</span><b>' + pct(m.dev) + '</b></div><div><span>المتبقي (يوم)</span><b>' + (cend ? dnum(cend) - dnum(r.date) : m.remaining) + '</b></div><div><span>البنود (مكتمل/متأخر)</span><b>' + m.done + '/' + m.late + '</b></div></div>' +
+    '<h4 class="st">تقدم البنود</h4><table class="it"><thead><tr><th>م</th><th>البند</th><th>البداية</th><th>النهاية</th><th>المخطط</th><th>الفعلي</th><th>الانحراف</th><th>الحالة</th><th>ملاحظات</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    '<div class="chartw">' + bars + '</div>' + block('المعوقات والمشاكل', r.issues) + block('خطة الفترة القادمة', r.nextPlan) + block('ملاحظات عامة', r.notes) +
+    ((r.photos || []).length ? '<h4 class="st">صور الموقع</h4><div class="ph">' + r.photos.map(s => '<img src="' + s + '">').join('') + '</div>' : '') +
+    '<div class="sg"><div>مهندس الموقع<br><br><b>' + esc(M.engineer || '................') + '</b></div><div>الجهة المستلمة<br><br><b>' + esc(M.recName || SET.recName || '................') + '</b></div></div></div>';
+}
+
+/* ============ مساعدات الواجهة ============ */
+const badge = t => '<span class="badge ' + (KMAP[t] || 'b-n') + '">' + esc(t) + '</span>';
+function saveBlob(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
+async function shareFile(blob, name, title, text) {
+  const file = new File([blob], name, {type: blob.type || 'application/octet-stream'});
+  try { if (navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file], title, text}); return 'shared'; } } catch (e) { if (e.name === 'AbortError') return 'cancel'; }
+  saveBlob(blob, name); return 'downloaded';
+}
+const fname = s => normName(s).replace(/[\\\/:*?"<>|]/g, '').replace(/\s+/g, '_');
+const bar = (a, p) => '<div class="pbar"><i class="pl" style="width:' + Math.round((p || 0) * 100) + '%"></i><i class="ac" style="width:' + Math.round((a || 0) * 100) + '%"></i></div>';
+const fieldHTML = (key, label, type, val, req) => '<div class="fld"><label>' + label + (req ? ' <em>*</em>' : '') + '</label>' + (type === 'area' ? '<textarea data-f="' + key + '" rows="3">' + esc(val || '') + '</textarea>' :
+  '<input data-f="' + key + '" type="' + (type === 'number' ? 'number' : type === 'date' ? 'date' : type === 'tel' ? 'tel' : type === 'email' ? 'email' : 'text') + '"' + (type === 'number' ? ' inputmode="numeric"' : '') + ' value="' + esc(val ?? '') + '">') + '</div>';
+const GROUPS = [['بيانات المشروع والعقد', ['name', 'code', 'contractNo', 'location', 'value', 'signDate', 'startDate', 'contractDays']], ['الجهات', ['owner', 'contractor', 'consultant']], ['مهندس الموقع', ['engineer', 'engineerPhone']],
+  ['الجهة المرسَل إليها التقارير', ['recName', 'recWhats', 'recEmail']], ['ملاحظات', ['notes']]];
+function metaForm(meta) { return GROUPS.map(([t, ks]) => '<h4 class="gh">' + t + '</h4>' + ks.map(k => { const f = META_FIELDS.find(x => x[0] === k); return fieldHTML(k, f[1], f[2], meta[k], f[3]); }).join('')).join(''); }
+function readMeta(root) {
+  const m = {}; let bad = null;
+  $$('[data-f]', root).forEach(e => { const v = e.value.trim(); m[e.dataset.f] = v; const f = META_FIELDS.find(x => x[0] === e.dataset.f); if (f && f[3] && !v && !bad) bad = f[1]; });
+  return {m, bad};
+}
+let deferredInstall = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; route(); });
+const topBar = (title, back, right) => '<header class="top">' + (back ? '<a class="ib" href="' + back + '">›</a>' : '<span class="ib"></span>') + '<h1>' + esc(title) + '</h1>' + (right || '<span class="ib"></span>') + '</header>';
+
+/* ============ الصفحة الرئيسية ============ */
+function homePage() {
+  let h = topBar('متابعة المشاريع', null, '<a class="ib" href="#/settings">⚙</a>') + '<main>';
+  if (!PROJECTS.length) h += '<div class="card empty"><div class="big">🏗️</div><h2>لا توجد مشاريع بعد</h2><p>أضف مشروعاً جديداً بإدخال ملف البرنامج الزمني (Excel) ومعلومات العقد، ثم يتولى مهندس الموقع إدخال التقدم وإرسال التقارير.</p></div>';
+  PROJECTS.slice().sort((a, b) => (b.updatedAt || b.createdAt) - (a.updatedAt || a.createdAt)).forEach(p => {
+    const m = compute(p, SET), last = p.reports.slice().sort((a, b) => b.no - a.no)[0];
+    h += '<a class="card pc" href="#/p/' + p.id + '"><div class="row sp"><b>' + esc(p.meta.name) + '</b>' + badge(m.state) + '</div><div class="sub">' + esc([p.meta.code, p.meta.contractNo && 'عقد ' + p.meta.contractNo].filter(Boolean).join(' · ')) + '</div>' +
+      bar(m.actual, m.planned) + '<div class="row sp small"><span>فعلي <b>' + pct(m.actual) + '</b></span><span>مخطط <b>' + pct(m.planned) + '</b></span><span>' + (last ? 'آخر تقرير: ' + ago(last.createdAt) : 'لا تقارير بعد') + '</span></div></a>';
+  });
+  h += '<div class="btns"><label class="btn ghost">⬆ استيراد ملف مشروع<input type="file" id="pjfile" accept=".json,application/json" hidden></label>' + (deferredInstall ? '<button class="btn ghost" id="inst">📲 تثبيت التطبيق</button>' : '') + '</div></main><a class="fab" href="#/new">＋ مشروع جديد</a>';
+  setTimeout(() => {
+    const i = $('#inst'); if (i) i.onclick = async () => { deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall = null; route(); };
+    $('#pjfile').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { const p = JSON.parse(await f.text()); if (!p.meta || !p.items) throw new Error('ملف مشروع غير صالح');
+      const ex = getP(p.id); if (ex && !confirm('المشروع موجود مسبقاً. استبداله بالنسخة المستوردة؟')) return; if (ex) PROJECTS = PROJECTS.filter(x => x.id !== p.id); await saveProject(p); PROJECTS.push(p); toast('تم استيراد المشروع'); location.hash = '#/p/' + p.id; } catch (er) { toast('فشل الاستيراد: ' + er.message, 1); } };
+  }, 0);
+  return h;
+}
+
+/* ============ معالج مشروع جديد ============ */
+let WIZ = null;
+function wizardPage() {
+  let h = topBar('مشروع جديد', '#/') + '<main>';
+  if (!WIZ) {
+    h += '<div class="card"><h3>الخطوة 1: ملف البرنامج الزمني</h3><p class="sub">اختر ملف Excel الخاص بالبرنامج الزمني للمشروع (بقالب «البرنامج الزمني»).</p><label class="btn big pri">📂 اختيار ملف البرنامج الزمني<input type="file" id="sfile" accept=".xlsx" hidden></label><div id="werr" class="err"></div></div>';
+    setTimeout(() => { $('#sfile').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { const s = await parseSchedule(await f.arrayBuffer(), f.name); WIZ = {s, meta: metaFromSchedule(s)}; route(); } catch (er) { $('#werr').textContent = er.message; } }; }, 0);
+  } else {
+    const s = WIZ.s;
+    h += '<div class="card ok"><b>✔ ' + esc(s.file) + '</b><div class="sub">' + s.items.length + ' بنداً · البداية ' + fdate(s.start) + ' · المدة ' + s.duration + ' يوماً</div><button class="btn sm" id="rewiz">تغيير الملف</button></div>' +
+      '<div class="card"><h3>الخطوة 2: معلومات المشروع والعقد</h3>' + metaForm(WIZ.meta) + '<div class="fld"><label>طريقة ترجيح البنود</label><select id="wmode"><option value="duration"' + (s.weightMode === 'duration' ? ' selected' : '') + '>حسب مدة البند</option><option value="equal"' + (s.weightMode === 'equal' ? ' selected' : '') + '>متساوية</option></select></div></div>' +
+      '<div class="btns"><button class="btn big pri" id="wsave">حفظ وإنشاء المشروع</button></div>';
+    setTimeout(() => {
+      $('#rewiz').onclick = () => { WIZ = null; route(); };
+      $('#wsave').onclick = async () => { const {m, bad} = readMeta($('main')); if (bad) { toast('الحقل مطلوب: ' + bad, 1); return; } WIZ.s.weightMode = $('#wmode').value;
+        const p = newProject(WIZ.s, m); await saveProject(p); PROJECTS.push(p); WIZ = null; toast('تم إنشاء المشروع'); location.hash = '#/p/' + p.id; };
+    }, 0);
+  }
+  return h + '</main>';
+}
+
+/* ============ صفحة المشروع ============ */
+function projectPage(p, tab) {
+  const m = compute(p, SET), M = p.meta, cend = contractEnd(M), left = cend ? dnum(cend) - dnum(p.tracking || todayISO()) : m.remaining;
+  let body = '';
+  if (tab === 'sum') {
+    const late = m.rows.filter(r => r.status === 'متأخر').sort((a, b) => b.dev - a.dev), last = p.reports.slice().sort((a, b) => b.no - a.no)[0];
+    body = '<div class="card hero"><div class="row sp"><div><div class="sub">الإنجاز الفعلي</div><div class="bigp">' + pct(m.actual) + '</div></div><div class="ta">' + badge(m.state) + '<div class="sub">المخطط ' + pct(m.planned) + ' · حتى ' + m.track + '</div></div></div>' + bar(m.actual, m.planned) +
+      '<div class="legend"><span><i style="background:#9db4ce"></i>المخطط</span><span><i style="background:#2a7f8e"></i>الفعلي</span></div></div>' +
+      '<div class="kg"><div class="k"><span>الانحراف</span><b>' + pct(m.dev) + '</b></div><div class="k"><span>' + (left < 0 ? 'تجاوز المدة (يوم)' : 'الأيام المتبقية') + '</span><b class="' + (left < 0 ? 'rd' : '') + '">' + Math.abs(left) + '</b></div><div class="k"><span>بنود متأخرة</span><b class="rd">' + m.late + '</b></div><div class="k"><span>بنود مكتملة</span><b class="gn">' + m.done + '/' + m.n + '</b></div></div>' +
+      '<div class="btns"><a class="btn big pri" href="#/p/' + p.id + '/prog">✏️ تحديث تقدم الأعمال</a><a class="btn big" href="#/p/' + p.id + '/newrep">📤 إنشاء تقرير وإرساله</a></div>';
+    if (late.length) body += '<h4 class="gh">أبرز البنود المتأخرة</h4>' + late.slice(0, 5).map(r => '<div class="card li"><div class="row sp"><b>' + esc(r.name) + '</b><span class="rd">' + pct(r.act) + '</span></div><div class="sub">المخطط ' + pct(r.plan) + ' · انحراف ' + pct(r.dev) + '</div></div>').join('');
+    if (last) body += '<h4 class="gh">آخر تقرير</h4><a class="card li" href="#/p/' + p.id + '/r/' + last.id + '"><div class="row sp"><b>تقرير ' + esc(last.type) + ' رقم ' + last.no + '</b><span class="sub">' + last.date + '</span></div><div class="sub">فعلي ' + pct(last.actual) + ' · مخطط ' + pct(last.planned) + (last.sentAt ? ' · ✔ أُرسل' : ' · لم يُرسل بعد') + '</div></a>';
+  } else if (tab === 'prog') {
+    body = '<div class="sticky"><div class="row sp"><label class="inl">تاريخ التحديث <input type="date" id="trk" value="' + esc(p.tracking || todayISO()) + '"></label><div class="ta"><b>' + pct(m.actual) + '</b> <span class="sub">من ' + pct(m.planned) + '</span></div></div>' + bar(m.actual, m.planned) + '</div>' +
+      m.rows.map((r, k) => '<div class="card it" data-k="' + k + '"><div class="row sp"><b>' + r.i + '. ' + esc(r.name) + '</b>' + badge(r.status) + '</div><div class="sub">' + fdate(r.start) + ' → ' + fdate(r.end) + ' · المخطط ' + pct(r.plan) + ' · الوزن ' + (r.weight * 100).toFixed(1) + '%</div>' +
+        '<div class="stp"><button class="sb" data-d="-5">−</button><input type="range" min="0" max="100" step="5" value="' + Math.round(r.act * 100) + '" data-r><button class="sb" data-d="5">+</button><b class="pv">' + Math.round(r.act * 100) + '%</b></div>' +
+        '<div class="qk">' + [0, 25, 50, 75, 100].map(v => '<button data-q="' + v + '"' + (Math.round(r.act * 100) === v ? ' class="on"' : '') + '>' + v + '%</button>').join('') + '</div>' +
+        '<input class="nt" type="text" placeholder="ملاحظة على البند (اختياري)" value="' + esc(p.items[k].note || '') + '"></div>').join('') +
+      '<div class="btns"><a class="btn big pri" href="#/p/' + p.id + '/newrep">📤 إنشاء تقرير بهذا التقدم</a></div>';
+  } else if (tab === 'rep') {
+    const L = p.reports.slice().sort((a, b) => b.no - a.no);
+    body = '<div class="btns"><a class="btn big pri" href="#/p/' + p.id + '/newrep">＋ تقرير جديد</a></div>' + (L.length ? L.map(r => '<a class="card li" href="#/p/' + p.id + '/r/' + r.id + '"><div class="row sp"><b>تقرير ' + esc(r.type) + ' رقم ' + r.no + '</b><span class="sub">' + r.date + '</span></div>' + bar(r.actual, r.planned) + '<div class="row sp small"><span>فعلي <b>' + pct(r.actual) + '</b></span><span>مخطط <b>' + pct(r.planned) + '</b></span><span>' + (r.sentAt ? '✔ أُرسل' : 'لم يُرسل') + '</span></div></a>').join('') : '<div class="card empty">لا توجد تقارير بعد.</div>');
+  } else {
+    body = '<div class="card kvl">' + [['اسم المشروع', M.name], ['كود المشروع', M.code], ['رقم العقد', M.contractNo], ['الجهة المالكة', M.owner], ['الجهة المنفذة', M.contractor], ['الجهة المشرفة', M.consultant], ['الموقع', M.location], ['قيمة العقد', M.value], ['تاريخ التوقيع', M.signDate], ['تاريخ المباشرة', M.startDate], ['مدة العقد (يوم)', M.contractDays], ['الانتهاء التعاقدي', cend],
+      ['مهندس الموقع', (M.engineer || '') + (M.engineerPhone ? ' – ' + M.engineerPhone : '')], ['الجهة المرسَل إليها', M.recName], ['ملف البرنامج', p.file]].map(([a, b]) => '<div class="kv"><span>' + a + '</span><b>' + esc(b || '—') + '</b></div>').join('') + '</div>' +
+      '<div class="btns"><button class="btn big" id="edit">✏️ تعديل معلومات المشروع</button><label class="btn big">⟳ تحديث البرنامج الزمني (ملف جديد)<input type="file" id="sfile2" accept=".xlsx" hidden></label><button class="btn big" id="expj">📦 تصدير ملف المشروع (لنقله لهاتف آخر)</button><button class="btn big dng" id="delp">🗑 حذف المشروع</button></div>';
+  }
+  const nav = [['sum', 'الملخص', '🏠'], ['prog', 'التقدم', '✏️'], ['rep', 'التقارير', '📄'], ['info', 'المشروع', 'ℹ️']];
+  const h = topBar(M.name, '#/') + '<main class="' + (tab === 'prog' ? 'pm' : '') + '">' + body + '</main><nav class="bn">' + nav.map(n => '<a href="#/p/' + p.id + (n[0] === 'sum' ? '' : '/' + n[0]) + '" class="' + (n[0] === tab ? 'on' : '') + '"><span>' + n[2] + '</span>' + n[1] + '</a>').join('') + '</nav>';
+  setTimeout(() => bindProject(p, tab), 0);
+  return h;
+}
+function bindProject(p, tab) {
+  const keep = async () => { const y = scrollY; p.updatedAt = Date.now(); await saveProject(p); route(); scrollTo(0, y); };
+  if (tab === 'prog') {
+    $('#trk').onchange = e => { if (e.target.value) { p.tracking = e.target.value; keep(); } };
+    $$('.it').forEach(card => { const k = +card.dataset.k, rg = $('[data-r]', card), pv = $('.pv', card);
+      const commit = v => { setProgress(p, k, Math.max(0, Math.min(100, v)) / 100); keep(); };
+      rg.oninput = () => { pv.textContent = rg.value + '%'; }; rg.onchange = () => commit(+rg.value);
+      $$('[data-d]', card).forEach(b => b.onclick = () => commit(+rg.value + +b.dataset.d)); $$('[data-q]', card).forEach(b => b.onclick = () => commit(+b.dataset.q));
+      $('.nt', card).onchange = e => { p.items[k].note = e.target.value.trim(); p.updatedAt = Date.now(); saveProject(p); toast('تم حفظ الملاحظة'); }; });
+  }
+  if (tab === 'info') {
+    $('#edit').onclick = () => { $('main').innerHTML = '<div class="card">' + metaForm(p.meta) + '</div><div class="btns"><button class="btn big pri" id="sv">حفظ</button><a class="btn big" href="#/p/' + p.id + '/info">إلغاء</a></div>';
+      $('#sv').onclick = async () => { const {m, bad} = readMeta($('main')); if (bad) { toast('الحقل مطلوب: ' + bad, 1); return; } p.meta = m; await saveProject(p); toast('تم الحفظ'); route(); }; };
+    $('#sfile2').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { const s = await parseSchedule(await f.arrayBuffer(), f.name); mergeSchedule(p, s); await saveProject(p); toast('تم تحديث البرنامج الزمني مع الاحتفاظ بالتقدم المُدخل (' + p.items.length + ' بنداً)'); route(); } catch (er) { toast(er.message, 1); } };
+    $('#expj').onclick = async () => { const r = await shareFile(new Blob([JSON.stringify(p)], {type: 'application/json'}), 'مشروع_' + fname(p.meta.code || p.meta.name) + '.json', 'ملف مشروع', p.meta.name); if (r === 'downloaded') toast('تم حفظ ملف المشروع'); };
+    $('#delp').onclick = async () => { if (confirm('حذف المشروع وكل تقاريره نهائياً؟')) { await DB.del(p.id); PROJECTS = PROJECTS.filter(x => x.id !== p.id); location.hash = '#/'; } };
+  }
+}
+
+/* ============ تقرير جديد ============ */
+let NEWPH = [];
+function newReportPage(p) {
+  const last = p.reports.slice().sort((a, b) => b.no - a.no)[0], m = compute(p, SET), today = todayISO();
+  const from = last ? diso(dnum(last.date) + 1) : (p.meta.startDate || ''), opts = (arr, v) => arr.map(x => '<option' + (x === v ? ' selected' : '') + '>' + x + '</option>').join('');
+  const h = topBar('تقرير جديد', '#/p/' + p.id) + '<main><div class="card hero"><div class="sub">التقدم الحالي المُدخل</div><div class="row sp"><b class="bigp">' + pct(m.actual) + '</b><span>مخطط ' + pct(m.planned) + '</span>' + badge(m.state) + '</div></div>' +
+    '<div class="card"><div class="fld"><label>نوع التقرير</label><select id="rtype">' + opts(REPORT_TYPES, 'أسبوعي') + '</select></div><div class="fld"><label>تاريخ التقرير</label><input type="date" id="rdate" value="' + (p.tracking && p.tracking <= today ? p.tracking : today) + '"></div>' +
+    '<div class="two"><div class="fld"><label>من</label><input type="date" id="rfrom" value="' + from + '"></div><div class="fld"><label>إلى</label><input type="date" id="rto" value="' + today + '"></div></div>' +
+    '<div class="two"><div class="fld"><label>عدد العمال</label><input type="number" inputmode="numeric" id="rwork"></div><div class="fld"><label>الطقس</label><select id="rweather"><option value="">—</option>' + opts(WEATHER) + '</select></div></div>' +
+    '<div class="fld"><label>المعوقات والمشاكل</label><textarea id="riss" rows="3"></textarea></div><div class="fld"><label>خطة الأعمال للفترة القادمة</label><textarea id="rplan" rows="3"></textarea></div><div class="fld"><label>ملاحظات عامة</label><textarea id="rnot" rows="2"></textarea></div></div>' +
+    '<div class="card"><h4 class="gh" style="margin-top:0">صور الموقع (حتى 6)</h4><label class="btn">📷 إضافة صور<input type="file" id="rph" accept="image/*" multiple capture="environment" hidden></label><div class="thumbs" id="thumbs"></div></div>' +
+    '<div class="btns"><button class="btn big pri" id="rsave">إنشاء التقرير</button></div></main>';
+  NEWPH = [];
+  setTimeout(() => {
+    const draw = () => { $('#thumbs').innerHTML = NEWPH.map((s, i) => '<div class="th"><img src="' + s + '"><button data-x="' + i + '">×</button></div>').join(''); $$('[data-x]').forEach(b => b.onclick = () => { NEWPH.splice(+b.dataset.x, 1); draw(); }); };
+    $('#rph').onchange = async e => { for (const f of [...e.target.files]) { if (NEWPH.length >= 6) { toast('الحد الأقصى 6 صور', 1); break; } try { NEWPH.push(await resizeImage(f)); } catch (er) { toast(er.message, 1); } } e.target.value = ''; draw(); };
+    $('#rsave').onclick = async () => { const d = $('#rdate').value; if (!d) { toast('حدد تاريخ التقرير', 1); return; }
+      const r = createReport(p, {type: $('#rtype').value, date: d, from: $('#rfrom').value, to: $('#rto').value, workers: $('#rwork').value, weather: $('#rweather').value, issues: $('#riss').value.trim(), nextPlan: $('#rplan').value.trim(), notes: $('#rnot').value.trim(), photos: NEWPH});
+      p.updatedAt = Date.now(); await saveProject(p); toast('تم إنشاء التقرير رقم ' + r.no); location.hash = '#/p/' + p.id + '/r/' + r.id; };
+  }, 0);
+  return h;
+}
+
+/* ============ عرض التقرير والإرسال ============ */
+function reportPage(p, r) {
+  const {m} = viewOf(p, r), M = p.meta;
+  const h = topBar('تقرير رقم ' + r.no, '#/p/' + p.id + '/rep') + '<main><div class="card hero"><div class="row sp"><div><b>' + esc(r.type) + '</b><div class="sub">' + r.date + (r.from ? ' · ' + r.from + ' → ' + r.to : '') + '</div></div>' + badge(m.state) + '</div>' +
+    '<div class="kg"><div class="k"><span>المخطط</span><b>' + pct(m.planned) + '</b></div><div class="k"><span>الفعلي</span><b>' + pct(m.actual) + '</b></div><div class="k"><span>الانحراف</span><b>' + pct(m.dev) + '</b></div><div class="k"><span>متأخرة</span><b class="rd">' + m.late + '</b></div></div>' + bar(m.actual, m.planned) +
+    '<div class="sub">' + (r.sentAt ? '✔ أُرسل بتاريخ ' + new Date(r.sentAt).toLocaleDateString('en-GB') : 'لم يُرسل بعد') + '</div></div>' +
+    '<h4 class="gh">إرسال التقرير إلى ' + esc(M.recName || 'الجهة الأعلى') + '</h4><div class="btns"><button class="btn big pri" id="sx">📊 إرسال ملف Excel</button><button class="btn big" id="sw">💬 إرسال ملخص (واتساب)</button><button class="btn big" id="se">✉️ إرسال بالبريد</button><a class="btn big" href="#/p/' + p.id + '/r/' + r.id + '/print">📄 PDF / طباعة (مع الصور)</a></div>' +
+    '<h4 class="gh">محتوى التقرير</h4><div class="card kvl">' + [['عدد العمال', r.workers], ['الطقس', r.weather], ['المعوقات', r.issues], ['الخطة القادمة', r.nextPlan], ['ملاحظات', r.notes]].map(([a, b]) => '<div class="kv"><span>' + a + '</span><b>' + esc(b || '—') + '</b></div>').join('') + '</div>' +
+    ((r.photos || []).length ? '<div class="thumbs">' + r.photos.map(s => '<div class="th"><img src="' + s + '"></div>').join('') + '</div>' : '') +
+    '<h4 class="gh">البنود</h4>' + m.rows.map(t => '<div class="card li"><div class="row sp"><b>' + t.i + '. ' + esc(t.name) + '</b>' + badge(t.status) + '</div><div class="sub">فعلي ' + pct(t.act) + ' · مخطط ' + pct(t.plan) + (r.items[t.i - 1].note ? ' · ' + esc(r.items[t.i - 1].note) : '') + '</div></div>').join('') +
+    '<div class="btns"><button class="btn big dng" id="delr">🗑 حذف هذا التقرير</button></div></main>';
+  setTimeout(() => {
+    const sent = async () => { r.sentAt = Date.now(); await saveProject(p); };
+    $('#sx').onclick = async () => { try { const res = await shareFile(buildReportXlsx(p, r), 'تقرير_' + fname(p.meta.code || p.meta.name) + '_رقم' + r.no + '.xlsx', 'تقرير رقم ' + r.no + ' – ' + M.name, reportText(p, r));
+      if (res !== 'cancel') { await sent(); toast(res === 'shared' ? 'تمت المشاركة' : 'تم حفظ ملف Excel – أرسله من مدير الملفات'); route(); } } catch (e) { console.error(e); toast('تعذّر إنشاء الملف: ' + e.message, 1); } };
+    $('#sw').onclick = async () => { const t = reportText(p, r), num = (M.recWhats || '').replace(/\D/g, '');
+      if (num) { window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(t), '_blank'); await sent(); route(); }
+      else if (navigator.share) { try { await navigator.share({text: t}); await sent(); route(); } catch (e) {} } else { try { await navigator.clipboard.writeText(t); toast('تم نسخ النص – الصقه في واتساب'); } catch (e) { toast('تعذّر النسخ', 1); } } };
+    $('#se').onclick = async () => { location.href = 'mailto:' + encodeURIComponent(M.recEmail || '') + '?subject=' + encodeURIComponent('تقرير ' + r.type + ' رقم ' + r.no + ' – ' + M.name) + '&body=' + encodeURIComponent(reportText(p, r).replace(/\*/g, '')); await sent(); toast('أرفق ملف Excel أو PDF من تطبيق البريد'); };
+    $('#delr').onclick = async () => { if (confirm('حذف التقرير رقم ' + r.no + '؟')) { p.reports = p.reports.filter(x => x.id !== r.id); await saveProject(p); location.hash = '#/p/' + p.id + '/rep'; } };
+  }, 0);
+  return h;
+}
+function printPage(p, r) {
+  document.body.classList.add('printing');
+  setTimeout(() => { $('#pb').onclick = () => print(); }, 0);
+  return '<div class="ptool"><a class="btn" href="#/p/' + p.id + '/r/' + r.id + '">رجوع</a><button class="btn pri" id="pb">🖨 طباعة / حفظ PDF</button></div>' + reportHTML(p, r);
+}
+
+/* ============ الإعدادات ============ */
+function settingsPage() {
+  const f = (k, l, t = 'text', v = SET[k]) => fieldHTML('s_' + k, l, t, t === 'number' ? Math.round(v * 100) : v);
+  const h = topBar('الإعدادات', '#/') + '<main><div class="card">' + f('org', 'اسم الجهة / الجهة المنفذة (للترويسة)') + f('high', 'حد الانحراف المرتفع (%)', 'number') + f('mid', 'حد الانحراف المتوسط (%)', 'number') +
+    '<h4 class="gh">الجهة الافتراضية المرسَل إليها (للمشاريع الجديدة)</h4>' + f('recName', 'الاسم') + f('recWhats', 'واتساب (9639xxxxxxxx)', 'tel') + f('recEmail', 'البريد', 'email') + '<div class="btns"><button class="btn big pri" id="ssv">حفظ</button></div></div>' +
+    '<h4 class="gh">النسخ الاحتياطي</h4><div class="btns"><button class="btn big" id="bk">📦 نسخة احتياطية لكل المشاريع</button><label class="btn big">⬆ استعادة نسخة احتياطية<input type="file" id="rsf" accept=".json" hidden></label></div>' +
+    '<p class="sub">البيانات محفوظة على هذا الهاتف فقط. خذ نسخة احتياطية بين حين وآخر، وأرسلها لنفسك أو احفظها في مكان آمن.</p></main>';
+  setTimeout(() => {
+    $('#ssv').onclick = async () => { $$('[data-f^="s_"]').forEach(e => { const k = e.dataset.f.slice(2); SET[k] = (k === 'high' || k === 'mid') ? (parseFloat(e.value) || 0) / 100 : e.value.trim(); }); await saveSettings(); toast('تم الحفظ'); location.hash = '#/'; };
+    $('#bk').onclick = () => shareFile(new Blob([JSON.stringify({v: 1, settings: SET, projects: PROJECTS})], {type: 'application/json'}), 'نسخة_احتياطية_' + todayISO() + '.json', 'نسخة احتياطية', 'نسخة احتياطية لمشاريع الموقع');
+    $('#rsf').onchange = async e => { const fl = e.target.files[0]; e.target.value = ''; if (!fl) return; try { const j = JSON.parse(await fl.text()); if (!j.projects) throw new Error('ملف غير صالح'); if (!confirm('استبدال كل البيانات الحالية بالنسخة؟')) return; await DB.clear(); for (const p of j.projects) await DB.put(p); SET = {...DEFAULT_SET, ...j.settings}; await saveSettings(); await loadAll(); toast('تمت الاستعادة'); route(); } catch (er) { toast('فشلت الاستعادة: ' + er.message, 1); } };
+  }, 0);
+  return h;
+}
+
+/* ============ التوجيه ============ */
+function route() {
+  document.body.classList.remove('printing');
+  const parts = (location.hash.replace(/^#\/?/, '') || '').split('/'), root = $('#app'); let html = '';
+  try {
+    if (parts[0] === 'new') html = wizardPage();
+    else if (parts[0] === 'settings') html = settingsPage();
+    else if (parts[0] === 'p' && getP(parts[1])) {
+      const p = getP(parts[1]);
+      if (parts[2] === 'newrep') html = newReportPage(p);
+      else if (parts[2] === 'r') { const r = p.reports.find(x => x.id === parts[3]); html = !r ? homePage() : parts[4] === 'print' ? printPage(p, r) : reportPage(p, r); }
+      else html = projectPage(p, ['prog', 'rep', 'info'].includes(parts[2]) ? parts[2] : 'sum');
+    } else html = homePage();
+  } catch (e) { console.error(e); html = '<div class="card empty">حدث خطأ: ' + esc(e.message) + '</div>'; }
+  root.innerHTML = html; if (!(parts[2] === 'prog')) scrollTo(0, 0);
+}
+(async () => {
+  try { await DB.open(); await loadAll(); } catch (e) { $('#app').innerHTML = '<div class="card empty">تعذّر فتح مخزن البيانات: ' + esc(e.message) + '</div>'; return; }
+  addEventListener('hashchange', route); route();
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+
+</script>
+</body>
+</html>

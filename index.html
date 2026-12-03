@@ -38,7 +38,7 @@ main{padding:12px 12px calc(96px + var(--sa))}main.pm{padding-bottom:calc(110px 
 .btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}.btn.dng{color:var(--red)}.btn.ghost{background:transparent}.btn.big{min-height:54px;font-size:16px}.btn.sm{min-height:36px;font-size:13px;margin-top:8px}
 .fab{position:fixed;bottom:calc(22px + var(--sa));left:50%;transform:translateX(-50%);background:var(--teal);color:#fff;padding:15px 28px;border-radius:30px;text-decoration:none;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.3);z-index:6}
 .bn{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:var(--sa);z-index:6;max-width:720px;margin:0 auto}
-.bn a{flex:1;text-align:center;padding:8px 0 7px;color:var(--muted);text-decoration:none;font-size:12px}.bn a span{display:block;font-size:20px}.bn a.on{color:var(--teal);font-weight:700}
+.bn a{flex:1;text-align:center;padding:8px 0 7px;color:var(--muted);text-decoration:none;font-size:11.5px}.bn a span{display:block;font-size:20px}.bn a.on{color:var(--teal);font-weight:700}
 h3{margin:0 0 6px;color:var(--navy)}@media (prefers-color-scheme: dark){h3{color:#cfe6ee}}
 .gh{margin:16px 4px 8px;color:var(--navy);font-size:14.5px}@media (prefers-color-scheme: dark){.gh{color:#cfe6ee}}
 .fld{margin-bottom:12px}.fld label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}.fld em{color:var(--red)}
@@ -54,6 +54,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);border-col
 .kvl .kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.kvl .kv:last-child{border:none}.kv span{color:var(--muted);font-size:13.5px}.kv b{text-align:left;font-weight:600;word-break:break-word}
 .thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.th{position:relative;width:calc(33.3% - 6px);aspect-ratio:1}.th img{width:100%;height:100%;object-fit:cover;border-radius:10px}.th button{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;border:none;background:rgba(0,0,0,.65);color:#fff}
 .toast{position:fixed;bottom:calc(90px + var(--sa));left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;z-index:50;max-width:92vw;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.35)}.toast.err{background:var(--red)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;display:flex;align-items:flex-end;justify-content:center}.sheet{background:var(--card);width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 14px calc(20px + var(--sa))}
+.chk{display:flex;align-items:center;gap:10px;margin:8px 0 12px;font-weight:600}.chk input{width:22px;height:22px}
+.chips{display:flex;gap:6px;margin:6px 0 10px;overflow-x:auto}.chips button{flex:none;padding:8px 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:13.5px}.chips button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.dl{margin:-2px 0 8px}
 /* الطباعة / PDF */
 .ptool{display:flex;gap:8px;padding:10px;background:var(--navy);position:sticky;top:0}.ptool .btn{flex:1;min-height:44px}
 .doc{background:#fff;color:#111;padding:16px;font-size:12.5px}.doc h2{margin:2px 0;color:#1f3a5f}.dh{display:flex;justify-content:space-between;border-bottom:3px solid #1f3a5f;padding-bottom:8px;margin-bottom:10px}.org{font-size:12px;color:#555}.pn{font-weight:600}.dd{text-align:left;font-size:12px}
@@ -164,7 +168,9 @@ function compute(p, S) {
     else st = (s != null && track > s) ? 'متأخر' : 'لم يبدأ';
     P += w * plan; A += w * it.act;
     if (st === 'مكتمل') done++; else if (st === 'متأخر') late++; else if (st === 'قيد التنفيذ') prog++; else nstart++;
-    return {i: k + 1, name: it.name, start: it.start, end: diso(e), dur: it.dur, plan, act: it.act, dev: plan - it.act, status: st, weight: w};
+    const aS = it.actStart || null, aD = it.actDur || null, aE = aS && aD ? diso(dnum(aS) + aD) : (it.actEnd || null);
+    return {i: k + 1, name: it.name, start: it.start, end: diso(e), dur: it.dur, plan, act: it.act, dev: plan - it.act, status: st, weight: w,
+            aStart: aS, aDur: aD, aEnd: aE, startDelay: (aS && s != null) ? dnum(aS) - s : null, durDiff: (aD && it.dur) ? aD - it.dur : null};
   });
   const dev = P - A, startN = dnum(p.start) ?? Math.min(...rows.filter(r => r.start).map(r => dnum(r.start)));
   const endN = dnum(p.start) != null && p.duration ? dnum(p.start) + p.duration : Math.max(...rows.filter(r => r.end).map(r => dnum(r.end)));
@@ -209,7 +215,7 @@ function barsH(items, series, opt = {}) {
 /* ============ نموذج البيانات ============ */
 const DEFAULT_SET = {org: '', high: 0.15, mid: 0.05, recName: '', recWhats: '', recEmail: ''};
 let PROJECTS = [], SET = {...DEFAULT_SET};
-async function loadAll() { PROJECTS = (await DB.all()) || []; SET = {...DEFAULT_SET, ...((await DB.getMeta('settings')) || {})}; }
+async function loadAll() { PROJECTS = ((await DB.all()) || []).map(p => { p.statements = p.statements || []; p.reports = p.reports || []; return p; }); SET = {...DEFAULT_SET, ...((await DB.getMeta('settings')) || {})}; }
 const saveSettings = () => DB.setMeta('settings', SET);
 const saveProject = p => DB.put(p);
 const getP = id => PROJECTS.find(p => p.id === id);
@@ -217,7 +223,7 @@ const uid = () => 'p' + Date.now().toString(36) + Math.random().toString(36).sli
 const META_FIELDS = [   // [key, label, type, required, group]
   ['name', 'اسم المشروع', 'text', 1], ['code', 'كود المشروع', 'text', 1], ['contractNo', 'رقم العقد', 'text', 1],
   ['owner', 'الجهة المالكة (صاحب العمل)', 'text'], ['contractor', 'الجهة المنفذة (المقاول)', 'text'], ['consultant', 'الجهة المشرفة / الاستشاري', 'text'],
-  ['location', 'موقع المشروع', 'text'], ['value', 'قيمة العقد', 'text'], ['signDate', 'تاريخ توقيع العقد', 'date'],
+  ['location', 'موقع المشروع', 'text'], ['value', 'قيمة العقد', 'text'], ['currency', 'العملة (مثل: ل.س)', 'text'], ['signDate', 'تاريخ توقيع العقد', 'date'],
   ['startDate', 'تاريخ المباشرة', 'date', 1], ['contractDays', 'مدة العقد (يوم)', 'number', 1],
   ['engineer', 'اسم مهندس الموقع', 'text'], ['engineerPhone', 'هاتف مهندس الموقع', 'tel'],
   ['recName', 'الجهة المرسَل إليها التقارير', 'text'], ['recWhats', 'واتساب الجهة (بصيغة دولية 9639xxxxxxxx)', 'tel'], ['recEmail', 'بريد الجهة', 'email'],
@@ -227,30 +233,31 @@ const WEATHER = ['مشمس', 'غائم', 'ممطر', 'عاصف', 'حار', 'با
 const REPORT_TYPES = ['يومي', 'أسبوعي', 'نصف شهري', 'شهري', 'خاص'];
 function newProject(sched, meta) {
   return {id: uid(), meta, file: sched.file, start: sched.start, duration: sched.duration, tracking: todayISO(), weightMode: sched.weightMode,
-          items: sched.items.map(i => ({...i, note: ''})), reports: [], createdAt: Date.now()};
+          items: sched.items.map(i => ({...i, note: ''})), reports: [], statements: [], createdAt: Date.now()};
 }
 function metaFromSchedule(s) {
   return {name: s.name, startDate: s.start || '', contractDays: s.duration || '', recName: SET.recName, recWhats: SET.recWhats, recEmail: SET.recEmail};
 }
 function mergeSchedule(p, s) {   // تحديث البرنامج الزمني مع الحفاظ على التقدم المُدخل
   const old = Object.fromEntries(p.items.map(i => [normName(i.name), i]));
-  p.items = s.items.map(i => { const o = old[normName(i.name)]; return o ? {...i, act: o.act, actStart: o.actStart, actEnd: o.actEnd, note: o.note || ''} : {...i, note: ''}; });
+  p.items = s.items.map(i => { const o = old[normName(i.name)]; return o ? {...i, act: o.act, actStart: o.actStart || i.actStart, actDur: o.actDur || i.actDur, durAuto: o.durAuto, actEnd: o.actEnd, note: o.note || ''} : {...i, note: ''}; });
   p.start = s.start; p.duration = s.duration; p.weightMode = s.weightMode; p.file = s.file;
 }
 const normName = s => String(s || '').replace(/\s+/g, ' ').trim();
 function setProgress(p, idx, val) {
   const it = p.items[idx], t = p.tracking || todayISO(); it.act = Math.max(0, Math.min(1, val));
-  if (it.act > 0 && !it.actStart) it.actStart = t; if (it.act <= 0) it.actStart = null;
-  if (it.act >= 1) it.actEnd = it.actEnd || t; else it.actEnd = null;
+  if (it.act > 0 && !it.actStart) it.actStart = t; if (it.act <= 0) { it.actStart = null; it.actDur = null; it.durAuto = false; }
+  if (it.act >= 1) { if (it.actStart && !it.actDur) { it.actDur = Math.max(1, dnum(t) - dnum(it.actStart)); it.durAuto = true; } }
+  else if (it.durAuto) { it.actDur = null; it.durAuto = false; }
 }
-function snapshotOf(p, date) { return p.items.map(i => ({name: i.name, dur: i.dur, start: i.start, act: i.act, actStart: i.actStart, actEnd: i.actEnd, note: i.note || ''})); }
+function snapshotOf(p, date) { return p.items.map(i => ({name: i.name, dur: i.dur, start: i.start, act: i.act, actStart: i.actStart || null, actDur: i.actDur || null, actEnd: i.actEnd || null, note: i.note || ''})); }
 function viewOf(p, r) {   // مشروع مؤقت يمثل حالة التقرير وقتها
   const q = {...p, tracking: r.date, items: r.items}; return {q, m: compute(q, SET)};
 }
 function createReport(p, f) {
   const no = (p.reports.reduce((a, r) => Math.max(a, r.no), 0)) + 1;
   const r = {id: uid(), no, type: f.type, date: f.date, from: f.from, to: f.to, workers: f.workers, weather: f.weather, issues: f.issues, nextPlan: f.nextPlan, notes: f.notes,
-             photos: f.photos || [], items: snapshotOf(p), createdAt: Date.now(), sentAt: null};
+             photos: f.photos || [], items: snapshotOf(p), fin: JSON.parse(JSON.stringify(p.statements || [])), createdAt: Date.now(), sentAt: null};
   p.tracking = f.date; const m = compute({...p, items: r.items, tracking: r.date}, SET); r.planned = m.planned; r.actual = m.actual;
   p.reports.push(r); return r;
 }
@@ -261,6 +268,21 @@ function resizeImage(file, max = 1280, q = 0.72) {
     img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('تعذّر قراءة الصورة')); }; img.src = url; });
 }
 const ago = ts => { if (!ts) return ''; const d = Math.floor((Date.now() - ts) / DAY); return d <= 0 ? 'اليوم' : d === 1 ? 'أمس' : 'قبل ' + d + ' يوم'; };
+
+/* ============ الكشوف المالية ============ */
+const numOf = s => { const v = parseFloat(String(s ?? '').replace(/[^\d.\-]/g, '')); return isNaN(v) ? null : v; };
+const money = (n, cur) => (n == null || isNaN(n) ? '—' : Math.round(n).toLocaleString('en-US')) + (cur ? ' ' + cur : '');
+const paidAmt = s => numOf(s.paidAmount == null || s.paidAmount === '' ? s.amount : s.paidAmount) || 0;
+const STMT_KINDS = ['كشف مرحلي', 'كشف نهائي', 'كشف حساب', 'سلفة / دفعة مقدمة', 'أخرى'];
+function finOf(st, meta) {
+  st = st || []; const cv = numOf(meta && meta.value) || 0, issued = st.reduce((a, s) => a + (numOf(s.amount) || 0), 0), pl = st.filter(s => s.paid);
+  const paid = pl.reduce((a, s) => a + paidAmt(s), 0), dl = pl.filter(s => s.date && s.paidDate).map(s => dnum(s.paidDate) - dnum(s.date));
+  return {cv, issued, paid, unpaid: issued - paid, n: st.length, nPaid: pl.length, nUnpaid: st.length - pl.length, pIssued: cv ? issued / cv : null, pPaid: cv ? paid / cv : null,
+          avgDelay: dl.length ? dl.reduce((a, b) => a + b, 0) / dl.length : null, maxDelay: dl.length ? Math.max(...dl) : null};
+}
+const nextStmtNo = p => (p.statements || []).reduce((a, s) => Math.max(a, +s.no || 0), 0) + 1;
+
+const nK = n => n === 1 ? 'كشف واحد' : n === 2 ? 'كشفان' : n >= 3 && n <= 10 ? n + ' كشوف' : n + ' كشفاً';
 
 /* ============ كاتب ملفات xlsx (بدون مكتبات) ============ */
 const XW = (() => {
@@ -401,6 +423,7 @@ const SFILL = {'مكتمل': 'DDEFD9', 'قيد التنفيذ': 'CFE8F0', 'مت�
 const HDR = {b: 1, color: 'FFFFFF', bg: TEAL, h: 'center', wrap: 1, border: 1, sz: 10};
 const CELL = (o = {}) => ({border: 1, sz: 10, v: 'center', ...o});
 const KMAP = {'انحراف مرتفع': 'b-r', 'انحراف متوسط': 'b-a', 'ضمن المخطط': 'b-g', 'مكتمل': 'b-t', 'لم يبدأ': 'b-n', 'قيد التنفيذ': 'b-t', 'متأخر': 'b-r'};
+const NC = 14;   // عدد أعمدة الورقة الرئيسية
 
 function titleBlock(sh, text, sub, ncols) {
   sh.set(1, 1, text, {b: 1, sz: 15, color: 'FFFFFF', bg: NAVY, h: 'right', indent: 1}); sh.fill(1, 2, ncols, {bg: NAVY}); sh.merge(1, 1, 1, ncols); sh.rh[1] = 34;
@@ -411,50 +434,77 @@ function cards(sh, r, c0, items, step = 2) {
   items.forEach((it, i) => { const c = c0 + i * step;
     [r, r + 1, r + 2].forEach(rr => { sh.fill(rr, c, c + step - 1, {border: 1}); sh.merge(rr, c, rr, c + step - 1); });
     sh.set(r, c, it[0], {b: 1, sz: 9, color: 'FFFFFF', bg: TEAL, h: 'center', wrap: 1, border: 1}); sh.fill(r, c + 1, c + step - 1, {bg: TEAL, border: 1});
-    sh.set(r + 1, c, it[1] == null ? '—' : it[1], {b: 1, sz: 18, color: NAVY, h: 'center', border: 1, fmt: it[3]}); sh.set(r + 2, c, it[2] || '', {sz: 8, color: '555555', h: 'center', wrap: 1, border: 1}); });
+    sh.set(r + 1, c, it[1] == null ? '—' : it[1], {b: 1, sz: 16, color: NAVY, h: 'center', border: 1, fmt: it[3]}); sh.set(r + 2, c, it[2] || '', {sz: 8, color: '555555', h: 'center', wrap: 1, border: 1}); });
   sh.rh[r] = 28; sh.rh[r + 1] = 34; sh.rh[r + 2] = 26;
 }
-function kvRow(sh, r, left, right) {
+function kvRow(sh, r, left, right, endCol = NC) {
   const put = (lc1, lc2, vc1, vc2, kv) => { if (!kv) return;
     sh.set(r, lc1, kv[0], {b: 1, sz: 10, bg: LIGHT, border: 1, h: 'right', indent: 1}); if (lc2 > lc1) { sh.fill(r, lc1 + 1, lc2, {bg: LIGHT, border: 1}); sh.merge(r, lc1, r, lc2); }
     sh.set(r, vc1, kv[1] == null || kv[1] === '' ? '—' : kv[1], {sz: 10, border: 1, h: 'right', indent: 1, wrap: 1}); sh.fill(r, vc1 + 1, vc2, {border: 1}); sh.merge(r, vc1, r, vc2); };
-  put(2, 2, 3, 5, left); put(6, 7, 8, 11, right); sh.rh[r] = 22;
+  put(2, 2, 3, 5, left); put(6, 7, 8, endCol, right); sh.rh[r] = 22;
 }
 const fmtD = s => s || '—';
+const dateCell = v => (typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v)) ? {d: v} : v;
 
 function buildReportXlsx(p, r) {
-  const {q, m} = viewOf(p, r), M = p.meta, wb = new XW.Workbook(), sh = wb.sheet('التقرير الدوري', {tab: NAVY}), hs = wb.sheet('سجل التقارير', {tab: '8A6FBF'});
-  const cend = contractEnd(M), elapsed = M.startDate ? Math.max(0, dnum(r.date) - dnum(M.startDate)) : null;
-  sh.widths = [5, 38, 13, 13, 9, 11, 11, 11, 11, 13, 32];
-  titleBlock(sh, M.name + (M.code ? '  (' + M.code + ')' : ''), 'تقرير ' + r.type + ' رقم ' + r.no + '   |   الفترة: ' + fmtD(r.from) + ' إلى ' + fmtD(r.to) + '   |   تاريخ التقرير: ' + r.date + (SET.org ? '   |   ' + SET.org : ''), 11);
-  secBar(sh, 4, 'بيانات المشروع والعقد', 1, 11);
+  const {m} = viewOf(p, r), M = p.meta, wb = new XW.Workbook(), sh = wb.sheet('التقرير الدوري', {tab: NAVY}), fsh = wb.sheet('الوضع المالي', {tab: 'E0A33A'}), hs = wb.sheet('سجل التقارير', {tab: '8A6FBF'});
+  const cend = contractEnd(M), elapsed = M.startDate ? Math.max(0, dnum(r.date) - dnum(M.startDate)) : null, st = r.fin || [], F = finOf(st, M), cur = M.currency || '';
+  sh.widths = [5, 36, 12, 12, 8, 9, 10, 10, 10, 12, 12, 10, 10, 30];
+  titleBlock(sh, M.name + (M.code ? '  (' + M.code + ')' : ''), 'تقرير ' + r.type + ' رقم ' + r.no + '   |   الفترة: ' + fmtD(r.from) + ' إلى ' + fmtD(r.to) + '   |   تاريخ التقرير: ' + r.date + (SET.org ? '   |   ' + SET.org : ''), NC);
+  secBar(sh, 4, 'بيانات المشروع والعقد', 1, NC);
   kvRow(sh, 5, ['رقم العقد', M.contractNo], ['كود المشروع', M.code]); kvRow(sh, 6, ['الجهة المالكة', M.owner], ['الجهة المنفذة (المقاول)', M.contractor]);
-  kvRow(sh, 7, ['الجهة المشرفة', M.consultant], ['موقع المشروع', M.location]); kvRow(sh, 8, ['قيمة العقد', M.value], ['تاريخ توقيع العقد', M.signDate]);
+  kvRow(sh, 7, ['الجهة المشرفة', M.consultant], ['موقع المشروع', M.location]); kvRow(sh, 8, ['قيمة العقد', M.value ? M.value + (cur ? ' ' + cur : '') : ''], ['تاريخ توقيع العقد', M.signDate]);
   kvRow(sh, 9, ['تاريخ المباشرة', M.startDate], ['تاريخ الانتهاء التعاقدي', cend]); kvRow(sh, 10, ['مدة العقد (يوم)', M.contractDays], ['مهندس الموقع', (M.engineer || '') + (M.engineerPhone ? '  –  ' + M.engineerPhone : '')]);
-  secBar(sh, 12, 'مؤشرات الأداء حتى ' + r.date, 1, 11);
+  secBar(sh, 12, 'مؤشرات الأداء حتى ' + r.date, 1, NC);
   cards(sh, 13, 2, [['الإنجاز المخطط', m.planned, 'حتى ' + r.date, 'pct'], ['الإنجاز الفعلي', m.actual, m.state, 'pct'], ['الانحراف', m.dev, 'المخطط − الفعلي', 'pct'],
-    ['المدة المنقضية (يوم)', elapsed, M.contractDays ? 'من ' + M.contractDays + ' يوماً' : ''], ['الأيام المتبقية للعقد', cend ? dnum(cend) - dnum(r.date) : m.remaining, cend ? 'حتى ' + cend : 'حتى ' + m.end]], 2);
+    ['المدة المنقضية (يوم)', elapsed, M.contractDays ? 'من ' + M.contractDays + ' يوماً' : ''], ['الأيام المتبقية للعقد', cend ? dnum(cend) - dnum(r.date) : m.remaining, cend ? 'حتى ' + cend : 'حتى ' + m.end], ['المسدد للمقاول', F.pPaid, F.cv ? 'من قيمة العقد' : 'أدخل قيمة العقد', 'pct']], 2);
   kvRow(sh, 17, ['عدد العمال', r.workers], ['حالة الطقس', r.weather]); kvRow(sh, 18, ['بنود مكتملة / متأخرة', m.done + ' / ' + m.late + '  (من ' + m.n + ')'], ['بنود قيد التنفيذ / لم تبدأ', m.prog + ' / ' + m.nstart]);
-  secBar(sh, 20, 'تقدم بنود البرنامج الزمني', 1, 11);
-  const rows = m.rows.map((t, i) => [t.i, t.name, t.start, t.end, t.dur, t.weight, t.plan, t.act, t.dev, t.status, r.items[i].note || '']);
-  const hd = ['م', 'البند', 'البداية', 'النهاية', 'المدة', 'الوزن', 'المخطط', 'الفعلي', 'الانحراف', 'الحالة', 'ملاحظات'], r0 = 21, fm = [null, null, 'date', 'date', null, 'pct1', 'pct', 'pct', 'pct', null, null];
-  hd.forEach((h, j) => sh.set(r0, 1 + j, h, HDR)); sh.rh[r0] = 30;
-  rows.forEach((row, i) => row.forEach((v, j) => { let val = v; if (typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v) && fm[j] === 'date') val = {d: v};
-    sh.set(r0 + 1 + i, 1 + j, val, CELL({h: (j === 1 || j === 10) ? 'right' : 'center', fmt: fm[j], wrap: (j === 1 || j === 10) ? 1 : 0, bg: j === 9 ? SFILL[v] : null})); }));
+  kvRow(sh, 19, ['الكشوف المصروفة', nK(F.n) + ' بقيمة ' + money(F.issued, cur)], ['الكشوف المنفذة (المسدّدة)', nK(F.nPaid) + ' بقيمة ' + money(F.paid, cur) + '  |  غير المسدد: ' + money(F.unpaid, cur)]);
+  secBar(sh, 21, 'تقدم بنود البرنامج الزمني (المخطط والفعلي)', 1, NC);
+  const rows = m.rows.map((t, i) => [t.i, t.name, t.start, t.end, t.dur, t.weight, t.plan, t.act, t.dev, t.status, t.aStart, t.aDur, t.startDelay, r.items[i].note || '']);
+  const hd = ['م', 'البند', 'البداية المخططة', 'النهاية المخططة', 'المدة', 'الوزن', 'المخطط', 'الفعلي', 'الانحراف', 'الحالة', 'البداية الفعلية', 'المدة الفعلية (يوم)', 'تأخر البدء (يوم)', 'ملاحظات'];
+  const r0 = 22, fm = [null, null, 'date', 'date', null, 'pct1', 'pct', 'pct', 'pct', null, 'date', null, null, null];
+  hd.forEach((h, j) => sh.set(r0, 1 + j, h, HDR)); sh.rh[r0] = 32;
+  rows.forEach((row, i) => row.forEach((v, j) => sh.set(r0 + 1 + i, 1 + j, fm[j] === 'date' ? dateCell(v) : v, CELL({h: (j === 1 || j === 13) ? 'right' : 'center', fmt: fm[j], wrap: (j === 1 || j === 13) ? 1 : 0, bg: j === 9 ? SFILL[v] : null}))));
   const last = r0 + rows.length; let cr = last + 2;
+  const ch = Math.max(7.5, 0.7 * rows.length + 3);
   sh.chart({kind: 'bar', title: 'المخطط مقابل الفعلي لكل بند', cat: XW.absRef(sh.name, r0 + 1, 2, last, 2), max: 1, fmt: '0%',
-    series: [{name: 'المخطط', val: XW.absRef(sh.name, r0 + 1, 7, last, 7), color: '9DB4CE'}, {name: 'الفعلي', val: XW.absRef(sh.name, r0 + 1, 8, last, 8), color: TEAL}]}, cr, 2, 24, Math.max(7.5, 0.7 * rows.length + 3));
-  cr += Math.ceil(Math.max(7.5, 0.7 * rows.length + 3) / 0.53) + 2;
+    series: [{name: 'المخطط', val: XW.absRef(sh.name, r0 + 1, 7, last, 7), color: '9DB4CE'}, {name: 'الفعلي', val: XW.absRef(sh.name, r0 + 1, 8, last, 8), color: TEAL}]}, cr, 2, 26, ch);
+  cr += Math.ceil(ch / 0.53) + 2;
   [['المعوقات والمشاكل', r.issues], ['خطة الأعمال للفترة القادمة', r.nextPlan], ['ملاحظات عامة', r.notes]].forEach(([t, v]) => {
-    secBar(sh, cr, t, 1, 11); cr++; sh.set(cr, 2, v || 'لا يوجد', {sz: 10, wrap: 1, h: 'right', v: 'top', indent: 1}); sh.merge(cr, 2, cr, 11); sh.rh[cr] = Math.max(24, 16 * Math.ceil(((v || '').length + 1) / 120)); cr += 2; });
+    secBar(sh, cr, t, 1, NC); cr++; sh.set(cr, 2, v || 'لا يوجد', {sz: 10, wrap: 1, h: 'right', v: 'top', indent: 1}); sh.merge(cr, 2, cr, NC); sh.rh[cr] = Math.max(24, 16 * Math.ceil(((v || '').length + 1) / 130)); cr += 2; });
   if (r.photos && r.photos.length) { sh.set(cr, 2, 'عدد الصور المرفقة بالموقع: ' + r.photos.length + ' (تُرفق في نسخة PDF)', {sz: 10, i: 1, color: '555555'}); cr += 2; }
-  sh.set(cr + 1, 2, 'مهندس الموقع: ' + (M.engineer || '................'), {b: 1, sz: 11}); sh.set(cr + 1, 7, 'الجهة المستلمة: ' + (M.recName || SET.recName || '................'), {b: 1, sz: 11});
-  /* سجل التقارير */
-  const all = p.reports.slice().sort((a, b) => a.no - b.no); hs.widths = [6, 10, 13, 13, 13, 11, 11, 11, 11, 14];
-  titleBlock(hs, 'سجل التقارير الدورية – ' + M.name, 'منحنى التقدم عبر التقارير', 10);
-  const hrows = all.map(x => { const mm = viewOf(p, x).m; return [x.no, x.type, x.date, x.from || '', x.to || '', mm.planned, mm.actual, mm.dev, x.workers || '', x.sentAt ? 'أُرسل' : '—']; });
-  ['رقم', 'النوع', 'تاريخ التقرير', 'من', 'إلى', 'المخطط', 'الفعلي', 'الانحراف', 'العمال', 'الإرسال'].forEach((h, j) => hs.set(4, 1 + j, h, HDR)); hs.rh[4] = 28;
-  hrows.forEach((row, i) => row.forEach((v, j) => hs.set(5 + i, 1 + j, v, CELL({fmt: [5, 6, 7].includes(j) ? 'pct' : null}))));
+  sh.set(cr + 1, 2, 'مهندس الموقع: ' + (M.engineer || '................'), {b: 1, sz: 11}); sh.set(cr + 1, 8, 'الجهة المستلمة: ' + (M.recName || SET.recName || '................'), {b: 1, sz: 11});
+
+  /* ---- الوضع المالي ---- */
+  fsh.widths = [8, 18, 36, 14, 16, 14, 14, 16, 14, 30];
+  titleBlock(fsh, 'الوضع المالي – ' + M.name, 'الكشوف المصروفة والكشوف المنفذة (المسدّدة للمقاول) حتى ' + r.date + (cur ? '   |   العملة: ' + cur : ''), 10);
+  secBar(fsh, 4, 'ملخص الوضع المالي', 1, 10);
+  cards(fsh, 5, 1, [['قيمة العقد', F.cv || null, '', 'int'], ['الكشوف المصروفة', F.issued, nK(F.n), 'int'], ['المسدَّد للمقاول (المنفذ)', F.paid, nK(F.nPaid), 'int'], ['غير المسدَّد', F.unpaid, nK(F.nUnpaid), 'int'], ['نسبة الصرف من العقد', F.pIssued, 'مقابل إنجاز فعلي ' + pct(m.actual), 'pct']], 2);
+  kvRow(fsh, 9, ['نسبة المسدد من العقد', F.pPaid == null ? '—' : pct(F.pPaid)], ['متوسط مدة التسديد (يوم)', F.avgDelay == null ? '—' : Math.round(F.avgDelay) + '  (أقصاها ' + F.maxDelay + ')'], 10);
+  secBar(fsh, 11, 'سجل الكشوف المالية', 1, 10);
+  const sorted = st.slice().sort((a, b) => (+a.no || 0) - (+b.no || 0));
+  const frows = sorted.map(s => [s.no, s.kind || '', s.desc || '', s.date, numOf(s.amount), s.paid ? 'منفذ (مسدَّد)' : 'مصروف – بانتظار التسديد', s.paid ? s.paidDate : null, s.paid ? paidAmt(s) : null,
+    (s.paid && s.date && s.paidDate) ? dnum(s.paidDate) - dnum(s.date) : null, s.notes || '']);
+  const fh = ['رقم الكشف', 'النوع', 'البيان / الفترة', 'تاريخ الصرف', 'قيمة الكشف', 'الحالة', 'تاريخ التسديد', 'المبلغ المسدَّد', 'أيام حتى التسديد', 'ملاحظات'], ffm = [null, null, null, 'date', 'int', null, 'date', 'int', null, null];
+  fh.forEach((h, j) => fsh.set(12, 1 + j, h, HDR)); fsh.rh[12] = 30;
+  frows.forEach((row, i) => row.forEach((v, j) => fsh.set(13 + i, 1 + j, ffm[j] === 'date' ? dateCell(v) : v, CELL({h: (j === 2 || j === 9) ? 'right' : 'center', fmt: ffm[j], wrap: (j === 2 || j === 9) ? 1 : 0, bg: j === 5 ? (row[5].startsWith('منفذ') ? 'DDEFD9' : 'FFF0C2') : null}))));
+  const fl = 13 + frows.length;
+  if (frows.length) {
+    fsh.set(fl, 3, 'الإجمالي', CELL({b: 1, bg: LIGHT, h: 'right'})); fsh.set(fl, 5, F.issued, CELL({b: 1, bg: LIGHT, fmt: 'int'})); fsh.set(fl, 8, F.paid, CELL({b: 1, bg: LIGHT, fmt: 'int'}));
+    for (const c of [1, 2, 4, 6, 7, 9, 10]) fsh.set(fl, c, null, CELL({bg: LIGHT}));
+    const fch = Math.max(7, 0.6 * frows.length + 3.5);
+    fsh.chart({kind: 'col', title: 'قيمة الكشوف مقابل المسدَّد', cat: XW.absRef(fsh.name, 13, 1, fl - 1, 1), fmt: '#,##0',
+      series: [{name: 'قيمة الكشف', val: XW.absRef(fsh.name, 13, 5, fl - 1, 5), color: '9DB4CE'}, {name: 'المسدَّد', val: XW.absRef(fsh.name, 13, 8, fl - 1, 8), color: TEAL}]}, fl + 2, 2, 22, fch);
+  } else fsh.set(13, 1, 'لا توجد كشوف مالية مسجّلة حتى تاريخ هذا التقرير.', {b: 1, sz: 11, color: '555555'});
+  fsh.freeze = {row: 13, col: 1};
+
+  /* ---- سجل التقارير ---- */
+  const all = p.reports.slice().sort((a, b) => a.no - b.no); hs.widths = [6, 10, 13, 13, 13, 11, 11, 11, 11, 14, 14, 14];
+  titleBlock(hs, 'سجل التقارير الدورية – ' + M.name, 'منحنى التقدم عبر التقارير', 12);
+  const hrows = all.map(x => { const mm = viewOf(p, x).m, ff = finOf(x.fin || [], M); return [x.no, x.type, x.date, x.from || '', x.to || '', mm.planned, mm.actual, mm.dev, x.workers || '', x.sentAt ? 'أُرسل' : '—', ff.issued || null, ff.paid || null]; });
+  ['رقم', 'النوع', 'تاريخ التقرير', 'من', 'إلى', 'المخطط', 'الفعلي', 'الانحراف', 'العمال', 'الإرسال', 'الكشوف المصروفة', 'المسدَّد'].forEach((h, j) => hs.set(4, 1 + j, h, HDR)); hs.rh[4] = 28;
+  hrows.forEach((row, i) => row.forEach((v, j) => hs.set(5 + i, 1 + j, v, CELL({fmt: [5, 6, 7].includes(j) ? 'pct' : [10, 11].includes(j) ? 'int' : null}))));
   if (all.length >= 2) hs.chart({kind: 'line', title: 'منحنى التقدم: المخطط والفعلي', cat: XW.absRef(hs.name, 5, 3, 4 + all.length, 3),
     series: [{name: 'المخطط', val: XW.absRef(hs.name, 5, 6, 4 + all.length, 6), color: '9DB4CE'}, {name: 'الفعلي', val: XW.absRef(hs.name, 5, 7, 4 + all.length, 7), color: TEAL}]}, 7 + all.length, 1, 20, 8);
   return wb.build();
@@ -462,10 +512,11 @@ function buildReportXlsx(p, r) {
 
 /* ============ نص الرسالة (واتساب) ============ */
 function reportText(p, r) {
-  const {m} = viewOf(p, r), M = p.meta, late = m.rows.filter(x => x.status === 'متأخر');
+  const {m} = viewOf(p, r), M = p.meta, late = m.rows.filter(x => x.status === 'متأخر'), F = finOf(r.fin || [], M), cur = M.currency || '';
   let t = '📋 *تقرير ' + r.type + ' رقم ' + r.no + '*\n' + 'المشروع: ' + M.name + (M.code ? ' (' + M.code + ')' : '') + '\nرقم العقد: ' + (M.contractNo || '—') + '\nتاريخ التقرير: ' + r.date + (r.from ? '\nالفترة: ' + r.from + ' → ' + r.to : '') +
     '\n\n📊 الإنجاز المخطط: ' + pct(m.planned) + '\n✅ الإنجاز الفعلي: ' + pct(m.actual) + '\n⚠️ الانحراف: ' + pct(m.dev) + ' (' + m.state + ')\nالأيام المتبقية: ' + (contractEnd(M) ? dnum(contractEnd(M)) - dnum(r.date) : m.remaining) +
     '\nبنود: ' + m.done + ' مكتمل، ' + m.prog + ' قيد التنفيذ، ' + m.late + ' متأخر، ' + m.nstart + ' لم يبدأ';
+  if (F.n) t += '\n\n💰 الكشوف المالية:\n• المصروفة: ' + F.n + ' بقيمة ' + money(F.issued, cur) + '\n• المنفذة (المسدّدة للمقاول): ' + F.nPaid + ' بقيمة ' + money(F.paid, cur) + '\n• غير المسدّد: ' + money(F.unpaid, cur) + (F.pPaid != null ? '\n• نسبة المسدد من العقد: ' + pct(F.pPaid) : '');
   if (late.length) t += '\n\n🔴 البنود المتأخرة:\n' + late.slice(0, 8).map(x => '• ' + x.name + ' (' + pct(x.act) + ' من ' + pct(x.plan) + ')').join('\n');
   if (r.workers) t += '\n\nعدد العمال: ' + r.workers; if (r.issues) t += '\n\n🚧 المعوقات: ' + r.issues; if (r.nextPlan) t += '\n\n📅 الخطة القادمة: ' + r.nextPlan;
   return t + '\n\nمهندس الموقع: ' + (M.engineer || '') + (M.engineerPhone ? ' – ' + M.engineerPhone : '');
@@ -473,15 +524,18 @@ function reportText(p, r) {
 
 /* ============ نسخة الطباعة / PDF ============ */
 function reportHTML(p, r) {
-  const {m} = viewOf(p, r), M = p.meta, cend = contractEnd(M), kv = (a, b) => '<tr><th>' + a + '</th><td>' + esc(b || '—') + '</td></tr>';
-  const rows = m.rows.map((t, i) => '<tr><td>' + t.i + '</td><td class="nm">' + esc(t.name) + '</td><td>' + fmtD(t.start) + '</td><td>' + fmtD(t.end) + '</td><td>' + pct(t.plan) + '</td><td><b>' + pct(t.act) + '</b></td><td>' + pct(t.dev) + '</td><td><span class="badge ' + (KMAP[t.status] || 'b-n') + '">' + t.status + '</span></td><td class="nm">' + esc(r.items[i].note || '') + '</td></tr>').join('');
+  const {m} = viewOf(p, r), M = p.meta, cend = contractEnd(M), cur = M.currency || '', F = finOf(r.fin || [], M), kv = (a, b) => '<tr><th>' + a + '</th><td>' + esc(b || '—') + '</td></tr>';
+  const rows = m.rows.map((t, i) => '<tr><td>' + t.i + '</td><td class="nm">' + esc(t.name) + '</td><td>' + fmtD(t.start) + '</td><td>' + fmtD(t.end) + '</td><td>' + pct(t.plan) + '</td><td><b>' + pct(t.act) + '</b></td><td>' + pct(t.dev) + '</td><td><span class="badge ' + (KMAP[t.status] || 'b-n') + '">' + t.status + '</span></td><td>' + fmtD(t.aStart) + '</td><td>' + (t.aDur ?? '—') + '</td><td class="nm">' + esc(r.items[i].note || '') + '</td></tr>').join('');
   const bars = barsH(m.rows.map(t => ({label: t.name, vals: [t.plan, t.act]})), [{name: 'المخطط', color: '#9db4ce'}, {name: 'الفعلي', color: '#2a7f8e'}], {max: 1, fmt: v => Math.round(v * 100) + '%', maxw: 700});
   const block = (t, v) => '<div class="pb"><h4>' + t + '</h4><p>' + (esc(v || 'لا يوجد').replace(/\n/g, '<br>')) + '</p></div>';
+  const st = (r.fin || []).slice().sort((a, b) => (+a.no || 0) - (+b.no || 0));
+  const fin = '<h4 class="st">الكشوف المالية</h4><div class="kp"><div><span>قيمة العقد</span><b>' + money(F.cv, '') + '</b></div><div><span>المصروفة (' + F.n + ')</span><b>' + money(F.issued, '') + '</b></div><div><span>المنفذة / المسدّدة (' + F.nPaid + ')</span><b>' + money(F.paid, '') + '</b></div><div><span>غير المسدّد</span><b>' + money(F.unpaid, '') + '</b></div><div><span>نسبة المسدد من العقد</span><b>' + (F.pPaid == null ? '—' : pct(F.pPaid)) + '</b></div></div>' +
+    (st.length ? '<table class="it"><thead><tr><th>الكشف</th><th>البيان</th><th>تاريخ الصرف</th><th>القيمة</th><th>الحالة</th><th>تاريخ التسديد</th><th>المسدَّد</th></tr></thead><tbody>' + st.map(s => '<tr><td>' + esc((s.kind || 'كشف') + ' ' + (s.no || '')) + '</td><td class="nm">' + esc(s.desc || '') + '</td><td>' + fmtD(s.date) + '</td><td>' + money(numOf(s.amount), '') + '</td><td>' + (s.paid ? '<span class="badge b-g">منفذ</span>' : '<span class="badge b-a">مصروف</span>') + '</td><td>' + (s.paid ? fmtD(s.paidDate) : '—') + '</td><td>' + (s.paid ? money(paidAmt(s), '') : '—') + '</td></tr>').join('') + '</tbody></table>' : '<p class="sub">لا توجد كشوف مسجّلة.</p>') + (cur ? '<div class="sub">العملة: ' + esc(cur) + '</div>' : '');
   return '<div class="doc"><div class="dh"><div><div class="org">' + esc(SET.org || '') + '</div><h2>تقرير ' + esc(r.type) + ' رقم ' + r.no + '</h2><div class="pn">' + esc(M.name) + (M.code ? ' — ' + esc(M.code) : '') + '</div></div><div class="dd">تاريخ التقرير<br><b>' + r.date + '</b>' + (r.from ? '<br>الفترة: ' + r.from + ' → ' + r.to : '') + '</div></div>' +
-    '<table class="kv"><tbody>' + kv('رقم العقد', M.contractNo) + kv('الجهة المالكة', M.owner) + kv('الجهة المنفذة', M.contractor) + kv('الجهة المشرفة', M.consultant) + kv('الموقع', M.location) + kv('قيمة العقد', M.value) + kv('تاريخ المباشرة', M.startDate) + kv('الانتهاء التعاقدي', cend) + kv('مهندس الموقع', (M.engineer || '') + (M.engineerPhone ? ' — ' + M.engineerPhone : '')) + kv('العمال / الطقس', (r.workers || '—') + ' / ' + (r.weather || '—')) + '</tbody></table>' +
+    '<table class="kv"><tbody>' + kv('رقم العقد', M.contractNo) + kv('الجهة المالكة', M.owner) + kv('الجهة المنفذة', M.contractor) + kv('الجهة المشرفة', M.consultant) + kv('الموقع', M.location) + kv('قيمة العقد', M.value ? M.value + (cur ? ' ' + cur : '') : '') + kv('تاريخ المباشرة', M.startDate) + kv('الانتهاء التعاقدي', cend) + kv('مهندس الموقع', (M.engineer || '') + (M.engineerPhone ? ' — ' + M.engineerPhone : '')) + kv('العمال / الطقس', (r.workers || '—') + ' / ' + (r.weather || '—')) + '</tbody></table>' +
     '<div class="kp"><div><span>المخطط</span><b>' + pct(m.planned) + '</b></div><div><span>الفعلي</span><b>' + pct(m.actual) + '</b></div><div><span>الانحراف</span><b>' + pct(m.dev) + '</b></div><div><span>المتبقي (يوم)</span><b>' + (cend ? dnum(cend) - dnum(r.date) : m.remaining) + '</b></div><div><span>البنود (مكتمل/متأخر)</span><b>' + m.done + '/' + m.late + '</b></div></div>' +
-    '<h4 class="st">تقدم البنود</h4><table class="it"><thead><tr><th>م</th><th>البند</th><th>البداية</th><th>النهاية</th><th>المخطط</th><th>الفعلي</th><th>الانحراف</th><th>الحالة</th><th>ملاحظات</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-    '<div class="chartw">' + bars + '</div>' + block('المعوقات والمشاكل', r.issues) + block('خطة الفترة القادمة', r.nextPlan) + block('ملاحظات عامة', r.notes) +
+    '<h4 class="st">تقدم البنود</h4><table class="it"><thead><tr><th>م</th><th>البند</th><th>البداية</th><th>النهاية</th><th>المخطط</th><th>الفعلي</th><th>الانحراف</th><th>الحالة</th><th>بداية فعلية</th><th>مدة فعلية</th><th>ملاحظات</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    '<div class="chartw">' + bars + '</div>' + fin + block('المعوقات والمشاكل', r.issues) + block('خطة الفترة القادمة', r.nextPlan) + block('ملاحظات عامة', r.notes) +
     ((r.photos || []).length ? '<h4 class="st">صور الموقع</h4><div class="ph">' + r.photos.map(s => '<img src="' + s + '">').join('') + '</div>' : '') +
     '<div class="sg"><div>مهندس الموقع<br><br><b>' + esc(M.engineer || '................') + '</b></div><div>الجهة المستلمة<br><br><b>' + esc(M.recName || SET.recName || '................') + '</b></div></div></div>';
 }
@@ -498,7 +552,7 @@ const fname = s => normName(s).replace(/[\\\/:*?"<>|]/g, '').replace(/\s+/g, '_'
 const bar = (a, p) => '<div class="pbar"><i class="pl" style="width:' + Math.round((p || 0) * 100) + '%"></i><i class="ac" style="width:' + Math.round((a || 0) * 100) + '%"></i></div>';
 const fieldHTML = (key, label, type, val, req) => '<div class="fld"><label>' + label + (req ? ' <em>*</em>' : '') + '</label>' + (type === 'area' ? '<textarea data-f="' + key + '" rows="3">' + esc(val || '') + '</textarea>' :
   '<input data-f="' + key + '" type="' + (type === 'number' ? 'number' : type === 'date' ? 'date' : type === 'tel' ? 'tel' : type === 'email' ? 'email' : 'text') + '"' + (type === 'number' ? ' inputmode="numeric"' : '') + ' value="' + esc(val ?? '') + '">') + '</div>';
-const GROUPS = [['بيانات المشروع والعقد', ['name', 'code', 'contractNo', 'location', 'value', 'signDate', 'startDate', 'contractDays']], ['الجهات', ['owner', 'contractor', 'consultant']], ['مهندس الموقع', ['engineer', 'engineerPhone']],
+const GROUPS = [['بيانات المشروع والعقد', ['name', 'code', 'contractNo', 'location', 'value', 'currency', 'signDate', 'startDate', 'contractDays']], ['الجهات', ['owner', 'contractor', 'consultant']], ['مهندس الموقع', ['engineer', 'engineerPhone']],
   ['الجهة المرسَل إليها التقارير', ['recName', 'recWhats', 'recEmail']], ['ملاحظات', ['notes']]];
 function metaForm(meta) { return GROUPS.map(([t, ks]) => '<h4 class="gh">' + t + '</h4>' + ks.map(k => { const f = META_FIELDS.find(x => x[0] === k); return fieldHTML(k, f[1], f[2], meta[k], f[3]); }).join('')).join(''); }
 function readMeta(root) {
@@ -559,6 +613,8 @@ function projectPage(p, tab) {
       '<div class="legend"><span><i style="background:#9db4ce"></i>المخطط</span><span><i style="background:#2a7f8e"></i>الفعلي</span></div></div>' +
       '<div class="kg"><div class="k"><span>الانحراف</span><b>' + pct(m.dev) + '</b></div><div class="k"><span>' + (left < 0 ? 'تجاوز المدة (يوم)' : 'الأيام المتبقية') + '</span><b class="' + (left < 0 ? 'rd' : '') + '">' + Math.abs(left) + '</b></div><div class="k"><span>بنود متأخرة</span><b class="rd">' + m.late + '</b></div><div class="k"><span>بنود مكتملة</span><b class="gn">' + m.done + '/' + m.n + '</b></div></div>' +
       '<div class="btns"><a class="btn big pri" href="#/p/' + p.id + '/prog">✏️ تحديث تقدم الأعمال</a><a class="btn big" href="#/p/' + p.id + '/newrep">📤 إنشاء تقرير وإرساله</a></div>';
+    const FF = finOf(p.statements, M);
+    body += '<a class="card li" href="#/p/' + p.id + '/fin"><div class="row sp"><b>💰 الوضع المالي</b><span class="sub">' + FF.n + ' كشف</span></div>' + bar(FF.pPaid, FF.pIssued) + '<div class="row sp small"><span>مصروف <b>' + (FF.pIssued == null ? '—' : pct(FF.pIssued)) + '</b></span><span>مسدّد <b>' + (FF.pPaid == null ? '—' : pct(FF.pPaid)) + '</b></span><span>غير مسدّد <b>' + money(FF.unpaid, M.currency) + '</b></span></div></a>';
     if (late.length) body += '<h4 class="gh">أبرز البنود المتأخرة</h4>' + late.slice(0, 5).map(r => '<div class="card li"><div class="row sp"><b>' + esc(r.name) + '</b><span class="rd">' + pct(r.act) + '</span></div><div class="sub">المخطط ' + pct(r.plan) + ' · انحراف ' + pct(r.dev) + '</div></div>').join('');
     if (last) body += '<h4 class="gh">آخر تقرير</h4><a class="card li" href="#/p/' + p.id + '/r/' + last.id + '"><div class="row sp"><b>تقرير ' + esc(last.type) + ' رقم ' + last.no + '</b><span class="sub">' + last.date + '</span></div><div class="sub">فعلي ' + pct(last.actual) + ' · مخطط ' + pct(last.planned) + (last.sentAt ? ' · ✔ أُرسل' : ' · لم يُرسل بعد') + '</div></a>';
   } else if (tab === 'prog') {
@@ -566,8 +622,12 @@ function projectPage(p, tab) {
       m.rows.map((r, k) => '<div class="card it" data-k="' + k + '"><div class="row sp"><b>' + r.i + '. ' + esc(r.name) + '</b>' + badge(r.status) + '</div><div class="sub">' + fdate(r.start) + ' → ' + fdate(r.end) + ' · المخطط ' + pct(r.plan) + ' · الوزن ' + (r.weight * 100).toFixed(1) + '%</div>' +
         '<div class="stp"><button class="sb" data-d="-5">−</button><input type="range" min="0" max="100" step="5" value="' + Math.round(r.act * 100) + '" data-r><button class="sb" data-d="5">+</button><b class="pv">' + Math.round(r.act * 100) + '%</b></div>' +
         '<div class="qk">' + [0, 25, 50, 75, 100].map(v => '<button data-q="' + v + '"' + (Math.round(r.act * 100) === v ? ' class="on"' : '') + '>' + v + '%</button>').join('') + '</div>' +
+        '<div class="two"><div class="fld"><label>بداية التنفيذ الفعلية</label><input type="date" data-as value="' + esc(r.aStart || '') + '"></div><div class="fld"><label>مدة التنفيذ الفعلية (يوم)</label><input type="number" inputmode="numeric" min="0" data-ad value="' + (r.aDur ?? '') + '"></div></div>' +
+        '<div class="sub dl">' + (r.aEnd ? 'النهاية الفعلية ' + r.aEnd : 'لم تُحدَّد النهاية الفعلية') + (r.startDelay != null ? ' · تأخر البدء ' + (r.startDelay > 0 ? r.startDelay + ' يوم' : r.startDelay < 0 ? 'مبكر ' + (-r.startDelay) + ' يوم' : 'في الموعد') : '') + (r.durDiff != null ? ' · فرق المدة ' + (r.durDiff > 0 ? '+' : '') + r.durDiff + ' يوم' : '') + '</div>' +
         '<input class="nt" type="text" placeholder="ملاحظة على البند (اختياري)" value="' + esc(p.items[k].note || '') + '"></div>').join('') +
       '<div class="btns"><a class="btn big pri" href="#/p/' + p.id + '/newrep">📤 إنشاء تقرير بهذا التقدم</a></div>';
+  } else if (tab === 'fin') {
+    body = finBody(p);
   } else if (tab === 'rep') {
     const L = p.reports.slice().sort((a, b) => b.no - a.no);
     body = '<div class="btns"><a class="btn big pri" href="#/p/' + p.id + '/newrep">＋ تقرير جديد</a></div>' + (L.length ? L.map(r => '<a class="card li" href="#/p/' + p.id + '/r/' + r.id + '"><div class="row sp"><b>تقرير ' + esc(r.type) + ' رقم ' + r.no + '</b><span class="sub">' + r.date + '</span></div>' + bar(r.actual, r.planned) + '<div class="row sp small"><span>فعلي <b>' + pct(r.actual) + '</b></span><span>مخطط <b>' + pct(r.planned) + '</b></span><span>' + (r.sentAt ? '✔ أُرسل' : 'لم يُرسل') + '</span></div></a>').join('') : '<div class="card empty">لا توجد تقارير بعد.</div>');
@@ -576,7 +636,7 @@ function projectPage(p, tab) {
       ['مهندس الموقع', (M.engineer || '') + (M.engineerPhone ? ' – ' + M.engineerPhone : '')], ['الجهة المرسَل إليها', M.recName], ['ملف البرنامج', p.file]].map(([a, b]) => '<div class="kv"><span>' + a + '</span><b>' + esc(b || '—') + '</b></div>').join('') + '</div>' +
       '<div class="btns"><button class="btn big" id="edit">✏️ تعديل معلومات المشروع</button><label class="btn big">⟳ تحديث البرنامج الزمني (ملف جديد)<input type="file" id="sfile2" accept=".xlsx" hidden></label><button class="btn big" id="expj">📦 تصدير ملف المشروع (لنقله لهاتف آخر)</button><button class="btn big dng" id="delp">🗑 حذف المشروع</button></div>';
   }
-  const nav = [['sum', 'الملخص', '🏠'], ['prog', 'التقدم', '✏️'], ['rep', 'التقارير', '📄'], ['info', 'المشروع', 'ℹ️']];
+  const nav = [['sum', 'الملخص', '🏠'], ['prog', 'التقدم', '✏️'], ['fin', 'المالية', '💰'], ['rep', 'التقارير', '📄'], ['info', 'المشروع', 'ℹ️']];
   const h = topBar(M.name, '#/') + '<main class="' + (tab === 'prog' ? 'pm' : '') + '">' + body + '</main><nav class="bn">' + nav.map(n => '<a href="#/p/' + p.id + (n[0] === 'sum' ? '' : '/' + n[0]) + '" class="' + (n[0] === tab ? 'on' : '') + '"><span>' + n[2] + '</span>' + n[1] + '</a>').join('') + '</nav>';
   setTimeout(() => bindProject(p, tab), 0);
   return h;
@@ -589,7 +649,14 @@ function bindProject(p, tab) {
       const commit = v => { setProgress(p, k, Math.max(0, Math.min(100, v)) / 100); keep(); };
       rg.oninput = () => { pv.textContent = rg.value + '%'; }; rg.onchange = () => commit(+rg.value);
       $$('[data-d]', card).forEach(b => b.onclick = () => commit(+rg.value + +b.dataset.d)); $$('[data-q]', card).forEach(b => b.onclick = () => commit(+b.dataset.q));
+      $('[data-as]', card).onchange = e => { const it = p.items[k]; it.actStart = e.target.value || null; if (!it.actStart) { it.actDur = null; it.durAuto = false; } keep(); };
+      $('[data-ad]', card).onchange = e => { const it = p.items[k], v = parseInt(e.target.value, 10); it.actDur = v > 0 ? v : null; it.durAuto = false; if (it.actDur && !it.actStart) it.actStart = p.tracking || todayISO(); keep(); };
       $('.nt', card).onchange = e => { p.items[k].note = e.target.value.trim(); p.updatedAt = Date.now(); saveProject(p); toast('تم حفظ الملاحظة'); }; });
+  }
+  if (tab === 'fin') {
+    $('#addst').onclick = () => stmtForm(p, null);
+    $$('[data-st]').forEach(c => c.onclick = () => stmtForm(p, p.statements.find(x => x.id === c.dataset.st)));
+    $$('[data-fl]').forEach(b => b.onclick = () => { FIN_FILTER = b.dataset.fl; route(); });
   }
   if (tab === 'info') {
     $('#edit').onclick = () => { $('main').innerHTML = '<div class="card">' + metaForm(p.meta) + '</div><div class="btns"><button class="btn big pri" id="sv">حفظ</button><a class="btn big" href="#/p/' + p.id + '/info">إلغاء</a></div>';
@@ -598,6 +665,42 @@ function bindProject(p, tab) {
     $('#expj').onclick = async () => { const r = await shareFile(new Blob([JSON.stringify(p)], {type: 'application/json'}), 'مشروع_' + fname(p.meta.code || p.meta.name) + '.json', 'ملف مشروع', p.meta.name); if (r === 'downloaded') toast('تم حفظ ملف المشروع'); };
     $('#delp').onclick = async () => { if (confirm('حذف المشروع وكل تقاريره نهائياً؟')) { await DB.del(p.id); PROJECTS = PROJECTS.filter(x => x.id !== p.id); location.hash = '#/'; } };
   }
+}
+
+/* ============ الكشوف المالية ============ */
+let FIN_FILTER = 'all';
+function finBody(p) {
+  const M = p.meta, F = finOf(p.statements, M), m = compute(p, SET), c = M.currency, list = (p.statements || []).slice().sort((a, b) => (+b.no || 0) - (+a.no || 0))
+    .filter(s => FIN_FILTER === 'all' || (FIN_FILTER === 'paid' ? s.paid : !s.paid));
+  let h = '<div class="card hero"><div class="row sp"><div><div class="sub">المسدَّد للمقاول</div><div class="bigp">' + (F.pPaid == null ? money(F.paid) : pct(F.pPaid)) + '</div></div><div class="ta"><div class="sub">قيمة العقد</div><b>' + (F.cv ? money(F.cv, c) : 'غير مُدخلة') + '</b></div></div>' + bar(F.pPaid, F.pIssued) +
+    '<div class="legend"><span><i style="background:#9db4ce"></i>المصروف</span><span><i style="background:#2a7f8e"></i>المسدَّد</span></div></div>' +
+    '<div class="kg"><div class="k"><span>مصروفة</span><b>' + F.n + '</b></div><div class="k"><span>منفذة (مسدّدة)</span><b class="gn">' + F.nPaid + '</b></div><div class="k"><span>بانتظار التسديد</span><b class="rd">' + F.nUnpaid + '</b></div><div class="k"><span>متوسط أيام التسديد</span><b>' + (F.avgDelay == null ? '—' : Math.round(F.avgDelay)) + '</b></div></div>' +
+    '<div class="card"><div class="kvl"><div class="kv"><span>قيمة الكشوف المصروفة</span><b>' + money(F.issued, c) + '</b></div><div class="kv"><span>المسدَّد للمقاول</span><b>' + money(F.paid, c) + '</b></div><div class="kv"><span>غير المسدَّد</span><b class="rd">' + money(F.unpaid, c) + '</b></div><div class="kv"><span>الإنجاز الفعلي مقابل الصرف</span><b>' + pct(m.actual) + ' / ' + (F.pIssued == null ? '—' : pct(F.pIssued)) + '</b></div></div></div>' +
+    '<div class="btns"><button class="btn big pri" id="addst">＋ تسجيل كشف مالي</button></div><div class="chips">' + [['all', 'الكل'], ['unpaid', 'المصروفة (بانتظار التسديد)'], ['paid', 'المنفذة (المسدّدة)']].map(([k, t]) => '<button data-fl="' + k + '" class="' + (FIN_FILTER === k ? 'on' : '') + '">' + t + '</button>').join('') + '</div>';
+  h += list.length ? list.map(s => '<div class="card li" data-st="' + s.id + '"><div class="row sp"><b>' + esc((s.kind || 'كشف') + ' رقم ' + (s.no || '')) + '</b>' + (s.paid ? '<span class="badge b-g">منفذ – مسدَّد</span>' : '<span class="badge b-a">مصروف – بانتظار التسديد</span>') + '</div>' +
+    (s.desc ? '<div class="sub">' + esc(s.desc) + '</div>' : '') + '<div class="row sp small"><span>تاريخ الصرف: <b>' + fdate(s.date) + '</b></span><span>القيمة: <b>' + money(numOf(s.amount), c) + '</b></span></div>' +
+    (s.paid ? '<div class="small gn">سُدِّد بتاريخ ' + fdate(s.paidDate) + ' بمبلغ ' + money(paidAmt(s), c) + ((s.date && s.paidDate) ? ' (بعد ' + (dnum(s.paidDate) - dnum(s.date)) + ' يوم من الصرف)' : '') + '</div>' : '') + '</div>').join('') : '<div class="card empty">لا توجد كشوف' + (FIN_FILTER === 'all' ? ' مسجّلة بعد' : ' في هذا التصنيف') + '.</div>';
+  return h;
+}
+function stmtForm(p, st) {
+  const isNew = !st; st = st || {id: uid(), no: nextStmtNo(p), kind: 'كشف مرحلي', desc: '', date: todayISO(), amount: '', paid: false, paidDate: '', paidAmount: '', notes: ''};
+  const m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = '<div class="sheet"><h3>' + (isNew ? 'تسجيل كشف مالي' : 'تعديل الكشف') + '</h3><div class="two"><div class="fld"><label>رقم الكشف</label><input id="sno" value="' + esc(st.no) + '"></div><div class="fld"><label>النوع</label><select id="skind">' + STMT_KINDS.map(k => '<option' + (k === st.kind ? ' selected' : '') + '>' + k + '</option>').join('') + '</select></div></div>' +
+    '<div class="fld"><label>البيان / الفترة</label><input id="sdesc" value="' + esc(st.desc) + '" placeholder="مثال: أعمال شهر أيلول"></div><div class="two"><div class="fld"><label>تاريخ الصرف</label><input type="date" id="sdate" value="' + esc(st.date || '') + '"></div><div class="fld"><label>قيمة الكشف ' + esc(p.meta.currency || '') + '</label><input id="samt" inputmode="decimal" value="' + esc(st.amount ?? '') + '"></div></div>' +
+    '<label class="chk"><input type="checkbox" id="spaid"' + (st.paid ? ' checked' : '') + '> تم تسديده للمقاول (كشف منفذ)</label><div id="pbox" style="display:' + (st.paid ? 'block' : 'none') + '"><div class="two"><div class="fld"><label>تاريخ التسديد</label><input type="date" id="spdate" value="' + esc(st.paidDate || '') + '"></div><div class="fld"><label>المبلغ المسدَّد</label><input id="spamt" inputmode="decimal" value="' + esc(st.paidAmount ?? '') + '" placeholder="افتراضياً قيمة الكشف"></div></div></div>' +
+    '<div class="fld"><label>ملاحظات</label><input id="snote" value="' + esc(st.notes || '') + '"></div><div class="btns"><button class="btn big pri" id="ssave">حفظ</button>' + (isNew ? '' : '<button class="btn dng" id="sdel">حذف الكشف</button>') + '<button class="btn" id="scancel">إلغاء</button></div></div>';
+  document.body.appendChild(m);
+  $('#spaid', m).onchange = e => { $('#pbox', m).style.display = e.target.checked ? 'block' : 'none'; if (e.target.checked && !$('#spdate', m).value) $('#spdate', m).value = todayISO(); };
+  $('#scancel', m).onclick = () => m.remove(); m.onclick = e => { if (e.target === m) m.remove(); };
+  if (!isNew) $('#sdel', m).onclick = async () => { if (confirm('حذف هذا الكشف؟')) { p.statements = p.statements.filter(x => x.id !== st.id); await saveProject(p); m.remove(); route(); } };
+  $('#ssave', m).onclick = async () => {
+    const amt = numOf($('#samt', m).value); if (amt == null || amt <= 0) { toast('أدخل قيمة الكشف', 1); return; } if (!$('#sdate', m).value) { toast('أدخل تاريخ الصرف', 1); return; }
+    const paid = $('#spaid', m).checked, pa = numOf($('#spamt', m).value);
+    if (paid && !$('#spdate', m).value) { toast('أدخل تاريخ التسديد', 1); return; }
+    const o = {id: st.id, no: $('#sno', m).value.trim(), kind: $('#skind', m).value, desc: $('#sdesc', m).value.trim(), date: $('#sdate', m).value, amount: amt, paid, paidDate: paid ? $('#spdate', m).value : '', paidAmount: paid ? (pa == null ? amt : pa) : '', notes: $('#snote', m).value.trim()};
+    const i = p.statements.findIndex(x => x.id === st.id); if (i >= 0) p.statements[i] = o; else p.statements.push(o);
+    p.updatedAt = Date.now(); await saveProject(p); m.remove(); toast('تم حفظ الكشف'); route();
+  };
 }
 
 /* ============ تقرير جديد ============ */
@@ -631,6 +734,7 @@ function reportPage(p, r) {
     '<div class="sub">' + (r.sentAt ? '✔ أُرسل بتاريخ ' + new Date(r.sentAt).toLocaleDateString('en-GB') : 'لم يُرسل بعد') + '</div></div>' +
     '<h4 class="gh">إرسال التقرير إلى ' + esc(M.recName || 'الجهة الأعلى') + '</h4><div class="btns"><button class="btn big pri" id="sx">📊 إرسال ملف Excel</button><button class="btn big" id="sw">💬 إرسال ملخص (واتساب)</button><button class="btn big" id="se">✉️ إرسال بالبريد</button><a class="btn big" href="#/p/' + p.id + '/r/' + r.id + '/print">📄 PDF / طباعة (مع الصور)</a></div>' +
     '<h4 class="gh">محتوى التقرير</h4><div class="card kvl">' + [['عدد العمال', r.workers], ['الطقس', r.weather], ['المعوقات', r.issues], ['الخطة القادمة', r.nextPlan], ['ملاحظات', r.notes]].map(([a, b]) => '<div class="kv"><span>' + a + '</span><b>' + esc(b || '—') + '</b></div>').join('') + '</div>' +
+    (function () { const F = finOf(r.fin || [], M), c = M.currency; return '<h4 class="gh">الوضع المالي وقت التقرير</h4><div class="card kvl">' + [['الكشوف المصروفة', F.n + ' بقيمة ' + money(F.issued, c)], ['الكشوف المنفذة (المسدّدة)', F.nPaid + ' بقيمة ' + money(F.paid, c)], ['غير المسدّد', money(F.unpaid, c)], ['نسبة المسدد من العقد', F.pPaid == null ? '—' : pct(F.pPaid)]].map(([a, b]) => '<div class="kv"><span>' + a + '</span><b>' + b + '</b></div>').join('') + '</div>'; })() +
     ((r.photos || []).length ? '<div class="thumbs">' + r.photos.map(s => '<div class="th"><img src="' + s + '"></div>').join('') + '</div>' : '') +
     '<h4 class="gh">البنود</h4>' + m.rows.map(t => '<div class="card li"><div class="row sp"><b>' + t.i + '. ' + esc(t.name) + '</b>' + badge(t.status) + '</div><div class="sub">فعلي ' + pct(t.act) + ' · مخطط ' + pct(t.plan) + (r.items[t.i - 1].note ? ' · ' + esc(r.items[t.i - 1].note) : '') + '</div></div>').join('') +
     '<div class="btns"><button class="btn big dng" id="delr">🗑 حذف هذا التقرير</button></div></main>';
@@ -678,7 +782,7 @@ function route() {
       const p = getP(parts[1]);
       if (parts[2] === 'newrep') html = newReportPage(p);
       else if (parts[2] === 'r') { const r = p.reports.find(x => x.id === parts[3]); html = !r ? homePage() : parts[4] === 'print' ? printPage(p, r) : reportPage(p, r); }
-      else html = projectPage(p, ['prog', 'rep', 'info'].includes(parts[2]) ? parts[2] : 'sum');
+      else html = projectPage(p, ['prog', 'fin', 'rep', 'info'].includes(parts[2]) ? parts[2] : 'sum');
     } else html = homePage();
   } catch (e) { console.error(e); html = '<div class="card empty">حدث خطأ: ' + esc(e.message) + '</div>'; }
   root.innerHTML = html; if (!(parts[2] === 'prog')) scrollTo(0, 0);

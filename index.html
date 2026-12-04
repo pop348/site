@@ -3,91 +3,96 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#162b47">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="متابعة المشاريع">
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+<meta name="theme-color" content="#1f3a5f">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="متابعة المشاريع">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
 <title>متابعة المشاريع</title>
 <style>
-:root{
-  --navy:#162b47;--navy2:#234672;--teal:#1e7f8c;--teal-soft:#e4f2f4;
-  --light:#ebf2f5;--line:#d8e1e8;--bg:#f3f6fa;--card:#ffffff;
-  --red:#c94a38;--green:#2d854c;--amber:#d98a16;
-  --text:#172533;--muted:#5c6f80;
-  --shadow:0 4px 14px rgba(22,43,71,.06);
-  --sa:env(safe-area-inset-bottom,0px);
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#0e151c;--light:#192530;--line:#293846;--text:#e9eff5;--muted:#96a8b7;--card:#151f28;
-    --teal-soft:rgba(30,127,140,.18);--shadow:0 4px 16px rgba(0,0,0,.35);
-  }
-}
+:root{--navy:#1f3a5f;--navy2:#2a5d8f;--teal:#2a7f8e;--teal2:#35a0b0;--gold:#e8a93c;--red:#d2573f;--green:#4f9a5b;--bg:#eef2f6;--card:#ffffff;--text:#1a2a38;--muted:#64768a;--line:#e1e8ee;--soft:#f3f7fa;--sh:0 1px 2px rgba(16,40,64,.06),0 8px 22px rgba(16,40,64,.07);--r:18px;--sa:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root{--bg:#0f161b;--card:#18222a;--text:#e8eff3;--muted:#9bb0bd;--line:#2a3944;--soft:#1f2c35;--sh:0 1px 2px rgba(0,0,0,.3),0 8px 22px rgba(0,0,0,.28)}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:15.5px;line-height:1.6}
-#app{max-width:720px;margin:0 auto;min-height:100vh;position:relative}
-.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:11px 10px;padding-top:calc(11px + env(safe-area-inset-top,0px));box-shadow:0 2px 12px rgba(0,0,0,.14)}
-.top h1{flex:1;margin:0;font-size:17.5px;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ib{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-size:22px;background:rgba(255,255,255,.1);transition:background .15s}
-.ib:active{background:rgba(255,255,255,.24)}
-main{padding:14px 14px calc(100px + var(--sa))}main.pm{padding-bottom:calc(116px + var(--sa))}
-.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:12px;color:inherit;text-decoration:none;box-shadow:var(--shadow);transition:transform .12s ease}
-a.card:active{transform:scale(.99)}
-.card.empty{text-align:center;color:var(--muted);padding:34px 18px}.card.empty .big{font-size:52px;margin-bottom:6px}.card.ok{border-color:var(--green);border-width:1.5px}
-.card.hero{background:linear-gradient(135deg,var(--navy) 0%,#234f7d 58%,var(--teal) 100%);color:#fff;border:none;box-shadow:0 8px 22px rgba(22,43,71,.22)}.card.hero .sub,.card.hero .legend{color:#d5e6f3}
-.pc b{font-size:17px;font-weight:700}.li b{font-size:15.5px;font-weight:700}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI","Noto Sans Arabic","Tajawal","Droid Arabic Kufi",Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+#app{max-width:720px;margin:0 auto;min-height:100vh;position:relative;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ic{flex:none;vertical-align:middle}
+/* ---- الترويسات ---- */
+.top{position:sticky;top:0;z-index:8;display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:8px 8px 10px;padding-top:calc(8px + env(safe-area-inset-top,0px));box-shadow:0 2px 12px rgba(16,40,64,.25)}
+.top .tt{flex:1;min-width:0;text-align:center}.top h1{margin:0;font-size:17.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top .ts{font-size:12px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;border-radius:50%}.ib:active{background:rgba(255,255,255,.15)}
+.homeTop{background:linear-gradient(150deg,var(--navy) 0%,var(--navy2) 55%,var(--teal) 130%);color:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 54px;border-radius:0 0 28px 28px}
+.homeTop .hi{font-size:22px;font-weight:800}.homeTop .org{font-size:13px;opacity:.85}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:-40px 12px 4px;position:relative}
+.stat{background:var(--card);border-radius:16px;padding:12px 6px;text-align:center;box-shadow:var(--sh)}.stat b{display:block;font-size:22px;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}
+@media (prefers-color-scheme: dark){.stat b{color:#cfe6ee}}
+main{padding:14px 12px calc(100px + var(--sa))}
+/* ---- البطاقات ---- */
+.card{display:block;background:var(--card);border-radius:var(--r);padding:14px;margin-bottom:12px;color:inherit;text-decoration:none;box-shadow:var(--sh);border:1px solid var(--line)}
+.card.empty{text-align:center;color:var(--muted);padding:34px 18px}.card.empty h2{margin:6px 0;color:var(--text)}
+.card.ok{border-color:var(--green)}
 .row{display:flex;align-items:center;gap:8px}.sp{justify-content:space-between}.small{font-size:13px;color:var(--muted);margin-top:6px}.ta{text-align:left}
 .sub{color:var(--muted);font-size:13px}.rd{color:var(--red)}.gn{color:var(--green)}
-.bigp{font-size:42px;font-weight:800;line-height:1.1;letter-spacing:-.5px}
-.pbar{position:relative;height:12px;border-radius:99px;background:rgba(127,150,170,.22);margin:11px 0 5px;overflow:hidden}
-.pbar i{position:absolute;top:0;bottom:0;right:0;border-radius:99px;transition:width .3s ease}.pbar .pl{background:#9eb7d1;height:100%}.pbar .ac{background:linear-gradient(90deg,#28a5b5,var(--teal));height:62%;top:19%;bottom:auto}
-.card.hero .pbar{background:rgba(255,255,255,.22)}
-.legend{display:flex;gap:14px;font-size:12px;margin-top:3px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:5px}
-.badge{display:inline-flex;align-items:center;padding:3px 12px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
-.b-r{background:#fde2df;color:#942616}.b-a{background:#fff1cc;color:#7a5100}.b-g{background:#dcf3e3;color:#1e6937}.b-n{background:#e5ebf0;color:#354a60}.b-t{background:#d4eef3;color:#12576a}
-.kg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.k{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center;box-shadow:var(--shadow)}.card.hero .k{background:rgba(255,255,255,.14);border-color:transparent;box-shadow:none}
-.k span{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}.card.hero .k span{color:#d5e6f3}.k b{font-size:18px;font-weight:800}
-.btns{display:flex;flex-direction:column;gap:10px;margin:13px 0}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:11px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;text-align:center;box-shadow:var(--shadow);transition:transform .1s}
-.btn:active{transform:scale(.99)}
-.btn.pri{background:linear-gradient(135deg,var(--teal),#176975);border-color:transparent;color:#fff}.btn.dng{color:var(--red);border-color:rgba(201,74,56,.3)}.btn.ghost{background:transparent;box-shadow:none}.btn.big{min-height:54px;font-size:16px}.btn.sm{min-height:38px;font-size:13px;margin-top:8px}
-.fab{position:fixed;bottom:calc(24px + var(--sa));left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--teal),var(--navy2));color:#fff;padding:14px 28px;border-radius:99px;text-decoration:none;font-weight:700;font-size:15.5px;box-shadow:0 8px 22px rgba(22,43,71,.35);z-index:12;white-space:nowrap}
-.bn{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:5px 6px calc(6px + var(--sa));z-index:12;max-width:720px;margin:0 auto;box-shadow:0 -4px 16px rgba(0,0,0,.06)}
-.bn a{flex:1;text-align:center;padding:6px 0;border-radius:12px;color:var(--muted);text-decoration:none;font-size:11.5px;font-weight:600;transition:all .15s}.bn a span{display:block;font-size:20px;margin-bottom:1px}.bn a.on{color:var(--teal);background:var(--teal-soft);font-weight:700}
-h3{margin:0 0 6px;color:var(--navy);font-weight:700}@media (prefers-color-scheme: dark){h3{color:#cfe6ee}}
-.gh{margin:16px 4px 8px;color:var(--navy);font-size:14.5px;font-weight:700}@media (prefers-color-scheme: dark){.gh{color:#cfe6ee}}
-.fld{margin-bottom:12px}.fld label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:4px}.fld em{color:var(--red)}
-input,select,textarea{width:100%;font:inherit;font-size:15.5px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text)}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);border-color:transparent}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.inl{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted)}.inl input{width:auto}
-.err{color:var(--red);margin-top:8px;font-weight:600}
-.sticky{position:sticky;top:62px;z-index:5;background:var(--bg);padding:8px 2px 6px;margin-bottom:6px;border-bottom:1px solid var(--line)}.sticky .ta b{font-size:22px}
-.it b{font-size:15px}.stp{display:flex;align-items:center;gap:8px;margin:10px 0 8px}.stp input[type=range]{flex:1;padding:0;height:34px;accent-color:var(--teal);border:none}
-.sb{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:22px;font-weight:700}.pv{min-width:48px;text-align:center;font-size:18px;font-weight:800;color:var(--teal)}
-.qk{display:flex;gap:6px;margin-bottom:10px}.qk button{flex:1;padding:8px 0;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:13.5px;font-weight:600}.qk button.on{background:var(--teal);border-color:var(--teal);color:#fff}
-.nt{font-size:14px;padding:9px 12px}
-.kvl .kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.kvl .kv:last-child{border:none}.kv span{color:var(--muted);font-size:13.5px}.kv b{text-align:left;font-weight:700;word-break:break-word}
-.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.th{position:relative;width:calc(33.3% - 6px);aspect-ratio:1}.th img{width:100%;height:100%;object-fit:cover;border-radius:12px}.th button{position:absolute;top:5px;left:5px;width:26px;height:26px;border-radius:50%;border:none;background:rgba(0,0,0,.7);color:#fff;font-weight:700}
-.toast{position:fixed;bottom:calc(92px + var(--sa));left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:14px;z-index:50;max-width:92vw;text-align:center;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.35)}.toast.err{background:var(--red)}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:40;display:flex;align-items:flex-end;justify-content:center}.sheet{background:var(--card);width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(22px + var(--sa))}
+.pc{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;cursor:pointer}.pc:active{transform:scale(.99)}
+.pc .pn{font-size:16.5px;font-weight:700;display:block}.pci{min-width:0}.pca{grid-column:1/-1;display:flex;gap:8px;margin-top:2px}
+.mini{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 6px;border-radius:12px;background:var(--soft);color:var(--teal);font-weight:700;font-size:13.5px;text-decoration:none}.mini:active{background:var(--line)}
+.ring{display:block;direction:ltr}.ring text{font-family:inherit}
+.hero2{background:linear-gradient(150deg,var(--navy),var(--navy2));color:#fff;border:none;padding:16px}
+.hero2 .sub,.hero2 .small{color:#cfe0ee}.hrow{display:flex;gap:14px;align-items:center}.hinfo{flex:1;min-width:0}
+.hinfo .kv2{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:14px}.hinfo .kv2:last-child{border:none}
+.tl{margin-top:14px}.tlbar{height:8px;border-radius:6px;background:rgba(255,255,255,.2);overflow:hidden}.tlbar i{display:block;height:100%;background:linear-gradient(90deg,#ffd36b,#e8a93c);border-radius:6px;margin-right:0;margin-left:auto}
+.bigp{font-size:44px;font-weight:800;line-height:1.1}
+.pbar{position:relative;height:12px;border-radius:7px;background:var(--soft);margin:10px 0 4px;overflow:hidden}
+.pbar i{position:absolute;top:0;right:0;border-radius:7px}.pbar .pl{background:#a9bfd6;height:100%}.pbar .ac{background:linear-gradient(90deg,var(--teal2),var(--teal));height:54%;top:23%}
+.legend{display:flex;gap:14px;font-size:12px;margin-top:2px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:5px}
+.badge{display:inline-block;padding:3px 11px;border-radius:12px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.b-r{background:#fbdcd7;color:#8e2a17}.b-a{background:#fff0c2;color:#7a5600}.b-g{background:#dcefd8;color:#2c6a35}.b-n{background:#e6ebf0;color:#33485e}.b-t{background:#d3eaf1;color:#14566a}
+.kg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:2px 0 12px}
+.k{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center;box-shadow:var(--sh)}
+.k span{display:block;font-size:11.5px;color:var(--muted)}.k b{font-size:20px}
+.btns{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:10px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;text-align:center;box-shadow:var(--sh)}
+.btn:active{transform:scale(.985)}.btn.pri{background:linear-gradient(135deg,var(--teal),var(--teal2));border-color:transparent;color:#fff}
+.btn.dng{color:var(--red)}.btn.ghost{background:transparent;box-shadow:none}.btn.big{min-height:56px;font-size:16.5px}.btn.sm{min-height:38px;font-size:13px;margin-top:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px 8px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-weight:700;font-size:14px;text-decoration:none;box-shadow:var(--sh)}
+.tile:active{transform:scale(.97)}.tile .ti{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff}
+.t1 .ti{background:linear-gradient(135deg,#2a9d6c,#4fb88a)}.t2 .ti{background:linear-gradient(135deg,#25a35a,#58c27c)}.t3 .ti{background:linear-gradient(135deg,#d2573f,#e8806a)}.t4 .ti{background:linear-gradient(135deg,#5b6ee1,#7f90f0)}
+.fab{position:fixed;bottom:calc(22px + var(--sa));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;padding:15px 26px;border-radius:32px;text-decoration:none;font-weight:800;box-shadow:0 10px 26px rgba(42,127,142,.45);z-index:6}
+.bn{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + var(--sa));z-index:7;max-width:720px;margin:0 auto;box-shadow:0 -4px 18px rgba(16,40,64,.08)}
+.bn a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;color:var(--muted);text-decoration:none;font-size:11.5px;font-weight:600}
+.bn a .pill{display:flex;align-items:center;justify-content:center;width:52px;height:30px;border-radius:15px;transition:.2s}.bn a.on{color:var(--teal)}.bn a.on .pill{background:rgba(42,127,142,.16)}
+h3{margin:0 0 6px;color:var(--navy)}@media (prefers-color-scheme: dark){h3{color:#cfe6ee}}
+.gh{margin:18px 4px 8px;color:var(--navy);font-size:14.5px;font-weight:800;display:flex;align-items:center;gap:6px}.gh::before{content:"";width:4px;height:16px;border-radius:3px;background:var(--teal)}
+@media (prefers-color-scheme: dark){.gh{color:#cfe6ee}}
+.fld{margin-bottom:12px}.fld label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px;font-weight:600}.fld em{color:var(--red)}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--soft);color:var(--text)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);background:var(--card)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.inl{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}.inl input{width:auto}
+.err{color:var(--red);margin-top:8px}
+.sticky{position:sticky;top:64px;z-index:4;background:var(--bg);padding:6px 0 4px;margin-bottom:6px}.sticky .ta b{font-size:22px}
+.it{border-right:5px solid var(--sc,var(--line))}.it b{font-size:15px}
+.stp{display:flex;align-items:center;gap:8px;margin:10px 0 6px}.stp input[type=range]{flex:1;padding:0;height:34px;accent-color:var(--teal);border:none;background:transparent}
+.sb{width:44px;height:44px;border-radius:13px;border:1px solid var(--line);background:var(--soft);color:var(--text);font-size:22px}.pv{min-width:48px;text-align:center;font-size:18px}
+.qk{display:flex;gap:6px;margin-bottom:8px}.qk button{flex:1;padding:9px 0;border-radius:11px;border:1px solid var(--line);background:var(--soft);color:var(--text);font:inherit;font-size:14px;font-weight:600}.qk button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.dt{margin-top:6px;border-top:1px dashed var(--line);padding-top:8px}.dt summary{cursor:pointer;color:var(--teal);font-weight:700;font-size:13.5px;padding:4px 0;list-style:none}.dt summary::-webkit-details-marker{display:none}.dt summary::before{content:"＋ "}.dt[open] summary::before{content:"－ "}
+.nt{font-size:14px;padding:9px 11px}.dl{margin:-2px 0 8px}
+.kvl .kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.kvl .kv:last-child{border:none}.kv span{color:var(--muted);font-size:13.5px}.kv b{text-align:left;font-weight:600;word-break:break-word}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.th{position:relative;width:calc(33.3% - 6px);aspect-ratio:1}.th img{width:100%;height:100%;object-fit:cover;border-radius:12px}.th button{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;border:none;background:rgba(0,0,0,.65);color:#fff}
+.toast{position:fixed;bottom:calc(92px + var(--sa));left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:14px;z-index:60;max-width:92vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35);animation:fade .2s}.toast.err{background:var(--red)}
+.modal{position:fixed;inset:0;background:rgba(8,20,32,.6);z-index:40;display:flex;align-items:flex-end;justify-content:center}.sheet{background:var(--card);width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:16px 14px calc(20px + var(--sa))}
 .chk{display:flex;align-items:center;gap:10px;margin:8px 0 12px;font-weight:700}.chk input{width:22px;height:22px}
-.chips{display:flex;gap:6px;margin:6px 0 12px;overflow-x:auto}.chips button{flex:none;padding:8px 15px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:13.5px;font-weight:600}.chips button.on{background:var(--teal);border-color:var(--teal);color:#fff}
-.dl{margin:-2px 0 8px}
+.chips{display:flex;gap:6px;margin:6px 0 10px;overflow-x:auto}.chips button{flex:none;padding:8px 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:13.5px;font-weight:600}.chips button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.inst{background:linear-gradient(135deg,#fff7e0,#ffe9b0);border:none;color:#5a4200}.inst b{font-size:15.5px}.inst .sub{color:#6b5410}.inst .x{margin-right:auto;background:none;border:none;font-size:22px;color:#6b5410}
+.stepn{display:flex;gap:6px;margin-bottom:12px}.stepn i{flex:1;height:5px;border-radius:3px;background:var(--line)}.stepn i.on{background:var(--teal)}
+.illu{width:92px;height:92px;margin:0 auto 6px;border-radius:26px;background:linear-gradient(135deg,var(--navy),var(--teal));display:flex;align-items:center;justify-content:center;color:#fff}
+.ver{text-align:center;color:var(--muted);font-size:12px;margin:18px 0 0}
 /* الطباعة / PDF */
-.ptool{display:flex;gap:8px;padding:10px;background:var(--navy);position:sticky;top:0;z-index:20}.ptool .btn{flex:1;min-height:44px}
-.doc{background:#fff;color:#111;padding:16px;font-size:12.5px}.doc h2{margin:2px 0;color:#162b47}.dh{display:flex;justify-content:space-between;border-bottom:3px solid #162b47;padding-bottom:8px;margin-bottom:10px}.org{font-size:12px;color:#555}.pn{font-weight:700}.dd{text-align:left;font-size:12px}
-.doc table{border-collapse:collapse;width:100%;margin:8px 0}.doc th,.doc td{border:1px solid #c6ced4;padding:4px 6px;text-align:center}.kv th{background:#ebf2f5;text-align:right;width:30%}.kv td{text-align:right}
-.it th{background:#1e7f8c;color:#fff}.it td.nm{text-align:right}.kp{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}.kp div{border:1px solid #c6ced4;border-radius:6px;text-align:center;padding:5px}.kp span{display:block;font-size:10.5px;color:#555}.kp b{font-size:17px;color:#162b47}
-.st{color:#162b47;margin:12px 0 4px;border-right:4px solid #1e7f8c;padding-right:8px}.pb{margin:8px 0;border:1px solid #c6ced4;border-radius:6px;padding:6px 10px}.pb h4{margin:0 0 3px;color:#162b47}.pb p{margin:0}
+.ptool{display:flex;gap:8px;padding:10px;background:var(--navy);position:sticky;top:0}.ptool .btn{flex:1;min-height:44px}
+.doc{background:#fff;color:#111;padding:16px;font-size:12.5px}.doc h2{margin:2px 0;color:#1f3a5f}.dh{display:flex;justify-content:space-between;border-bottom:3px solid #1f3a5f;padding-bottom:8px;margin-bottom:10px}.org{font-size:12px;color:#555}.pn{font-weight:600}.dd{text-align:left;font-size:12px}
+.doc table{border-collapse:collapse;width:100%;margin:8px 0}.doc th,.doc td{border:1px solid #c6ced4;padding:4px 6px;text-align:center}.kv th{background:#e8f1f3;text-align:right;width:30%}.kv td{text-align:right}
+.it th{background:#2a7f8e;color:#fff}.it td.nm{text-align:right}.kp{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0}.kp div{border:1px solid #c6ced4;border-radius:6px;text-align:center;padding:5px}.kp span{display:block;font-size:10.5px;color:#555}.kp b{font-size:17px;color:#1f3a5f}
+.st{color:#1f3a5f;margin:12px 0 4px;border-right:4px solid #2a7f8e;padding-right:8px}.pb{margin:8px 0;border:1px solid #c6ced4;border-radius:6px;padding:6px 10px}.pb h4{margin:0 0 3px;color:#1f3a5f}.pb p{margin:0}
 .ph{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ph img{width:100%;border-radius:4px}.sg{display:flex;justify-content:space-around;margin-top:24px;text-align:center}.chartw{margin:6px 0}
 body.printing{background:#fff}body.printing #app{max-width:900px}
 @media print{.ptool,.toast{display:none}body{background:#fff}#app{max-width:none}.doc{padding:0;font-size:11px}@page{size:A4;margin:12mm}.pb,.it tr,.ph img{break-inside:avoid}}
@@ -219,7 +224,7 @@ const DB = {
   setMeta(k, v) { return DB.tx('meta', 'readwrite', s => s.put(v, k)); }
 };
 
-const COLORS = ['#1e7f8c', '#162b47', '#e0a33a', '#c8553d', '#6c9a5b', '#8a6fbf'];
+const COLORS = ['#2a7f8e', '#1f3a5f', '#e0a33a', '#c8553d', '#6c9a5b', '#8a6fbf'];
 function barsH(items, series, opt = {}) {
   const W = 700, LW = 210, rowH = series.length > 1 ? 34 : 26, H = items.length * rowH + 26, x0 = W - LW - 8, x1 = 46, max = opt.max || Math.max(1, ...items.flatMap(i => i.vals.map(v => v || 0)));
   const fmt = opt.fmt || (v => Math.round(v * 10) / 10);
@@ -550,7 +555,7 @@ function reportText(p, r) {
 function reportHTML(p, r) {
   const {m} = viewOf(p, r), M = p.meta, cend = contractEnd(M), cur = M.currency || '', F = finOf(r.fin || [], M), kv = (a, b) => '<tr><th>' + a + '</th><td>' + esc(b || '—') + '</td></tr>';
   const rows = m.rows.map((t, i) => '<tr><td>' + t.i + '</td><td class="nm">' + esc(t.name) + '</td><td>' + fmtD(t.start) + '</td><td>' + fmtD(t.end) + '</td><td>' + pct(t.plan) + '</td><td><b>' + pct(t.act) + '</b></td><td>' + pct(t.dev) + '</td><td><span class="badge ' + (KMAP[t.status] || 'b-n') + '">' + t.status + '</span></td><td>' + fmtD(t.aStart) + '</td><td>' + (t.aDur ?? '—') + '</td><td class="nm">' + esc(r.items[i].note || '') + '</td></tr>').join('');
-  const bars = barsH(m.rows.map(t => ({label: t.name, vals: [t.plan, t.act]})), [{name: 'المخطط', color: '#9db4ce'}, {name: 'الفعلي', color: '#1e7f8c'}], {max: 1, fmt: v => Math.round(v * 100) + '%', maxw: 700});
+  const bars = barsH(m.rows.map(t => ({label: t.name, vals: [t.plan, t.act]})), [{name: 'المخطط', color: '#9db4ce'}, {name: 'الفعلي', color: '#2a7f8e'}], {max: 1, fmt: v => Math.round(v * 100) + '%', maxw: 700});
   const block = (t, v) => '<div class="pb"><h4>' + t + '</h4><p>' + (esc(v || 'لا يوجد').replace(/\n/g, '<br>')) + '</p></div>';
   const st = (r.fin || []).slice().sort((a, b) => (+a.no || 0) - (+b.no || 0));
   const fin = '<h4 class="st">الكشوف المالية</h4><div class="kp"><div><span>قيمة العقد</span><b>' + money(F.cv, '') + '</b></div><div><span>المصروفة (' + F.n + ')</span><b>' + money(F.issued, '') + '</b></div><div><span>المنفذة / المسدّدة (' + F.nPaid + ')</span><b>' + money(F.paid, '') + '</b></div><div><span>غير المسدّد</span><b>' + money(F.unpaid, '') + '</b></div><div><span>نسبة المسدد من العقد</span><b>' + (F.pPaid == null ? '—' : pct(F.pPaid)) + '</b></div></div>' +
@@ -564,8 +569,31 @@ function reportHTML(p, r) {
     '<div class="sg"><div>مهندس الموقع<br><br><b>' + esc(M.engineer || '................') + '</b></div><div>الجهة المستلمة<br><br><b>' + esc(M.recName || SET.recName || '................') + '</b></div></div></div>';
 }
 
+/* ============ أيقونات SVG ============ */
+const APP_VERSION = '2.1';
+const ICON = {
+  home: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>', edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  wallet: '<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/>', doc: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>', plus: '<path d="M12 5v14M5 12h14"/>', back: '<path d="M9 6l6 6-6 6"/>', gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+  share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/>', chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>', table: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>',
+  print: '<path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/>',
+  trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>', camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  upload: '<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>', box: '<path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/>', refresh: '<path d="M20 11a8 8 0 0 0-14-4M4 4v4h4M4 13a8 8 0 0 0 14 4M20 20v-4h-4"/>',
+  check: '<path d="M5 12l5 5 9-10"/>', folder: '<path d="M3 6a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>', phone: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+  build: '<path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/>', send: '<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>', close: '<path d="M6 6l12 12M18 6L6 18"/>'
+};
+const ic = (n, s = 22) => '<svg class="ic" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[n] + '</svg>';
+function ring(a, p, size = 90, dark = false) {
+  const sw = size * 0.105, c = size / 2, R1 = c - sw / 2 - 1, R2 = R1 - sw - 3, C1 = 2 * Math.PI * R1, C2 = 2 * Math.PI * R2, cl = v => Math.min(1, Math.max(0, v || 0));
+  const tr = dark ? 'rgba(255,255,255,.18)' : 'rgba(120,145,170,.2)', arc = (R, C, v, col) => '<circle cx="' + c + '" cy="' + c + '" r="' + R + '" fill="none" stroke="' + col + '" stroke-width="' + sw + '" stroke-linecap="round" stroke-dasharray="' + (C * cl(v)) + ' ' + C + '" transform="rotate(-90 ' + c + ' ' + c + ')"/>';
+  return '<svg class="ring" width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '"><circle cx="' + c + '" cy="' + c + '" r="' + R1 + '" fill="none" stroke="' + tr + '" stroke-width="' + sw + '"/><circle cx="' + c + '" cy="' + c + '" r="' + R2 + '" fill="none" stroke="' + tr + '" stroke-width="' + sw + '"/>' +
+    arc(R1, C1, p, dark ? '#bcd0e4' : '#9db4ce') + arc(R2, C2, a, dark ? '#ffd36b' : '#2a9db0') + '<text x="' + c + '" y="' + (c + size * 0.04) + '" text-anchor="middle" font-size="' + size * 0.185 + '" font-weight="800" fill="' + (dark ? '#fff' : 'currentColor') + '">' + pct(a) + '</text><text x="' + c + '" y="' + (c + size * 0.19) + '" text-anchor="middle" font-size="' + size * 0.085 + '" fill="' + (dark ? '#cfe0ee' : '#64768a') + '">فعلي</text></svg>';
+}
+
 /* ============ مساعدات الواجهة ============ */
 const badge = t => '<span class="badge ' + (KMAP[t] || 'b-n') + '">' + esc(t) + '</span>';
+const STRIPE = {'مكتمل': '#4f9a5b', 'قيد التنفيذ': '#2a9db0', 'متأخر': '#d2573f', 'لم يبدأ': '#b4c0cb'};
 function saveBlob(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
 async function shareFile(blob, name, title, text) {
   const file = new File([blob], name, {type: blob.type || 'application/octet-stream'});
@@ -585,23 +613,45 @@ function readMeta(root) {
   return {m, bad};
 }
 let deferredInstall = null;
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; route(); });
-const topBar = (title, back, right) => '<header class="top">' + (back ? '<a class="ib" href="' + back + '">›</a>' : '<span class="ib"></span>') + '<h1>' + esc(title) + '</h1>' + (right || '<span class="ib"></span>') + '</header>';
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; if (!location.hash || location.hash === '#/' || location.hash === '#/settings') route(); });
+addEventListener('appinstalled', () => { deferredInstall = null; toast('تم تثبيت التطبيق على شاشتك الرئيسية'); route(); });
+const isStandalone = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+function installHelp() {
+  return isIOS ? '١) افتح الرابط في <b>Safari</b>.<br>٢) اضغط زر المشاركة (المربع والسهم ⬆).<br>٣) اختر <b>«إضافة إلى الشاشة الرئيسية»</b> ثم «إضافة».' :
+    '١) اضغط القائمة <b>⋮</b> أعلى المتصفح (Chrome).<br>٢) اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.<br>٣) أكّد، فتظهر الأيقونة على شاشة هاتفك.';
+}
+function installCard(force) {
+  if (isStandalone() || (!force && lsGet('hideInstall'))) return '';
+  return '<div class="card inst"><div class="row"><div class="illu" style="width:54px;height:54px;border-radius:16px">' + ic('phone', 28) + '</div><div style="flex:1"><b>ثبّت التطبيق على شاشتك الرئيسية</b><div class="sub">ليفتح كتطبيق مستقل ويعمل بدون إنترنت</div></div>' + (force ? '' : '<button class="x" id="hideinst">×</button>') + '</div>' +
+    (deferredInstall ? '<button class="btn pri" id="inst" style="margin-top:10px">' + ic('plus') + ' تثبيت الآن</button>' : '<div class="small" style="color:#5a4200;line-height:1.9">' + installHelp() + '</div>') + '</div>';
+}
+function bindInstall() {
+  const i = $('#inst'); if (i) i.onclick = async () => { deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall = null; route(); };
+  const h = $('#hideinst'); if (h) h.onclick = () => { lsSet('hideInstall', '1'); route(); };
+}
+const topBar = (title, back, right, subtitle) => '<header class="top">' + (back ? '<a class="ib" href="' + back + '">' + ic('back', 26) + '</a>' : '<span class="ib"></span>') + '<div class="tt"><h1>' + esc(title) + '</h1>' + (subtitle ? '<div class="ts">' + esc(subtitle) + '</div>' : '') + '</div>' + (right || '<span class="ib"></span>') + '</header>';
+addEventListener('click', e => { const c = e.target.closest && e.target.closest('[data-go]'); if (c && !e.target.closest('a,button,input,label,select,textarea')) location.hash = c.dataset.go; });
 
 /* ============ الصفحة الرئيسية ============ */
 function homePage() {
-  let h = topBar('متابعة المشاريع', null, '<a class="ib" href="#/settings">⚙</a>') + '<main>';
-  if (!PROJECTS.length) h += '<div class="card empty"><div class="big">🏗️</div><h2>لا توجد مشاريع بعد</h2><p>أضف مشروعاً جديداً بإدخال ملف البرنامج الزمني (Excel) ومعلومات العقد، ثم يتولى مهندس الموقع إدخال التقدم وإرسال التقارير.</p></div>';
-  PROJECTS.slice().sort((a, b) => (b.updatedAt || b.createdAt) - (a.updatedAt || a.createdAt)).forEach(p => {
-    const m = compute(p, SET), last = p.reports.slice().sort((a, b) => b.no - a.no)[0];
-    h += '<a class="card pc" href="#/p/' + p.id + '"><div class="row sp"><b>' + esc(p.meta.name) + '</b>' + badge(m.state) + '</div><div class="sub">' + esc([p.meta.code, p.meta.contractNo && 'عقد ' + p.meta.contractNo].filter(Boolean).join(' · ')) + '</div>' +
-      bar(m.actual, m.planned) + '<div class="row sp small"><span>فعلي <b>' + pct(m.actual) + '</b></span><span>مخطط <b>' + pct(m.planned) + '</b></span><span>' + (last ? 'آخر تقرير: ' + ago(last.createdAt) : 'لا تقارير بعد') + '</span></div></a>';
+  const L = PROJECTS.slice().sort((a, b) => (b.updatedAt || b.createdAt) - (a.updatedAt || a.createdAt)).map(p => ({p, m: compute(p, SET)})), n = L.length;
+  const avg = n ? L.reduce((a, x) => a + x.m.actual, 0) / n : null, late = L.reduce((a, x) => a + x.m.late, 0);
+  let h = '<div class="homeTop"><div class="row sp"><div><div class="hi">متابعة المشاريع</div><div class="org">' + esc(SET.org || 'تقدم الأعمال والتقارير الدورية') + '</div></div><a class="ib" href="#/settings">' + ic('gear', 24) + '</a></div></div>' +
+    '<div class="stats"><div class="stat"><b>' + n + '</b><span>مشروع</span></div><div class="stat"><b>' + (avg == null ? '—' : pct(avg)) + '</b><span>متوسط الإنجاز</span></div><div class="stat"><b style="color:var(--red)">' + late + '</b><span>بند متأخر</span></div></div><main>' + installCard();
+  if (!n) h += '<div class="card empty"><div class="illu">' + ic('build', 46) + '</div><h2>ابدأ بإضافة مشروعك الأول</h2><p>أدخل ملف البرنامج الزمني (Excel) ومعلومات العقد، ثم يتولى مهندس الموقع إدخال التقدم والكشوف المالية وإرسال التقارير.</p></div>';
+  L.forEach(({p, m}) => {
+    const last = p.reports.slice().sort((a, b) => b.no - a.no)[0], F = finOf(p.statements, p.meta);
+    h += '<div class="card pc" data-go="#/p/' + p.id + '"><div>' + ring(m.actual, m.planned, 88) + '</div><div class="pci"><b class="pn">' + esc(p.meta.name) + '</b><div class="sub">' + esc([p.meta.code, p.meta.contractNo && 'عقد ' + p.meta.contractNo].filter(Boolean).join(' · ')) + '</div><div style="margin:6px 0 2px">' + badge(m.state) + '</div>' +
+      '<div class="sub">مخطط ' + pct(m.planned) + (F.pPaid != null ? ' · مسدّد ' + pct(F.pPaid) : '') + '</div><div class="sub">' + (last ? 'آخر تقرير: ' + ago(last.createdAt) : 'لا تقارير بعد') + '</div></div>' +
+      '<div class="pca"><a class="mini" href="#/p/' + p.id + '/prog">' + ic('edit', 18) + ' تحديث التقدم</a><a class="mini" href="#/p/' + p.id + '/newrep">' + ic('doc', 18) + ' تقرير جديد</a></div></div>';
   });
-  h += '<div class="btns"><label class="btn ghost">⬆ استيراد ملف مشروع<input type="file" id="pjfile" accept=".json,application/json" hidden></label>' + (deferredInstall ? '<button class="btn ghost" id="inst">📲 تثبيت التطبيق</button>' : '') + '</div></main><a class="fab" href="#/new">＋ مشروع جديد</a>';
+  h += '<div class="btns"><label class="btn ghost">' + ic('upload') + ' استيراد ملف مشروع<input type="file" id="pjfile" accept=".json,application/json" hidden></label></div><div class="ver">الإصدار ' + APP_VERSION + '</div></main><a class="fab" href="#/new">' + ic('plus') + ' مشروع جديد</a>';
   setTimeout(() => {
-    const i = $('#inst'); if (i) i.onclick = async () => { deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall = null; route(); };
+    bindInstall();
     $('#pjfile').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { const p = JSON.parse(await f.text()); if (!p.meta || !p.items) throw new Error('ملف مشروع غير صالح');
-      const ex = getP(p.id); if (ex && !confirm('المشروع موجود مسبقاً. استبداله بالنسخة المستوردة؟')) return; if (ex) PROJECTS = PROJECTS.filter(x => x.id !== p.id); await saveProject(p); PROJECTS.push(p); toast('تم استيراد المشروع'); location.hash = '#/p/' + p.id; } catch (er) { toast('فشل الاستيراد: ' + er.message, 1); } };
+      p.statements = p.statements || []; p.reports = p.reports || []; const ex = getP(p.id); if (ex && !confirm('المشروع موجود مسبقاً. استبداله بالنسخة المستوردة؟')) return; if (ex) PROJECTS = PROJECTS.filter(x => x.id !== p.id); await saveProject(p); PROJECTS.push(p); toast('تم استيراد المشروع'); location.hash = '#/p/' + p.id; } catch (er) { toast('فشل الاستيراد: ' + er.message, 1); } };
   }, 0);
   return h;
 }
@@ -609,15 +659,15 @@ function homePage() {
 /* ============ معالج مشروع جديد ============ */
 let WIZ = null;
 function wizardPage() {
-  let h = topBar('مشروع جديد', '#/') + '<main>';
+  let h = topBar('مشروع جديد', '#/') + '<main><div class="stepn"><i class="on"></i><i class="' + (WIZ ? 'on' : '') + '"></i></div>';
   if (!WIZ) {
-    h += '<div class="card"><h3>الخطوة 1: ملف البرنامج الزمني</h3><p class="sub">اختر ملف Excel الخاص بالبرنامج الزمني للمشروع (بقالب «البرنامج الزمني»).</p><label class="btn big pri">📂 اختيار ملف البرنامج الزمني<input type="file" id="sfile" accept=".xlsx" hidden></label><div id="werr" class="err"></div></div>';
+    h += '<div class="card"><div class="illu">' + ic('table', 44) + '</div><h3 style="text-align:center">الخطوة 1: ملف البرنامج الزمني</h3><p class="sub" style="text-align:center">اختر ملف Excel الخاص بالبرنامج الزمني للمشروع (بقالب «البرنامج الزمني»).</p><label class="btn big pri">' + ic('folder') + ' اختيار ملف البرنامج الزمني<input type="file" id="sfile" accept=".xlsx" hidden></label><div id="werr" class="err"></div></div>';
     setTimeout(() => { $('#sfile').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { const s = await parseSchedule(await f.arrayBuffer(), f.name); WIZ = {s, meta: metaFromSchedule(s)}; route(); } catch (er) { $('#werr').textContent = er.message; } }; }, 0);
   } else {
     const s = WIZ.s;
-    h += '<div class="card ok"><b>✔ ' + esc(s.file) + '</b><div class="sub">' + s.items.length + ' بنداً · البداية ' + fdate(s.start) + ' · المدة ' + s.duration + ' يوماً</div><button class="btn sm" id="rewiz">تغيير الملف</button></div>' +
+    h += '<div class="card ok"><div class="row sp"><b>✔ ' + esc(s.file) + '</b><button class="btn sm" id="rewiz" style="margin:0">تغيير</button></div><div class="sub">' + s.items.length + ' بنداً · البداية ' + fdate(s.start) + ' · المدة ' + s.duration + ' يوماً</div></div>' +
       '<div class="card"><h3>الخطوة 2: معلومات المشروع والعقد</h3>' + metaForm(WIZ.meta) + '<div class="fld"><label>طريقة ترجيح البنود</label><select id="wmode"><option value="duration"' + (s.weightMode === 'duration' ? ' selected' : '') + '>حسب مدة البند</option><option value="equal"' + (s.weightMode === 'equal' ? ' selected' : '') + '>متساوية</option></select></div></div>' +
-      '<div class="btns"><button class="btn big pri" id="wsave">حفظ وإنشاء المشروع</button></div>';
+      '<div class="btns"><button class="btn big pri" id="wsave">' + ic('check') + ' حفظ وإنشاء المشروع</button></div>';
     setTimeout(() => {
       $('#rewiz').onclick = () => { WIZ = null; route(); };
       $('#wsave').onclick = async () => { const {m, bad} = readMeta($('main')); if (bad) { toast('الحقل مطلوب: ' + bad, 1); return; } WIZ.s.weightMode = $('#wmode').value;
@@ -629,39 +679,40 @@ function wizardPage() {
 
 /* ============ صفحة المشروع ============ */
 function projectPage(p, tab) {
-  const m = compute(p, SET), M = p.meta, cend = contractEnd(M), left = cend ? dnum(cend) - dnum(p.tracking || todayISO()) : m.remaining;
+  const m = compute(p, SET), M = p.meta, cend = contractEnd(M), trk = p.tracking || todayISO(), left = cend ? dnum(cend) - dnum(trk) : m.remaining;
   let body = '';
   if (tab === 'sum') {
-    const late = m.rows.filter(r => r.status === 'متأخر').sort((a, b) => b.dev - a.dev), last = p.reports.slice().sort((a, b) => b.no - a.no)[0];
-    body = '<div class="card hero"><div class="row sp"><div><div class="sub">الإنجاز الفعلي</div><div class="bigp">' + pct(m.actual) + '</div></div><div class="ta">' + badge(m.state) + '<div class="sub">المخطط ' + pct(m.planned) + ' · حتى ' + m.track + '</div></div></div>' + bar(m.actual, m.planned) +
-      '<div class="legend"><span><i style="background:#9db4ce"></i>المخطط</span><span><i style="background:#2a7f8e"></i>الفعلي</span></div></div>' +
-      '<div class="kg"><div class="k"><span>الانحراف</span><b>' + pct(m.dev) + '</b></div><div class="k"><span>' + (left < 0 ? 'تجاوز المدة (يوم)' : 'الأيام المتبقية') + '</span><b class="' + (left < 0 ? 'rd' : '') + '">' + Math.abs(left) + '</b></div><div class="k"><span>بنود متأخرة</span><b class="rd">' + m.late + '</b></div><div class="k"><span>بنود مكتملة</span><b class="gn">' + m.done + '/' + m.n + '</b></div></div>' +
-      '<div class="btns"><a class="btn big pri" href="#/p/' + p.id + '/prog">✏️ تحديث تقدم الأعمال</a><a class="btn big" href="#/p/' + p.id + '/newrep">📤 إنشاء تقرير وإرساله</a></div>';
-    const FF = finOf(p.statements, M);
-    body += '<a class="card li" href="#/p/' + p.id + '/fin"><div class="row sp"><b>💰 الوضع المالي</b><span class="sub">' + FF.n + ' كشف</span></div>' + bar(FF.pPaid, FF.pIssued) + '<div class="row sp small"><span>مصروف <b>' + (FF.pIssued == null ? '—' : pct(FF.pIssued)) + '</b></span><span>مسدّد <b>' + (FF.pPaid == null ? '—' : pct(FF.pPaid)) + '</b></span><span>غير مسدّد <b>' + money(FF.unpaid, M.currency) + '</b></span></div></a>';
-    if (late.length) body += '<h4 class="gh">أبرز البنود المتأخرة</h4>' + late.slice(0, 5).map(r => '<div class="card li"><div class="row sp"><b>' + esc(r.name) + '</b><span class="rd">' + pct(r.act) + '</span></div><div class="sub">المخطط ' + pct(r.plan) + ' · انحراف ' + pct(r.dev) + '</div></div>').join('');
-    if (last) body += '<h4 class="gh">آخر تقرير</h4><a class="card li" href="#/p/' + p.id + '/r/' + last.id + '"><div class="row sp"><b>تقرير ' + esc(last.type) + ' رقم ' + last.no + '</b><span class="sub">' + last.date + '</span></div><div class="sub">فعلي ' + pct(last.actual) + ' · مخطط ' + pct(last.planned) + (last.sentAt ? ' · ✔ أُرسل' : ' · لم يُرسل بعد') + '</div></a>';
+    const late = m.rows.filter(r => r.status === 'متأخر').sort((a, b) => b.dev - a.dev), last = p.reports.slice().sort((a, b) => b.no - a.no)[0], FF = finOf(p.statements, M);
+    const elapsed = (M.startDate && +M.contractDays) ? Math.max(0, Math.min(1, (dnum(trk) - dnum(M.startDate)) / +M.contractDays)) : null;
+    body = '<div class="card hero2"><div class="hrow">' + ring(m.actual, m.planned, 118, true) + '<div class="hinfo"><div style="margin-bottom:6px">' + badge(m.state) + '</div><div class="kv2"><span>المخطط</span><b>' + pct(m.planned) + '</b></div><div class="kv2"><span>الفعلي</span><b>' + pct(m.actual) + '</b></div><div class="kv2"><span>الانحراف</span><b>' + pct(m.dev) + '</b></div></div></div>' +
+      (elapsed != null ? '<div class="tl"><div class="tlbar"><i style="width:' + Math.round(elapsed * 100) + '%"></i></div><div class="row sp small"><span>المباشرة ' + esc(M.startDate) + '</span><span>' + Math.min(+M.contractDays, Math.max(0, dnum(trk) - dnum(M.startDate))) + ' / ' + M.contractDays + ' يوم</span><span>' + (cend || '') + '</span></div></div>' : '') +
+      '<div class="small" style="margin-top:8px">حتى تاريخ ' + esc(trk) + '</div></div>' +
+      '<div class="kg"><div class="k"><span>' + (left < 0 ? 'تجاوز المدة (يوم)' : 'الأيام المتبقية') + '</span><b class="' + (left < 0 ? 'rd' : '') + '">' + Math.abs(left) + '</b></div><div class="k"><span>بنود متأخرة</span><b class="rd">' + m.late + '</b></div><div class="k"><span>قيد التنفيذ</span><b>' + m.prog + '</b></div><div class="k"><span>مكتملة</span><b class="gn">' + m.done + '/' + m.n + '</b></div></div>' +
+      '<div class="btns"><a class="btn big pri" href="#/p/' + p.id + '/prog">' + ic('edit') + ' تحديث تقدم الأعمال</a><a class="btn big" href="#/p/' + p.id + '/newrep">' + ic('send') + ' إنشاء تقرير وإرساله</a></div>' +
+      '<a class="card" href="#/p/' + p.id + '/fin"><div class="row sp"><b>' + ic('wallet', 20) + ' الوضع المالي</b><span class="sub">' + FF.n + ' كشف</span></div>' + bar(FF.pPaid, FF.pIssued) + '<div class="row sp small"><span>مصروف <b>' + (FF.pIssued == null ? '—' : pct(FF.pIssued)) + '</b></span><span>مسدّد <b>' + (FF.pPaid == null ? '—' : pct(FF.pPaid)) + '</b></span><span>غير مسدّد <b>' + money(FF.unpaid, M.currency) + '</b></span></div></a>';
+    if (late.length) body += '<h4 class="gh">أبرز البنود المتأخرة</h4>' + late.slice(0, 5).map(r => '<div class="card it" style="--sc:#d2573f;padding:12px"><div class="row sp"><b>' + esc(r.name) + '</b><span class="rd"><b>' + pct(r.act) + '</b></span></div><div class="sub">المخطط ' + pct(r.plan) + ' · انحراف ' + pct(r.dev) + '</div></div>').join('');
+    if (last) body += '<h4 class="gh">آخر تقرير</h4><a class="card" href="#/p/' + p.id + '/r/' + last.id + '"><div class="row sp"><b>تقرير ' + esc(last.type) + ' رقم ' + last.no + '</b><span class="sub">' + last.date + '</span></div><div class="sub">فعلي ' + pct(last.actual) + ' · مخطط ' + pct(last.planned) + (last.sentAt ? ' · ✔ أُرسل' : ' · لم يُرسل بعد') + '</div></a>';
   } else if (tab === 'prog') {
-    body = '<div class="sticky"><div class="row sp"><label class="inl">تاريخ التحديث <input type="date" id="trk" value="' + esc(p.tracking || todayISO()) + '"></label><div class="ta"><b>' + pct(m.actual) + '</b> <span class="sub">من ' + pct(m.planned) + '</span></div></div>' + bar(m.actual, m.planned) + '</div>' +
-      m.rows.map((r, k) => '<div class="card it" data-k="' + k + '"><div class="row sp"><b>' + r.i + '. ' + esc(r.name) + '</b>' + badge(r.status) + '</div><div class="sub">' + fdate(r.start) + ' → ' + fdate(r.end) + ' · المخطط ' + pct(r.plan) + ' · الوزن ' + (r.weight * 100).toFixed(1) + '%</div>' +
+    body = '<div class="sticky"><div class="row sp"><label class="inl">تاريخ التحديث <input type="date" id="trk" value="' + esc(trk) + '"></label><div class="ta"><b>' + pct(m.actual) + '</b> <span class="sub">من ' + pct(m.planned) + '</span></div></div>' + bar(m.actual, m.planned) + '</div>' +
+      m.rows.map((r, k) => '<div class="card it" data-k="' + k + '" style="--sc:' + STRIPE[r.status] + '"><div class="row sp"><b>' + r.i + '. ' + esc(r.name) + '</b>' + badge(r.status) + '</div><div class="sub">' + fdate(r.start) + ' → ' + fdate(r.end) + ' · المخطط ' + pct(r.plan) + ' · الوزن ' + (r.weight * 100).toFixed(1) + '%</div>' +
         '<div class="stp"><button class="sb" data-d="-5">−</button><input type="range" min="0" max="100" step="5" value="' + Math.round(r.act * 100) + '" data-r><button class="sb" data-d="5">+</button><b class="pv">' + Math.round(r.act * 100) + '%</b></div>' +
         '<div class="qk">' + [0, 25, 50, 75, 100].map(v => '<button data-q="' + v + '"' + (Math.round(r.act * 100) === v ? ' class="on"' : '') + '>' + v + '%</button>').join('') + '</div>' +
-        '<div class="two"><div class="fld"><label>بداية التنفيذ الفعلية</label><input type="date" data-as value="' + esc(r.aStart || '') + '"></div><div class="fld"><label>مدة التنفيذ الفعلية (يوم)</label><input type="number" inputmode="numeric" min="0" data-ad value="' + (r.aDur ?? '') + '"></div></div>' +
+        '<details class="dt"' + (r.aStart || r.aDur || p.items[k].note ? ' open' : '') + '><summary>التنفيذ الفعلي والملاحظات</summary><div class="two"><div class="fld"><label>بداية التنفيذ الفعلية</label><input type="date" data-as value="' + esc(r.aStart || '') + '"></div><div class="fld"><label>مدة التنفيذ الفعلية (يوم)</label><input type="number" inputmode="numeric" min="0" data-ad value="' + (r.aDur ?? '') + '"></div></div>' +
         '<div class="sub dl">' + (r.aEnd ? 'النهاية الفعلية ' + r.aEnd : 'لم تُحدَّد النهاية الفعلية') + (r.startDelay != null ? ' · تأخر البدء ' + (r.startDelay > 0 ? r.startDelay + ' يوم' : r.startDelay < 0 ? 'مبكر ' + (-r.startDelay) + ' يوم' : 'في الموعد') : '') + (r.durDiff != null ? ' · فرق المدة ' + (r.durDiff > 0 ? '+' : '') + r.durDiff + ' يوم' : '') + '</div>' +
-        '<input class="nt" type="text" placeholder="ملاحظة على البند (اختياري)" value="' + esc(p.items[k].note || '') + '"></div>').join('') +
-      '<div class="btns"><a class="btn big pri" href="#/p/' + p.id + '/newrep">📤 إنشاء تقرير بهذا التقدم</a></div>';
+        '<input class="nt" type="text" placeholder="ملاحظة على البند (اختياري)" value="' + esc(p.items[k].note || '') + '"></details></div>').join('') +
+      '<div class="btns"><a class="btn big pri" href="#/p/' + p.id + '/newrep">' + ic('send') + ' إنشاء تقرير بهذا التقدم</a></div>';
   } else if (tab === 'fin') {
     body = finBody(p);
   } else if (tab === 'rep') {
     const L = p.reports.slice().sort((a, b) => b.no - a.no);
-    body = '<div class="btns"><a class="btn big pri" href="#/p/' + p.id + '/newrep">＋ تقرير جديد</a></div>' + (L.length ? L.map(r => '<a class="card li" href="#/p/' + p.id + '/r/' + r.id + '"><div class="row sp"><b>تقرير ' + esc(r.type) + ' رقم ' + r.no + '</b><span class="sub">' + r.date + '</span></div>' + bar(r.actual, r.planned) + '<div class="row sp small"><span>فعلي <b>' + pct(r.actual) + '</b></span><span>مخطط <b>' + pct(r.planned) + '</b></span><span>' + (r.sentAt ? '✔ أُرسل' : 'لم يُرسل') + '</span></div></a>').join('') : '<div class="card empty">لا توجد تقارير بعد.</div>');
+    body = '<div class="btns"><a class="btn big pri" href="#/p/' + p.id + '/newrep">' + ic('plus') + ' تقرير جديد</a></div>' + (L.length ? L.map(r => '<a class="card" href="#/p/' + p.id + '/r/' + r.id + '"><div class="row sp"><b>تقرير ' + esc(r.type) + ' رقم ' + r.no + '</b><span class="sub">' + r.date + '</span></div>' + bar(r.actual, r.planned) + '<div class="row sp small"><span>فعلي <b>' + pct(r.actual) + '</b></span><span>مخطط <b>' + pct(r.planned) + '</b></span><span>' + (r.sentAt ? '✔ أُرسل' : 'لم يُرسل') + '</span></div></a>').join('') : '<div class="card empty">لا توجد تقارير بعد.</div>');
   } else {
-    body = '<div class="card kvl">' + [['اسم المشروع', M.name], ['كود المشروع', M.code], ['رقم العقد', M.contractNo], ['الجهة المالكة', M.owner], ['الجهة المنفذة', M.contractor], ['الجهة المشرفة', M.consultant], ['الموقع', M.location], ['قيمة العقد', M.value], ['تاريخ التوقيع', M.signDate], ['تاريخ المباشرة', M.startDate], ['مدة العقد (يوم)', M.contractDays], ['الانتهاء التعاقدي', cend],
+    body = '<div class="card kvl">' + [['اسم المشروع', M.name], ['كود المشروع', M.code], ['رقم العقد', M.contractNo], ['الجهة المالكة', M.owner], ['الجهة المنفذة', M.contractor], ['الجهة المشرفة', M.consultant], ['الموقع', M.location], ['قيمة العقد', M.value ? M.value + (M.currency ? ' ' + M.currency : '') : ''], ['تاريخ التوقيع', M.signDate], ['تاريخ المباشرة', M.startDate], ['مدة العقد (يوم)', M.contractDays], ['الانتهاء التعاقدي', cend],
       ['مهندس الموقع', (M.engineer || '') + (M.engineerPhone ? ' – ' + M.engineerPhone : '')], ['الجهة المرسَل إليها', M.recName], ['ملف البرنامج', p.file]].map(([a, b]) => '<div class="kv"><span>' + a + '</span><b>' + esc(b || '—') + '</b></div>').join('') + '</div>' +
-      '<div class="btns"><button class="btn big" id="edit">✏️ تعديل معلومات المشروع</button><label class="btn big">⟳ تحديث البرنامج الزمني (ملف جديد)<input type="file" id="sfile2" accept=".xlsx" hidden></label><button class="btn big" id="expj">📦 تصدير ملف المشروع (لنقله لهاتف آخر)</button><button class="btn big dng" id="delp">🗑 حذف المشروع</button></div>';
+      '<div class="btns"><button class="btn big" id="edit">' + ic('edit') + ' تعديل معلومات المشروع</button><label class="btn big">' + ic('refresh') + ' تحديث البرنامج الزمني (ملف جديد)<input type="file" id="sfile2" accept=".xlsx" hidden></label><button class="btn big" id="expj">' + ic('box') + ' تصدير ملف المشروع (لنقله لهاتف آخر)</button><button class="btn big dng" id="delp">' + ic('trash') + ' حذف المشروع</button></div>';
   }
-  const nav = [['sum', 'الملخص', '🏠'], ['prog', 'التقدم', '✏️'], ['fin', 'المالية', '💰'], ['rep', 'التقارير', '📄'], ['info', 'المشروع', 'ℹ️']];
-  const h = topBar(M.name, '#/') + '<main class="' + (tab === 'prog' ? 'pm' : '') + '">' + body + '</main><nav class="bn">' + nav.map(n => '<a href="#/p/' + p.id + (n[0] === 'sum' ? '' : '/' + n[0]) + '" class="' + (n[0] === tab ? 'on' : '') + '"><span>' + n[2] + '</span>' + n[1] + '</a>').join('') + '</nav>';
+  const nav = [['sum', 'الملخص', 'home'], ['prog', 'التقدم', 'edit'], ['fin', 'المالية', 'wallet'], ['rep', 'التقارير', 'doc'], ['info', 'المشروع', 'info']];
+  const h = topBar(M.name, '#/', null, [M.code, M.contractNo && 'عقد ' + M.contractNo].filter(Boolean).join(' · ')) + '<main>' + body + '</main><nav class="bn">' + nav.map(n => '<a href="#/p/' + p.id + (n[0] === 'sum' ? '' : '/' + n[0]) + '" class="' + (n[0] === tab ? 'on' : '') + '"><span class="pill">' + ic(n[2], 22) + '</span>' + n[1] + '</a>').join('') + '</nav>';
   setTimeout(() => bindProject(p, tab), 0);
   return h;
 }
@@ -669,7 +720,7 @@ function bindProject(p, tab) {
   const keep = async () => { const y = scrollY; p.updatedAt = Date.now(); await saveProject(p); route(); scrollTo(0, y); };
   if (tab === 'prog') {
     $('#trk').onchange = e => { if (e.target.value) { p.tracking = e.target.value; keep(); } };
-    $$('.it').forEach(card => { const k = +card.dataset.k, rg = $('[data-r]', card), pv = $('.pv', card);
+    $$('.it[data-k]').forEach(card => { const k = +card.dataset.k, rg = $('[data-r]', card), pv = $('.pv', card);
       const commit = v => { setProgress(p, k, Math.max(0, Math.min(100, v)) / 100); keep(); };
       rg.oninput = () => { pv.textContent = rg.value + '%'; }; rg.onchange = () => commit(+rg.value);
       $$('[data-d]', card).forEach(b => b.onclick = () => commit(+rg.value + +b.dataset.d)); $$('[data-q]', card).forEach(b => b.onclick = () => commit(+b.dataset.q));
@@ -694,14 +745,12 @@ function bindProject(p, tab) {
 /* ============ الكشوف المالية ============ */
 let FIN_FILTER = 'all';
 function finBody(p) {
-  const M = p.meta, F = finOf(p.statements, M), m = compute(p, SET), c = M.currency, list = (p.statements || []).slice().sort((a, b) => (+b.no || 0) - (+a.no || 0))
-    .filter(s => FIN_FILTER === 'all' || (FIN_FILTER === 'paid' ? s.paid : !s.paid));
-  let h = '<div class="card hero"><div class="row sp"><div><div class="sub">المسدَّد للمقاول</div><div class="bigp">' + (F.pPaid == null ? money(F.paid) : pct(F.pPaid)) + '</div></div><div class="ta"><div class="sub">قيمة العقد</div><b>' + (F.cv ? money(F.cv, c) : 'غير مُدخلة') + '</b></div></div>' + bar(F.pPaid, F.pIssued) +
-    '<div class="legend"><span><i style="background:#9db4ce"></i>المصروف</span><span><i style="background:#2a7f8e"></i>المسدَّد</span></div></div>' +
+  const M = p.meta, F = finOf(p.statements, M), m = compute(p, SET), c = M.currency, list = (p.statements || []).slice().sort((a, b) => (+b.no || 0) - (+a.no || 0)).filter(s => FIN_FILTER === 'all' || (FIN_FILTER === 'paid' ? s.paid : !s.paid));
+  let h = '<div class="card hero2"><div class="hrow">' + ring(F.pPaid, F.pIssued, 108, true).replace('>فعلي<', '>مسدّد<') + '<div class="hinfo"><div class="kv2"><span>قيمة العقد</span><b>' + (F.cv ? money(F.cv, c) : 'غير مُدخلة') + '</b></div><div class="kv2"><span>المصروف</span><b>' + money(F.issued, c) + '</b></div><div class="kv2"><span>المسدَّد للمقاول</span><b>' + money(F.paid, c) + '</b></div><div class="kv2"><span>غير المسدَّد</span><b>' + money(F.unpaid, c) + '</b></div></div></div></div>' +
     '<div class="kg"><div class="k"><span>مصروفة</span><b>' + F.n + '</b></div><div class="k"><span>منفذة (مسدّدة)</span><b class="gn">' + F.nPaid + '</b></div><div class="k"><span>بانتظار التسديد</span><b class="rd">' + F.nUnpaid + '</b></div><div class="k"><span>متوسط أيام التسديد</span><b>' + (F.avgDelay == null ? '—' : Math.round(F.avgDelay)) + '</b></div></div>' +
-    '<div class="card"><div class="kvl"><div class="kv"><span>قيمة الكشوف المصروفة</span><b>' + money(F.issued, c) + '</b></div><div class="kv"><span>المسدَّد للمقاول</span><b>' + money(F.paid, c) + '</b></div><div class="kv"><span>غير المسدَّد</span><b class="rd">' + money(F.unpaid, c) + '</b></div><div class="kv"><span>الإنجاز الفعلي مقابل الصرف</span><b>' + pct(m.actual) + ' / ' + (F.pIssued == null ? '—' : pct(F.pIssued)) + '</b></div></div></div>' +
-    '<div class="btns"><button class="btn big pri" id="addst">＋ تسجيل كشف مالي</button></div><div class="chips">' + [['all', 'الكل'], ['unpaid', 'المصروفة (بانتظار التسديد)'], ['paid', 'المنفذة (المسدّدة)']].map(([k, t]) => '<button data-fl="' + k + '" class="' + (FIN_FILTER === k ? 'on' : '') + '">' + t + '</button>').join('') + '</div>';
-  h += list.length ? list.map(s => '<div class="card li" data-st="' + s.id + '"><div class="row sp"><b>' + esc((s.kind || 'كشف') + ' رقم ' + (s.no || '')) + '</b>' + (s.paid ? '<span class="badge b-g">منفذ – مسدَّد</span>' : '<span class="badge b-a">مصروف – بانتظار التسديد</span>') + '</div>' +
+    '<div class="card"><div class="kvl"><div class="kv"><span>الإنجاز الفعلي مقابل نسبة الصرف</span><b>' + pct(m.actual) + ' / ' + (F.pIssued == null ? '—' : pct(F.pIssued)) + '</b></div><div class="kv"><span>نسبة المسدد من العقد</span><b>' + (F.pPaid == null ? '—' : pct(F.pPaid)) + '</b></div></div></div>' +
+    '<div class="btns"><button class="btn big pri" id="addst">' + ic('plus') + ' تسجيل كشف مالي</button></div><div class="chips">' + [['all', 'الكل'], ['unpaid', 'المصروفة (بانتظار التسديد)'], ['paid', 'المنفذة (المسدّدة)']].map(([k, t]) => '<button data-fl="' + k + '" class="' + (FIN_FILTER === k ? 'on' : '') + '">' + t + '</button>').join('') + '</div>';
+  h += list.length ? list.map(s => '<div class="card it" data-st="' + s.id + '" style="--sc:' + (s.paid ? '#4f9a5b' : '#e8a93c') + '"><div class="row sp"><b>' + esc((s.kind || 'كشف') + ' رقم ' + (s.no || '')) + '</b>' + (s.paid ? '<span class="badge b-g">منفذ – مسدَّد</span>' : '<span class="badge b-a">مصروف – بانتظار التسديد</span>') + '</div>' +
     (s.desc ? '<div class="sub">' + esc(s.desc) + '</div>' : '') + '<div class="row sp small"><span>تاريخ الصرف: <b>' + fdate(s.date) + '</b></span><span>القيمة: <b>' + money(numOf(s.amount), c) + '</b></span></div>' +
     (s.paid ? '<div class="small gn">سُدِّد بتاريخ ' + fdate(s.paidDate) + ' بمبلغ ' + money(paidAmt(s), c) + ((s.date && s.paidDate) ? ' (بعد ' + (dnum(s.paidDate) - dnum(s.date)) + ' يوم من الصرف)' : '') + '</div>' : '') + '</div>').join('') : '<div class="card empty">لا توجد كشوف' + (FIN_FILTER === 'all' ? ' مسجّلة بعد' : ' في هذا التصنيف') + '.</div>';
   return h;
@@ -732,13 +781,13 @@ let NEWPH = [];
 function newReportPage(p) {
   const last = p.reports.slice().sort((a, b) => b.no - a.no)[0], m = compute(p, SET), today = todayISO();
   const from = last ? diso(dnum(last.date) + 1) : (p.meta.startDate || ''), opts = (arr, v) => arr.map(x => '<option' + (x === v ? ' selected' : '') + '>' + x + '</option>').join('');
-  const h = topBar('تقرير جديد', '#/p/' + p.id) + '<main><div class="card hero"><div class="sub">التقدم الحالي المُدخل</div><div class="row sp"><b class="bigp">' + pct(m.actual) + '</b><span>مخطط ' + pct(m.planned) + '</span>' + badge(m.state) + '</div></div>' +
+  const h = topBar('تقرير جديد', '#/p/' + p.id, null, p.meta.name) + '<main><div class="card hero2"><div class="hrow">' + ring(m.actual, m.planned, 86, true) + '<div class="hinfo"><div class="sub">التقدم الحالي المُدخل</div><div style="margin:4px 0">' + badge(m.state) + '</div><div class="small">مخطط ' + pct(m.planned) + ' · انحراف ' + pct(m.dev) + '</div></div></div></div>' +
     '<div class="card"><div class="fld"><label>نوع التقرير</label><select id="rtype">' + opts(REPORT_TYPES, 'أسبوعي') + '</select></div><div class="fld"><label>تاريخ التقرير</label><input type="date" id="rdate" value="' + (p.tracking && p.tracking <= today ? p.tracking : today) + '"></div>' +
     '<div class="two"><div class="fld"><label>من</label><input type="date" id="rfrom" value="' + from + '"></div><div class="fld"><label>إلى</label><input type="date" id="rto" value="' + today + '"></div></div>' +
     '<div class="two"><div class="fld"><label>عدد العمال</label><input type="number" inputmode="numeric" id="rwork"></div><div class="fld"><label>الطقس</label><select id="rweather"><option value="">—</option>' + opts(WEATHER) + '</select></div></div>' +
     '<div class="fld"><label>المعوقات والمشاكل</label><textarea id="riss" rows="3"></textarea></div><div class="fld"><label>خطة الأعمال للفترة القادمة</label><textarea id="rplan" rows="3"></textarea></div><div class="fld"><label>ملاحظات عامة</label><textarea id="rnot" rows="2"></textarea></div></div>' +
-    '<div class="card"><h4 class="gh" style="margin-top:0">صور الموقع (حتى 6)</h4><label class="btn">📷 إضافة صور<input type="file" id="rph" accept="image/*" multiple capture="environment" hidden></label><div class="thumbs" id="thumbs"></div></div>' +
-    '<div class="btns"><button class="btn big pri" id="rsave">إنشاء التقرير</button></div></main>';
+    '<div class="card"><h4 class="gh" style="margin-top:0">صور الموقع (حتى 6)</h4><label class="btn">' + ic('camera') + ' إضافة صور<input type="file" id="rph" accept="image/*" multiple capture="environment" hidden></label><div class="thumbs" id="thumbs"></div></div>' +
+    '<div class="btns"><button class="btn big pri" id="rsave">' + ic('check') + ' إنشاء التقرير</button></div></main>';
   NEWPH = [];
   setTimeout(() => {
     const draw = () => { $('#thumbs').innerHTML = NEWPH.map((s, i) => '<div class="th"><img src="' + s + '"><button data-x="' + i + '">×</button></div>').join(''); $$('[data-x]').forEach(b => b.onclick = () => { NEWPH.splice(+b.dataset.x, 1); draw(); }); };
@@ -752,16 +801,15 @@ function newReportPage(p) {
 
 /* ============ عرض التقرير والإرسال ============ */
 function reportPage(p, r) {
-  const {m} = viewOf(p, r), M = p.meta;
-  const h = topBar('تقرير رقم ' + r.no, '#/p/' + p.id + '/rep') + '<main><div class="card hero"><div class="row sp"><div><b>' + esc(r.type) + '</b><div class="sub">' + r.date + (r.from ? ' · ' + r.from + ' → ' + r.to : '') + '</div></div>' + badge(m.state) + '</div>' +
-    '<div class="kg"><div class="k"><span>المخطط</span><b>' + pct(m.planned) + '</b></div><div class="k"><span>الفعلي</span><b>' + pct(m.actual) + '</b></div><div class="k"><span>الانحراف</span><b>' + pct(m.dev) + '</b></div><div class="k"><span>متأخرة</span><b class="rd">' + m.late + '</b></div></div>' + bar(m.actual, m.planned) +
-    '<div class="sub">' + (r.sentAt ? '✔ أُرسل بتاريخ ' + new Date(r.sentAt).toLocaleDateString('en-GB') : 'لم يُرسل بعد') + '</div></div>' +
-    '<h4 class="gh">إرسال التقرير إلى ' + esc(M.recName || 'الجهة الأعلى') + '</h4><div class="btns"><button class="btn big pri" id="sx">📊 إرسال ملف Excel</button><button class="btn big" id="sw">💬 إرسال ملخص (واتساب)</button><button class="btn big" id="se">✉️ إرسال بالبريد</button><a class="btn big" href="#/p/' + p.id + '/r/' + r.id + '/print">📄 PDF / طباعة (مع الصور)</a></div>' +
+  const {m} = viewOf(p, r), M = p.meta, F = finOf(r.fin || [], M), c = M.currency;
+  const h = topBar('تقرير رقم ' + r.no, '#/p/' + p.id + '/rep', null, M.name) + '<main><div class="card hero2"><div class="hrow">' + ring(m.actual, m.planned, 100, true) + '<div class="hinfo"><div style="margin-bottom:6px"><b>' + esc(r.type) + '</b> · ' + badge(m.state) + '</div><div class="kv2"><span>المخطط</span><b>' + pct(m.planned) + '</b></div><div class="kv2"><span>الانحراف</span><b>' + pct(m.dev) + '</b></div><div class="kv2"><span>بنود متأخرة</span><b>' + m.late + '</b></div></div></div>' +
+    '<div class="small" style="margin-top:8px">' + r.date + (r.from ? ' · الفترة ' + r.from + ' → ' + r.to : '') + ' · ' + (r.sentAt ? '✔ أُرسل ' + new Date(r.sentAt).toLocaleDateString('en-GB') : 'لم يُرسل بعد') + '</div></div>' +
+    '<h4 class="gh">إرسال إلى ' + esc(M.recName || 'الجهة الأعلى') + '</h4><div class="grid2"><button class="tile t1" id="sx"><span class="ti">' + ic('table', 26) + '</span>ملف Excel</button><button class="tile t2" id="sw"><span class="ti">' + ic('chat', 26) + '</span>واتساب</button><button class="tile t3" id="se"><span class="ti">' + ic('mail', 26) + '</span>بريد إلكتروني</button><a class="tile t4" href="#/p/' + p.id + '/r/' + r.id + '/print"><span class="ti">' + ic('print', 26) + '</span>PDF / طباعة</a></div>' +
+    '<h4 class="gh">الوضع المالي وقت التقرير</h4><div class="card kvl">' + [['الكشوف المصروفة', F.n + ' بقيمة ' + money(F.issued, c)], ['الكشوف المنفذة (المسدّدة)', F.nPaid + ' بقيمة ' + money(F.paid, c)], ['غير المسدّد', money(F.unpaid, c)], ['نسبة المسدد من العقد', F.pPaid == null ? '—' : pct(F.pPaid)]].map(([a, b]) => '<div class="kv"><span>' + a + '</span><b>' + b + '</b></div>').join('') + '</div>' +
     '<h4 class="gh">محتوى التقرير</h4><div class="card kvl">' + [['عدد العمال', r.workers], ['الطقس', r.weather], ['المعوقات', r.issues], ['الخطة القادمة', r.nextPlan], ['ملاحظات', r.notes]].map(([a, b]) => '<div class="kv"><span>' + a + '</span><b>' + esc(b || '—') + '</b></div>').join('') + '</div>' +
-    (function () { const F = finOf(r.fin || [], M), c = M.currency; return '<h4 class="gh">الوضع المالي وقت التقرير</h4><div class="card kvl">' + [['الكشوف المصروفة', F.n + ' بقيمة ' + money(F.issued, c)], ['الكشوف المنفذة (المسدّدة)', F.nPaid + ' بقيمة ' + money(F.paid, c)], ['غير المسدّد', money(F.unpaid, c)], ['نسبة المسدد من العقد', F.pPaid == null ? '—' : pct(F.pPaid)]].map(([a, b]) => '<div class="kv"><span>' + a + '</span><b>' + b + '</b></div>').join('') + '</div>'; })() +
     ((r.photos || []).length ? '<div class="thumbs">' + r.photos.map(s => '<div class="th"><img src="' + s + '"></div>').join('') + '</div>' : '') +
-    '<h4 class="gh">البنود</h4>' + m.rows.map(t => '<div class="card li"><div class="row sp"><b>' + t.i + '. ' + esc(t.name) + '</b>' + badge(t.status) + '</div><div class="sub">فعلي ' + pct(t.act) + ' · مخطط ' + pct(t.plan) + (r.items[t.i - 1].note ? ' · ' + esc(r.items[t.i - 1].note) : '') + '</div></div>').join('') +
-    '<div class="btns"><button class="btn big dng" id="delr">🗑 حذف هذا التقرير</button></div></main>';
+    '<h4 class="gh">البنود</h4>' + m.rows.map(t => '<div class="card it" style="--sc:' + STRIPE[t.status] + ';padding:12px"><div class="row sp"><b>' + t.i + '. ' + esc(t.name) + '</b>' + badge(t.status) + '</div><div class="sub">فعلي ' + pct(t.act) + ' · مخطط ' + pct(t.plan) + (r.items[t.i - 1].note ? ' · ' + esc(r.items[t.i - 1].note) : '') + '</div></div>').join('') +
+    '<div class="btns"><button class="btn big dng" id="delr">' + ic('trash') + ' حذف هذا التقرير</button></div></main>';
   setTimeout(() => {
     const sent = async () => { r.sentAt = Date.now(); await saveProject(p); };
     $('#sx').onclick = async () => { try { const res = await shareFile(buildReportXlsx(p, r), 'تقرير_' + fname(p.meta.code || p.meta.name) + '_رقم' + r.no + '.xlsx', 'تقرير رقم ' + r.no + ' – ' + M.name, reportText(p, r));
@@ -777,17 +825,18 @@ function reportPage(p, r) {
 function printPage(p, r) {
   document.body.classList.add('printing');
   setTimeout(() => { $('#pb').onclick = () => print(); }, 0);
-  return '<div class="ptool"><a class="btn" href="#/p/' + p.id + '/r/' + r.id + '">رجوع</a><button class="btn pri" id="pb">🖨 طباعة / حفظ PDF</button></div>' + reportHTML(p, r);
+  return '<div class="ptool"><a class="btn" href="#/p/' + p.id + '/r/' + r.id + '">رجوع</a><button class="btn pri" id="pb">' + ic('print', 20) + ' طباعة / حفظ PDF</button></div>' + reportHTML(p, r);
 }
 
 /* ============ الإعدادات ============ */
 function settingsPage() {
   const f = (k, l, t = 'text', v = SET[k]) => fieldHTML('s_' + k, l, t, t === 'number' ? Math.round(v * 100) : v);
-  const h = topBar('الإعدادات', '#/') + '<main><div class="card">' + f('org', 'اسم الجهة / الجهة المنفذة (للترويسة)') + f('high', 'حد الانحراف المرتفع (%)', 'number') + f('mid', 'حد الانحراف المتوسط (%)', 'number') +
+  const h = topBar('الإعدادات', '#/') + '<main>' + installCard(true) + '<div class="card">' + f('org', 'اسم الجهة / الجهة المنفذة (للترويسة)') + f('high', 'حد الانحراف المرتفع (%)', 'number') + f('mid', 'حد الانحراف المتوسط (%)', 'number') +
     '<h4 class="gh">الجهة الافتراضية المرسَل إليها (للمشاريع الجديدة)</h4>' + f('recName', 'الاسم') + f('recWhats', 'واتساب (9639xxxxxxxx)', 'tel') + f('recEmail', 'البريد', 'email') + '<div class="btns"><button class="btn big pri" id="ssv">حفظ</button></div></div>' +
-    '<h4 class="gh">النسخ الاحتياطي</h4><div class="btns"><button class="btn big" id="bk">📦 نسخة احتياطية لكل المشاريع</button><label class="btn big">⬆ استعادة نسخة احتياطية<input type="file" id="rsf" accept=".json" hidden></label></div>' +
-    '<p class="sub">البيانات محفوظة على هذا الهاتف فقط. خذ نسخة احتياطية بين حين وآخر، وأرسلها لنفسك أو احفظها في مكان آمن.</p></main>';
+    '<h4 class="gh">النسخ الاحتياطي</h4><div class="btns"><button class="btn big" id="bk">' + ic('box') + ' نسخة احتياطية لكل المشاريع</button><label class="btn big">' + ic('upload') + ' استعادة نسخة احتياطية<input type="file" id="rsf" accept=".json" hidden></label></div>' +
+    '<p class="sub">البيانات محفوظة على هذا الهاتف فقط. خذ نسخة احتياطية بين حين وآخر، وأرسلها لنفسك أو احفظها في مكان آمن.</p><div class="ver">الإصدار ' + APP_VERSION + '</div></main>';
   setTimeout(() => {
+    bindInstall();
     $('#ssv').onclick = async () => { $$('[data-f^="s_"]').forEach(e => { const k = e.dataset.f.slice(2); SET[k] = (k === 'high' || k === 'mid') ? (parseFloat(e.value) || 0) / 100 : e.value.trim(); }); await saveSettings(); toast('تم الحفظ'); location.hash = '#/'; };
     $('#bk').onclick = () => shareFile(new Blob([JSON.stringify({v: 1, settings: SET, projects: PROJECTS})], {type: 'application/json'}), 'نسخة_احتياطية_' + todayISO() + '.json', 'نسخة احتياطية', 'نسخة احتياطية لمشاريع الموقع');
     $('#rsf').onchange = async e => { const fl = e.target.files[0]; e.target.value = ''; if (!fl) return; try { const j = JSON.parse(await fl.text()); if (!j.projects) throw new Error('ملف غير صالح'); if (!confirm('استبدال كل البيانات الحالية بالنسخة؟')) return; await DB.clear(); for (const p of j.projects) await DB.put(p); SET = {...DEFAULT_SET, ...j.settings}; await saveSettings(); await loadAll(); toast('تمت الاستعادة'); route(); } catch (er) { toast('فشلت الاستعادة: ' + er.message, 1); } };
@@ -795,7 +844,7 @@ function settingsPage() {
   return h;
 }
 
-/* ============ التوجيه ============ */
+/* ============ التوجيه والتشغيل ============ */
 function route() {
   document.body.classList.remove('printing');
   const parts = (location.hash.replace(/^#\/?/, '') || '').split('/'), root = $('#app'); let html = '';
@@ -814,7 +863,11 @@ function route() {
 (async () => {
   try { await DB.open(); await loadAll(); } catch (e) { $('#app').innerHTML = '<div class="card empty">تعذّر فتح مخزن البيانات: ' + esc(e.message) + '</div>'; return; }
   addEventListener('hashchange', route); route();
-  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    const had = !!navigator.serviceWorker.controller; let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !reloaded) { reloaded = true; location.reload(); } });   // تحديث تلقائي عند نشر نسخة جديدة
+    navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});
+  }
 })();
 
 </script>

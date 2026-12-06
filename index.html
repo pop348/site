@@ -160,8 +160,9 @@ async function parseSchedule(buf, filename) {
   const sst = [], sx = await z.get('xl/sharedStrings.xml');
   if (sx) for (const m of sx.matchAll(/<si>([\s\S]*?)<\/si>/g)) { let t = ''; for (const x of m[1].matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)) t += x[1]; sst.push(xmlUnesc(t)); }
   const xml = await z.get(target), cells = {};
-  for (const m of xml.matchAll(/<c r="([A-I])(\d{1,3})"([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
+  for (const m of xml.matchAll(/<c r="([A-P])(\d{1,3})"([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
     const row = +m[2]; if (row > 310 || !m[4]) continue;
+    if (m[1] > 'I' && !(row === 6 && m[1] === 'P')) continue;   // أعمدة الرسم الزمني لا تُقرأ؛ فقط خلية قيمة العقد P6
     const t = (/ t="(\w+)"/.exec(m[3]) || [])[1], inner = m[4], vm = /<v>([\s\S]*?)<\/v>/.exec(inner);
     let v = null;
     if (t === 'inlineStr') { v = ''; for (const x of inner.matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)) v += x[1]; v = xmlUnesc(v); }
@@ -178,7 +179,9 @@ async function parseSchedule(buf, filename) {
                 actStart: serialToISO(num('E' + (r + 1))), actDur: num('D' + (r + 1)) || 0});
   }
   if (!items.length) throw new Error('لا توجد بنود في البرنامج الزمني');
-  return {name, file: filename, start: serialToISO(num('E3')), duration: num('D3') || 0, tracking: serialToISO(num('G3')),
+  const txt = a => { const v = g(a); return v == null ? '' : (typeof v === 'number' ? String(v) : String(v).trim()); };
+  const info = {contractNo: txt('C6'), code: txt('F6'), contractor: txt('I6'), value: txt('P6')};   // حقول العقد (الصف 6 في القالب الجديد)
+  return {info, name, file: filename, start: serialToISO(num('E3')), duration: num('D3') || 0, tracking: serialToISO(num('G3')),
           weightMode: String(g('I3') ?? '').trim() === 'متساوي' ? 'equal' : 'duration', items};
 }
 
@@ -189,7 +192,7 @@ function compute(p, S) {
   let P = 0, A = 0, done = 0, late = 0, prog = 0, nstart = 0;
   const rows = items.map((it, k) => {
     const w = p.weightMode === 'equal' ? 1 / items.length : (tdur ? it.dur / tdur : 0);
-    const s = dnum(it.start), e = s != null ? s + (it.dur || 0) : null;
+    const s = dnum(it.start), e = s != null ? s + Math.max(1, it.dur || 0) - 1 : null;   // آخر يوم عمل (شاملاً)
     const plan = s != null ? Math.max(0, Math.min(1, (track - s) / Math.max(1, it.dur || 0))) : 0;
     let st;
     if (it.act >= 1) st = 'مكتمل';
@@ -197,16 +200,16 @@ function compute(p, S) {
     else st = (s != null && track > s) ? 'متأخر' : 'لم يبدأ';
     P += w * plan; A += w * it.act;
     if (st === 'مكتمل') done++; else if (st === 'متأخر') late++; else if (st === 'قيد التنفيذ') prog++; else nstart++;
-    const aS = it.actStart || null, aD = it.actDur || null, aE = aS && aD ? diso(dnum(aS) + aD) : (it.actEnd || null);
+    const aS = it.actStart || null, aD = it.actDur || null, aE = aS && aD ? diso(dnum(aS) + Math.max(1, aD) - 1) : (it.actEnd || null);
     return {i: k + 1, name: it.name, start: it.start, end: diso(e), dur: it.dur, plan, act: it.act, dev: plan - it.act, status: st, weight: w,
             aStart: aS, aDur: aD, aEnd: aE, startDelay: (aS && s != null) ? dnum(aS) - s : null, durDiff: (aD && it.dur) ? aD - it.dur : null};
   });
   const dev = P - A, startN = dnum(p.start) ?? Math.min(...rows.filter(r => r.start).map(r => dnum(r.start)));
-  const endN = dnum(p.start) != null && p.duration ? dnum(p.start) + p.duration : Math.max(...rows.filter(r => r.end).map(r => dnum(r.end)));
+  const endN = dnum(p.start) != null && p.duration ? dnum(p.start) + Math.max(1, p.duration) - 1 : Math.max(...rows.filter(r => r.end).map(r => dnum(r.end)));
   let klass = dev >= S.high ? 'انحراف مرتفع' : dev >= S.mid ? 'انحراف متوسط' : 'ضمن المخطط';
   let state = A >= 0.9999 ? 'مكتمل' : track < startN ? 'لم يبدأ' : klass;
   return {rows, planned: P, actual: A, dev, klass, state, done, late, prog, nstart, n: items.length, track: diso(track), start: diso(startN), end: diso(endN),
-          remaining: endN - track, duration: endN - startN};
+          remaining: endN + 1 - track, duration: endN + 1 - startN};
 }
 
 /* ============ التخزين (IndexedDB) ============ */
@@ -257,7 +260,8 @@ const META_FIELDS = [   // [key, label, type, required, group]
   ['engineer', 'اسم مهندس الموقع', 'text'], ['engineerPhone', 'هاتف مهندس الموقع', 'tel'],
   ['recName', 'الجهة المرسَل إليها التقارير', 'text'], ['recWhats', 'واتساب الجهة (بصيغة دولية 9639xxxxxxxx)', 'tel'], ['recEmail', 'بريد الجهة', 'email'],
   ['notes', 'ملاحظات', 'area']];
-const contractEnd = m => (m.startDate && +m.contractDays) ? diso(dnum(m.startDate) + (+m.contractDays)) : null;
+const contractEnd = m => (m.startDate && +m.contractDays) ? diso(dnum(m.startDate) + Math.max(1, +m.contractDays) - 1) : null;   // آخر يوم في العقد (شاملاً)
+const daysLeft = (cend, d) => dnum(cend) + 1 - dnum(d);   // الأيام المتبقية حتى نهاية يوم الانتهاء
 const WEATHER = ['مشمس', 'غائم', 'ممطر', 'عاصف', 'حار', 'بارد'];
 const REPORT_TYPES = ['يومي', 'أسبوعي', 'نصف شهري', 'شهري', 'خاص'];
 function newProject(sched, meta) {
@@ -265,12 +269,17 @@ function newProject(sched, meta) {
           items: sched.items.map(i => ({...i, note: ''})), reports: [], statements: [], createdAt: Date.now()};
 }
 function metaFromSchedule(s) {
-  return {name: s.name, startDate: s.start || '', contractDays: s.duration || '', recName: SET.recName, recWhats: SET.recWhats, recEmail: SET.recEmail};
+  const i = s.info || {};
+  return {name: s.name, code: i.code || '', contractNo: i.contractNo || '', contractor: i.contractor || '', value: i.value || '', startDate: s.start || '', contractDays: s.duration || '', recName: SET.recName, recWhats: SET.recWhats, recEmail: SET.recEmail};
 }
 function mergeSchedule(p, s) {   // تحديث البرنامج الزمني مع الحفاظ على التقدم المُدخل
   const old = Object.fromEntries(p.items.map(i => [normName(i.name), i]));
   p.items = s.items.map(i => { const o = old[normName(i.name)]; return o ? {...i, act: o.act, actStart: o.actStart || i.actStart, actDur: o.actDur || i.actDur, durAuto: o.durAuto, actEnd: o.actEnd, note: o.note || ''} : {...i, note: ''}; });
   p.start = s.start; p.duration = s.duration; p.weightMode = s.weightMode; p.file = s.file;
+}
+function fillMeta(p, s) {   // يملأ حقول العقد الفارغة فقط من الملف الجديد دون استبدال ما أُدخل يدوياً
+  const i = s.info || {}; p.meta = p.meta || {};
+  for (const k of ['code', 'contractNo', 'contractor', 'value']) if (i[k] && !String(p.meta[k] || '').trim()) p.meta[k] = i[k];
 }
 const normName = s => String(s || '').replace(/\s+/g, ' ').trim();
 function setProgress(p, idx, val) {
@@ -486,7 +495,7 @@ function buildReportXlsx(p, r) {
   kvRow(sh, 9, ['تاريخ المباشرة', M.startDate], ['تاريخ الانتهاء التعاقدي', cend]); kvRow(sh, 10, ['مدة العقد (يوم)', M.contractDays], ['مهندس الموقع', (M.engineer || '') + (M.engineerPhone ? '  –  ' + M.engineerPhone : '')]);
   secBar(sh, 12, 'مؤشرات الأداء حتى ' + r.date, 1, NC);
   cards(sh, 13, 2, [['الإنجاز المخطط', m.planned, 'حتى ' + r.date, 'pct'], ['الإنجاز الفعلي', m.actual, m.state, 'pct'], ['الانحراف', m.dev, 'المخطط − الفعلي', 'pct'],
-    ['المدة المنقضية (يوم)', elapsed, M.contractDays ? 'من ' + M.contractDays + ' يوماً' : ''], ['الأيام المتبقية للعقد', cend ? dnum(cend) - dnum(r.date) : m.remaining, cend ? 'حتى ' + cend : 'حتى ' + m.end], ['المسدد للمقاول', F.pPaid, F.cv ? 'من قيمة العقد' : 'أدخل قيمة العقد', 'pct']], 2);
+    ['المدة المنقضية (يوم)', elapsed, M.contractDays ? 'من ' + M.contractDays + ' يوماً' : ''], ['الأيام المتبقية للعقد', cend ? daysLeft(cend, r.date) : m.remaining, cend ? 'حتى ' + cend : 'حتى ' + m.end], ['المسدد للمقاول', F.pPaid, F.cv ? 'من قيمة العقد' : 'أدخل قيمة العقد', 'pct']], 2);
   kvRow(sh, 17, ['عدد العمال', r.workers], ['حالة الطقس', r.weather]); kvRow(sh, 18, ['بنود مكتملة / متأخرة', m.done + ' / ' + m.late + '  (من ' + m.n + ')'], ['بنود قيد التنفيذ / لم تبدأ', m.prog + ' / ' + m.nstart]);
   kvRow(sh, 19, ['الكشوف المصروفة', nK(F.n) + ' بقيمة ' + money(F.issued, cur)], ['الكشوف المنفذة (المسدّدة)', nK(F.nPaid) + ' بقيمة ' + money(F.paid, cur) + '  |  غير المسدد: ' + money(F.unpaid, cur)]);
   secBar(sh, 21, 'تقدم بنود البرنامج الزمني (المخطط والفعلي)', 1, NC);
@@ -543,7 +552,7 @@ function buildReportXlsx(p, r) {
 function reportText(p, r) {
   const {m} = viewOf(p, r), M = p.meta, late = m.rows.filter(x => x.status === 'متأخر'), F = finOf(r.fin || [], M), cur = M.currency || '';
   let t = '📋 *تقرير ' + r.type + ' رقم ' + r.no + '*\n' + 'المشروع: ' + M.name + (M.code ? ' (' + M.code + ')' : '') + '\nرقم العقد: ' + (M.contractNo || '—') + '\nتاريخ التقرير: ' + r.date + (r.from ? '\nالفترة: ' + r.from + ' → ' + r.to : '') +
-    '\n\n📊 الإنجاز المخطط: ' + pct(m.planned) + '\n✅ الإنجاز الفعلي: ' + pct(m.actual) + '\n⚠️ الانحراف: ' + pct(m.dev) + ' (' + m.state + ')\nالأيام المتبقية: ' + (contractEnd(M) ? dnum(contractEnd(M)) - dnum(r.date) : m.remaining) +
+    '\n\n📊 الإنجاز المخطط: ' + pct(m.planned) + '\n✅ الإنجاز الفعلي: ' + pct(m.actual) + '\n⚠️ الانحراف: ' + pct(m.dev) + ' (' + m.state + ')\nالأيام المتبقية: ' + (contractEnd(M) ? daysLeft(contractEnd(M), r.date) : m.remaining) +
     '\nبنود: ' + m.done + ' مكتمل، ' + m.prog + ' قيد التنفيذ، ' + m.late + ' متأخر، ' + m.nstart + ' لم يبدأ';
   if (F.n) t += '\n\n💰 الكشوف المالية:\n• المصروفة: ' + F.n + ' بقيمة ' + money(F.issued, cur) + '\n• المنفذة (المسدّدة للمقاول): ' + F.nPaid + ' بقيمة ' + money(F.paid, cur) + '\n• غير المسدّد: ' + money(F.unpaid, cur) + (F.pPaid != null ? '\n• نسبة المسدد من العقد: ' + pct(F.pPaid) : '');
   if (late.length) t += '\n\n🔴 البنود المتأخرة:\n' + late.slice(0, 8).map(x => '• ' + x.name + ' (' + pct(x.act) + ' من ' + pct(x.plan) + ')').join('\n');
@@ -562,7 +571,7 @@ function reportHTML(p, r) {
     (st.length ? '<table class="it"><thead><tr><th>الكشف</th><th>البيان</th><th>تاريخ الصرف</th><th>القيمة</th><th>الحالة</th><th>تاريخ التسديد</th><th>المسدَّد</th></tr></thead><tbody>' + st.map(s => '<tr><td>' + esc((s.kind || 'كشف') + ' ' + (s.no || '')) + '</td><td class="nm">' + esc(s.desc || '') + '</td><td>' + fmtD(s.date) + '</td><td>' + money(numOf(s.amount), '') + '</td><td>' + (s.paid ? '<span class="badge b-g">منفذ</span>' : '<span class="badge b-a">مصروف</span>') + '</td><td>' + (s.paid ? fmtD(s.paidDate) : '—') + '</td><td>' + (s.paid ? money(paidAmt(s), '') : '—') + '</td></tr>').join('') + '</tbody></table>' : '<p class="sub">لا توجد كشوف مسجّلة.</p>') + (cur ? '<div class="sub">العملة: ' + esc(cur) + '</div>' : '');
   return '<div class="doc"><div class="dh"><div><div class="org">' + esc(SET.org || '') + '</div><h2>تقرير ' + esc(r.type) + ' رقم ' + r.no + '</h2><div class="pn">' + esc(M.name) + (M.code ? ' — ' + esc(M.code) : '') + '</div></div><div class="dd">تاريخ التقرير<br><b>' + r.date + '</b>' + (r.from ? '<br>الفترة: ' + r.from + ' → ' + r.to : '') + '</div></div>' +
     '<table class="kv"><tbody>' + kv('رقم العقد', M.contractNo) + kv('الجهة المالكة', M.owner) + kv('الجهة المنفذة', M.contractor) + kv('الجهة المشرفة', M.consultant) + kv('الموقع', M.location) + kv('قيمة العقد', M.value ? M.value + (cur ? ' ' + cur : '') : '') + kv('تاريخ المباشرة', M.startDate) + kv('الانتهاء التعاقدي', cend) + kv('مهندس الموقع', (M.engineer || '') + (M.engineerPhone ? ' — ' + M.engineerPhone : '')) + kv('العمال / الطقس', (r.workers || '—') + ' / ' + (r.weather || '—')) + '</tbody></table>' +
-    '<div class="kp"><div><span>المخطط</span><b>' + pct(m.planned) + '</b></div><div><span>الفعلي</span><b>' + pct(m.actual) + '</b></div><div><span>الانحراف</span><b>' + pct(m.dev) + '</b></div><div><span>المتبقي (يوم)</span><b>' + (cend ? dnum(cend) - dnum(r.date) : m.remaining) + '</b></div><div><span>البنود (مكتمل/متأخر)</span><b>' + m.done + '/' + m.late + '</b></div></div>' +
+    '<div class="kp"><div><span>المخطط</span><b>' + pct(m.planned) + '</b></div><div><span>الفعلي</span><b>' + pct(m.actual) + '</b></div><div><span>الانحراف</span><b>' + pct(m.dev) + '</b></div><div><span>المتبقي (يوم)</span><b>' + (cend ? daysLeft(cend, r.date) : m.remaining) + '</b></div><div><span>البنود (مكتمل/متأخر)</span><b>' + m.done + '/' + m.late + '</b></div></div>' +
     '<h4 class="st">تقدم البنود</h4><table class="it"><thead><tr><th>م</th><th>البند</th><th>البداية</th><th>النهاية</th><th>المخطط</th><th>الفعلي</th><th>الانحراف</th><th>الحالة</th><th>بداية فعلية</th><th>مدة فعلية</th><th>ملاحظات</th></tr></thead><tbody>' + rows + '</tbody></table>' +
     '<div class="chartw">' + bars + '</div>' + fin + block('المعوقات والمشاكل', r.issues) + block('خطة الفترة القادمة', r.nextPlan) + block('ملاحظات عامة', r.notes) +
     ((r.photos || []).length ? '<h4 class="st">صور الموقع</h4><div class="ph">' + r.photos.map(s => '<img src="' + s + '">').join('') + '</div>' : '') +
@@ -570,7 +579,7 @@ function reportHTML(p, r) {
 }
 
 /* ============ أيقونات SVG ============ */
-const APP_VERSION = '2.1';
+const APP_VERSION = '2.2';
 const ICON = {
   home: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>', edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
   wallet: '<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/>', doc: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
@@ -665,7 +674,7 @@ function wizardPage() {
     setTimeout(() => { $('#sfile').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { const s = await parseSchedule(await f.arrayBuffer(), f.name); WIZ = {s, meta: metaFromSchedule(s)}; route(); } catch (er) { $('#werr').textContent = er.message; } }; }, 0);
   } else {
     const s = WIZ.s;
-    h += '<div class="card ok"><div class="row sp"><b>✔ ' + esc(s.file) + '</b><button class="btn sm" id="rewiz" style="margin:0">تغيير</button></div><div class="sub">' + s.items.length + ' بنداً · البداية ' + fdate(s.start) + ' · المدة ' + s.duration + ' يوماً</div></div>' +
+    h += '<div class="card ok"><div class="row sp"><b>✔ ' + esc(s.file) + '</b><button class="btn sm" id="rewiz" style="margin:0">تغيير</button></div><div class="sub">' + s.items.length + ' بنداً · البداية ' + fdate(s.start) + ' · المدة ' + s.duration + ' يوماً' + ((s.info && (s.info.contractNo || s.info.code)) ? ' · عقد ' + (s.info.contractNo || '—') + ' · كود ' + (s.info.code || '—') : '') + '</div></div>' +
       '<div class="card"><h3>الخطوة 2: معلومات المشروع والعقد</h3>' + metaForm(WIZ.meta) + '<div class="fld"><label>طريقة ترجيح البنود</label><select id="wmode"><option value="duration"' + (s.weightMode === 'duration' ? ' selected' : '') + '>حسب مدة البند</option><option value="equal"' + (s.weightMode === 'equal' ? ' selected' : '') + '>متساوية</option></select></div></div>' +
       '<div class="btns"><button class="btn big pri" id="wsave">' + ic('check') + ' حفظ وإنشاء المشروع</button></div>';
     setTimeout(() => {
@@ -679,7 +688,7 @@ function wizardPage() {
 
 /* ============ صفحة المشروع ============ */
 function projectPage(p, tab) {
-  const m = compute(p, SET), M = p.meta, cend = contractEnd(M), trk = p.tracking || todayISO(), left = cend ? dnum(cend) - dnum(trk) : m.remaining;
+  const m = compute(p, SET), M = p.meta, cend = contractEnd(M), trk = p.tracking || todayISO(), left = cend ? daysLeft(cend, trk) : m.remaining;
   let body = '';
   if (tab === 'sum') {
     const late = m.rows.filter(r => r.status === 'متأخر').sort((a, b) => b.dev - a.dev), last = p.reports.slice().sort((a, b) => b.no - a.no)[0], FF = finOf(p.statements, M);
@@ -736,7 +745,7 @@ function bindProject(p, tab) {
   if (tab === 'info') {
     $('#edit').onclick = () => { $('main').innerHTML = '<div class="card">' + metaForm(p.meta) + '</div><div class="btns"><button class="btn big pri" id="sv">حفظ</button><a class="btn big" href="#/p/' + p.id + '/info">إلغاء</a></div>';
       $('#sv').onclick = async () => { const {m, bad} = readMeta($('main')); if (bad) { toast('الحقل مطلوب: ' + bad, 1); return; } p.meta = m; await saveProject(p); toast('تم الحفظ'); route(); }; };
-    $('#sfile2').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { const s = await parseSchedule(await f.arrayBuffer(), f.name); mergeSchedule(p, s); await saveProject(p); toast('تم تحديث البرنامج الزمني مع الاحتفاظ بالتقدم المُدخل (' + p.items.length + ' بنداً)'); route(); } catch (er) { toast(er.message, 1); } };
+    $('#sfile2').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { const s = await parseSchedule(await f.arrayBuffer(), f.name); mergeSchedule(p, s); fillMeta(p, s); await saveProject(p); toast('تم تحديث البرنامج الزمني مع الاحتفاظ بالتقدم المُدخل (' + p.items.length + ' بنداً)'); route(); } catch (er) { toast(er.message, 1); } };
     $('#expj').onclick = async () => { const r = await shareFile(new Blob([JSON.stringify(p)], {type: 'application/json'}), 'مشروع_' + fname(p.meta.code || p.meta.name) + '.json', 'ملف مشروع', p.meta.name); if (r === 'downloaded') toast('تم حفظ ملف المشروع'); };
     $('#delp').onclick = async () => { if (confirm('حذف المشروع وكل تقاريره نهائياً؟')) { await DB.del(p.id); PROJECTS = PROJECTS.filter(x => x.id !== p.id); location.hash = '#/'; } };
   }
